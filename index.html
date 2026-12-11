@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Akte 1919</title>
+<style>
+:root{
+  --schiefer:#4C6B73; --schiefer-dunkel:#3A555C; --akzent:#7C9CB4; --akzent-zart:#E5ECF1;
+  --papier:#F5F0E6; --blatt:#FFFDF9; --tinte:#24344D; --tinte-2:#55617A; --rahmen:#C9BFA8; --rahmen-zart:#E4DDCE;
+  --gruen:#3D6B55; --gruen-zart:#E4EEE7; --rot:#A03E2E; --rot-zart:#F7E5E0; --ocker:#8A6216; --ocker-zart:#F4EAD4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--tinte);font-family:var(--sans);font-size:17px;line-height:1.5;min-height:100vh}
+body.gesperrt{overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button,label,input{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--schiefer-dunkel);outline-offset:2px}
+.leiste :focus-visible,.overlay-kopf :focus-visible,.merkkarte > .btn:focus-visible{outline-color:#fff}
+h2[tabindex]:focus,h3[tabindex]:focus{outline:none}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px 90px}
+.hidden{display:none !important}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);border:0;opacity:0}
+.kicker{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--schiefer)}
+.leise{color:var(--tinte-2);font-size:15px}
+h2{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.2;margin:36px 0 12px}
+em{font-style:italic}
+
+/* Kopfleiste */
+.leiste{position:sticky;top:0;z-index:10;background:var(--schiefer);color:#fff;padding-top:env(safe-area-inset-top);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.leiste-in{max-width:780px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.kopf-titel{display:flex;flex-direction:column;min-width:0;flex:1 1 auto;line-height:1.2}
+.kopf-titel .marke{font-family:var(--serif);font-weight:600;font-size:17px;white-space:nowrap}
+.kopf-titel .team{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.punkte{display:flex;gap:5px;list-style:none;margin:0;padding:0}
+.punkte li{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.55);display:grid;place-items:center;font-size:12px;font-weight:700;color:rgba(255,255,255,.8)}
+.punkte li.fertig{background:#fff;border-color:#fff;color:var(--schiefer)}
+.punkte li.jetzt{border-color:#fff;color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.uhr{display:flex;flex-direction:column;align-items:flex-end;line-height:1.05;position:relative}
+.uhr-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.restzeit{font-variant-numeric:tabular-nums;font-weight:700;font-size:24px;letter-spacing:.02em}
+.leiste .restzeit.steht,.overlay-kopf .restzeit.steht{background:#fff;color:var(--schiefer-dunkel);padding:0 7px;border-radius:6px}
+.abzug{position:absolute;right:0;top:100%;margin-top:4px;background:var(--rot);color:#fff;font-weight:700;font-size:14px;padding:3px 9px;border-radius:999px;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap}
+.abzug.zeigen{opacity:1;transform:none}
+.mappe-knopf{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid rgba(255,255,255,.85);background:transparent;color:#fff;font-weight:700;white-space:nowrap}
+.mappe-knopf .zahl{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:999px;background:#fff;color:var(--schiefer);font-size:13px;line-height:20px;text-align:center}
+@media (max-width:560px){ .kopf-titel .marke{display:none} .punkte li{width:20px;height:20px;font-size:11px} .leiste-in{gap:8px} .restzeit{font-size:21px} }
+@media (max-width:380px){ .punkte{display:none} }
+
+/* Deckblatt */
+.deckel{position:relative;margin:30px 0 16px;padding:22px 20px 20px;background:var(--blatt);border:1px solid var(--rahmen);border-top:6px solid var(--schiefer);border-radius:6px;box-shadow:0 8px 22px rgba(36,52,77,.07)}
+.deckel h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,6.4vw,42px);line-height:1.1;margin:8px 0 0;letter-spacing:-.005em}
+.deckel .unter{margin-top:8px;color:var(--tinte-2);font-size:17px}
+.start .deckel{padding:30px 22px 26px}
+.start .deckel h1{font-size:clamp(34px,8.5vw,56px)}
+.rahmen{font-family:var(--serif);font-size:20px;line-height:1.55;margin:20px 0}
+.leitfrage{border-left:4px solid var(--akzent);padding:4px 0 4px 16px;margin:18px 0 8px}
+.leitfrage p{margin:4px 0 0;font-family:var(--serif);font-size:21px;line-height:1.35;font-weight:600}
+.formular{background:var(--blatt);border:1px solid var(--rahmen);border-radius:12px;padding:18px;margin-top:22px}
+.formular label{display:block;font-weight:700;margin:0 0 6px}
+.formular .leise{margin:6px 0 14px}
+input.pin{-webkit-text-security:disc;letter-spacing:.2em}
+input[type=text],input[type=password]{width:100%;min-height:50px;border-radius:10px;border:1.5px solid var(--rahmen);background:#fff;padding:8px 12px;font-size:19px}
+input[type=text]:focus,input[type=password]:focus{border-color:var(--schiefer);outline:none;box-shadow:0 0 0 3px var(--akzent-zart)}
+.regeln{padding-left:1.4em;margin:0}
+.regeln li{margin:0 0 9px;padding-left:4px}
+.hinweis{margin:16px 0;padding:12px 14px;border-radius:10px;background:var(--ocker-zart);border:1px solid #E2CFA5;font-size:15.5px}
+
+/* Raum */
+.ansage{font-family:var(--serif);font-size:20px;line-height:1.5;margin:16px 0 26px}
+
+/* Schlösser */
+.schloss{background:var(--blatt);border:1px solid var(--rahmen);border-left:6px solid var(--schiefer);border-radius:10px;padding:16px 16px 18px;margin:0 0 16px;scroll-margin-top:84px}
+.schloss.z-wartet{background:transparent;border:1.5px dashed var(--rahmen);padding:12px 16px}
+.schloss.z-wartet h3{color:var(--tinte-2)}
+.schloss.z-ok{border-left-color:var(--gruen)}
+.schloss.z-not{border-left-color:var(--ocker)}
+.schloss-kopf{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.schloss-kopf .kicker{color:var(--tinte-2)}
+.status{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--akzent-zart);color:var(--schiefer-dunkel);white-space:nowrap}
+.z-ok .status{background:var(--gruen-zart);color:var(--gruen)}
+.z-not .status{background:var(--ocker-zart);color:var(--ocker)}
+.z-wartet .status{background:transparent;color:var(--tinte-2);border:1px solid var(--rahmen)}
+.schloss h3{font-family:var(--serif);font-size:22px;line-height:1.25;margin:6px 0 10px;font-weight:600}
+.frage{font-size:18px;margin:0 0 6px;font-weight:600}
+.anleitung{font-size:15.5px;color:var(--tinte-2);margin:0 0 12px}
+.wartet-text{margin:0;font-size:15.5px;color:var(--tinte-2)}
+.lnr{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;margin-right:8px;border-radius:999px;background:var(--akzent-zart);color:var(--schiefer-dunkel);font-family:var(--sans);font-size:13.5px;font-weight:700;vertical-align:2px}
+
+/* Lückentext */
+.satz{padding:14px 0 4px;border-top:1px solid var(--rahmen-zart)}
+.satz:first-child{border-top:0;padding-top:4px}
+.satz-text{font-family:var(--serif);font-size:19.5px;line-height:1.55;margin:0 0 10px}
+.slot{padding:1px 4px;border-bottom:2px dotted #6B8BA4;color:var(--tinte-2);font-style:italic}
+.slot.voll{font-style:normal;color:var(--schiefer-dunkel);font-weight:600;background:var(--akzent-zart);border-bottom:2px solid var(--schiefer);border-radius:3px 3px 0 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.optionen{display:grid;gap:8px;margin:0 0 10px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:11px 14px;min-height:50px;background:#fff;border:1.5px solid #968A6E;border-radius:10px;cursor:pointer;font-size:16.5px;line-height:1.4}
+.opt input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--schiefer)}
+.opt.gewaehlt{border-color:var(--schiefer);background:var(--akzent-zart)}
+.opt:focus-within{outline:3px solid var(--schiefer-dunkel);outline-offset:2px}
+.satz.leer,.element.leer,.zahlfeld.leer,.rkarte.leer{outline:2px solid var(--rot);outline-offset:4px;border-radius:6px}
+
+/* Zuordnung */
+.element{padding:14px 0 6px;border-top:1px solid var(--rahmen-zart)}
+.element:first-child{border-top:0;padding-top:4px}
+.el-text{font-family:var(--serif);font-size:19px;line-height:1.45;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.chip{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:8px 15px;border:1.5px solid #968A6E;border-radius:999px;background:#fff;font-size:15.5px;line-height:1.25;cursor:pointer}
+.chip.gewaehlt{background:var(--schiefer);border-color:var(--schiefer);color:#fff}
+.chip:focus-within{outline:3px solid var(--schiefer-dunkel);outline-offset:2px}
+
+/* Reihenfolge */
+.rkarten{display:grid;gap:8px;margin:0 0 14px}
+.rkarte{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:11px 14px;min-height:52px;background:#fff;border:1.5px solid #968A6E;border-radius:10px;font-family:var(--serif);font-size:18.5px;line-height:1.4;color:var(--tinte)}
+.rkarte .rnr{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px dashed #968A6E;font-family:var(--sans);font-size:15px;font-weight:700;color:var(--schiefer-dunkel)}
+.rkarte.drin{border-color:var(--schiefer);background:var(--akzent-zart)}
+.rkarte.drin .rnr{background:var(--schiefer);border:2px solid var(--schiefer);color:#fff}
+.reihe-box{padding:10px 14px 12px;border:1px solid var(--rahmen-zart);border-radius:10px;background:#fff}
+.reihe-kopf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.reihe-kopf .btn{min-height:44px;padding:6px 14px;font-size:15px}
+.reihe-liste{margin:8px 0 0;padding-left:1.6em;font-size:15.5px;line-height:1.4}
+.reihe-liste li{margin:0 0 4px}
+.reihe-leer{margin:8px 0 0}
+
+/* Zahlenschloss */
+.zahlfeld{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--rahmen-zart)}
+.zahlfeld:first-child{border-top:0}
+.zahlfeld label{flex:1;font-family:var(--serif);font-size:18.5px;line-height:1.45}
+.feld-label{display:block;font-family:var(--sans);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--schiefer)}
+.zahlfeld input{width:70px;min-height:60px;text-align:center;font-size:30px;font-variant-numeric:tabular-nums;font-weight:700;flex:none}
+
+/* Knöpfe, Meldungen */
+.aktionen{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{min-height:48px;padding:10px 18px;border-radius:10px;border:2px solid var(--tinte);background:var(--tinte);color:#fff;font-weight:700;font-size:16.5px;line-height:1.2}
+.btn.zweit{background:transparent;color:var(--tinte);border-color:var(--rahmen)}
+.btn.not{background:var(--ocker);border-color:var(--ocker);color:#fff}
+.btn.scharf{background:var(--rot);border-color:var(--rot);color:#fff}
+.btn.gross{min-height:54px;padding:12px 24px;font-size:18px;margin-top:4px}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.meldung{margin-top:12px;font-weight:600}
+.meldung:empty{display:none}
+.meldung.falsch{color:var(--rot);background:var(--rot-zart);padding:10px 12px;border-radius:8px}
+.meldung .zusatz{display:block;margin-top:6px;font-weight:500;color:var(--tinte)}
+.meldung.richtig{color:var(--gruen);background:var(--gruen-zart);padding:10px 12px;border-radius:8px}
+.zaehler{margin-top:8px;font-size:14.5px;color:var(--tinte-2)}
+.zaehler:empty{display:none}
+.zaehler span{display:block}
+.zaehler .rm{color:var(--tinte);font-weight:600}
+.tipp-box{margin-top:10px;padding:10px 14px;border-radius:0 10px 10px 0;background:var(--akzent-zart);border-left:4px solid var(--akzent);font-family:var(--serif);font-size:17.5px;line-height:1.45}
+.tipp-box b{font-family:var(--sans);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--schiefer-dunkel);display:block}
+.erklaerung{margin-top:6px;padding:12px 14px;border-radius:10px;background:var(--gruen-zart);font-family:var(--serif);font-size:17.5px;line-height:1.5}
+.erklaerung .kicker{color:var(--gruen);margin-bottom:4px}
+.spielhinweis{margin:8px 0 0;font-family:var(--sans);font-size:15.5px;color:var(--tinte-2)}
+
+/* Merkkarte */
+.merkkarte{margin:28px 0 12px;padding:18px 16px 20px;border-radius:14px;background:var(--tinte);color:#fff;scroll-margin-top:84px}
+.mk-auftrag{margin:0 0 6px;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.3}
+.mk-uhr{margin:0 0 14px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,.14);font-weight:700;font-variant-numeric:tabular-nums}
+.mk-uhr.laeuft{background:var(--ocker)}
+.merkkarte > .btn{margin-top:16px;background:#fff;color:var(--tinte);border-color:#fff}
+.karte-blatt{display:block;background:var(--blatt);color:var(--tinte);border:1px solid var(--rahmen);border-top:6px solid var(--akzent);border-radius:10px;padding:16px 18px 10px;box-shadow:0 6px 18px rgba(36,52,77,.08)}
+.karte-blatt .kicker{color:var(--tinte-2)}
+.karte-titel{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.25;margin:6px 0 12px}
+.mk-punkte{margin:0;padding-left:1.2em;font-family:var(--serif);font-size:19px;line-height:1.5}
+.mk-punkte li{margin:0 0 10px}
+.karte-blatt.gross .karte-titel{font-size:27px}
+.karte-blatt.gross .mk-punkte{font-size:21.5px;line-height:1.55}
+.mappe-raum{margin:0 0 22px}
+.mappe-raum h3{font-family:var(--serif);font-size:21px;line-height:1.25;margin:4px 0 10px;font-weight:600}
+.mappe-raum .kicker{color:var(--tinte-2)}
+.mappe-raum > .pruefauftrag{margin-top:10px}
+.offen{margin:0 0 8px;padding:8px 12px;border:1px dashed var(--rahmen);border-radius:8px;color:var(--tinte-2);font-size:15.5px}
+.nicht-erreicht .offen{color:var(--rot);border-color:#DDB3A9;background:var(--rot-zart)}
+.nicht-erreicht{padding:12px 14px 4px;border:1.5px dashed #DDB3A9;border-radius:10px;background:var(--blatt)}
+.pruefauftrag{margin:0 0 10px;padding:12px 14px;border:1.5px dashed #DDB3A9;border-radius:10px;background:var(--blatt)}
+.pruefauftrag .kicker{color:var(--rot);margin-bottom:4px}
+.pruefauftrag p{margin:0;font-family:var(--serif);font-size:17.5px;line-height:1.5}
+.z-not .pruefauftrag{border-color:#E2CFA5}
+.z-not .pruefauftrag .kicker{color:var(--ocker)}
+details.regeln-box{background:var(--blatt);border:1px solid var(--rahmen);border-radius:10px;padding:2px 16px;margin:16px 0}
+details.regeln-box summary{font-weight:700;cursor:pointer;padding:12px 0;min-height:44px}
+details.regeln-box .regeln{margin-bottom:12px}
+.sichern{margin:16px 0}
+.sichern .leise{margin:6px 0 0}
+.ende-notiz{margin:8px 0 0;font-weight:600;color:var(--rot)}
+.wertung{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.wertung > div{padding:12px 14px;border-radius:12px;background:var(--blatt);border:1px solid var(--rahmen)}
+.wertung b{display:block;margin-top:2px;font-size:28px;font-variant-numeric:tabular-nums}
+.wertung .gesamt{background:var(--tinte);border-color:var(--tinte);color:#fff}
+.wertung .gesamt .kicker{color:#C9D7E2}
+@media (max-width:520px){ .wertung{grid-template-columns:1fr} }
+
+/* Mappeneinträge: Formen */
+.mk-notizen{margin:10px 0 6px;padding-left:1.2em;font-size:15.5px;line-height:1.45;color:var(--tinte-2)}
+.mk-notizen li{margin:0 0 4px}
+.mk-schreib{margin:0 0 10px;padding:12px 16px 4px;border:2px dashed var(--schiefer);border-radius:10px;background:#fff}
+.mk-stift{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--schiefer-dunkel)}
+.mk-stift svg{width:24px;height:24px;flex:none}
+.mk-tabwrap{margin:0 0 10px}
+.mk-tabelle{width:100%;table-layout:fixed;border-collapse:collapse;background:#fff;font-family:var(--serif);font-size:16.5px;line-height:1.4;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+.mk-tabelle th,.mk-tabelle td{border:1px solid var(--rahmen);padding:8px 10px;vertical-align:top;text-align:left;font-weight:400}
+.mk-tabelle thead th{background:var(--akzent-zart);font-family:var(--sans);font-size:15px;font-weight:700;color:var(--schiefer-dunkel)}
+.mk-tabelle thead th:first-child{width:24%}
+.mk-tabelle tbody th{font-weight:700;background:var(--papier)}
+.leerzelle{color:var(--tinte-2)}
+.mk-tabelle.zeittafel{background:transparent}
+.mk-tabelle.zeittafel th,.mk-tabelle.zeittafel td{border:0;border-bottom:1px solid var(--rahmen-zart)}
+.mk-tabelle.zeittafel thead th{background:transparent;border-bottom:2px solid var(--rahmen)}
+.mk-tabelle.zeittafel thead th:first-child{width:20%;padding-left:34px}
+.mk-tabelle.zeittafel tbody th{position:relative;padding-left:34px;background:transparent;font-family:var(--sans);font-size:16px;font-variant-numeric:tabular-nums;color:var(--schiefer-dunkel)}
+.mk-tabelle.zeittafel tbody th::after{content:"";position:absolute;left:12px;top:0;bottom:0;border-left:3px solid var(--akzent)}
+.mk-tabelle.zeittafel tbody tr:first-child th::after{top:18px}
+.mk-tabelle.zeittafel tbody tr:last-child th::after{bottom:auto;height:18px}
+.mk-tabelle.zeittafel tbody th::before{content:"";position:absolute;left:5px;top:11px;width:11px;height:11px;border-radius:50%;border:3px solid var(--schiefer);background:#fff;z-index:1}
+.mk-ablauf{margin:0 0 10px}
+.mk-ablauf .schritt,.mk-ablauf .ablauf-pfeil{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 16px;align-items:start}
+.mk-ablauf.mit-notizen .schritt,.mk-ablauf.mit-notizen .ablauf-pfeil{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.schritt-text{margin:0;padding:10px 14px;border:2px solid var(--schiefer);border-radius:10px;background:#fff;font-family:var(--serif);font-size:17.5px;line-height:1.4;text-align:center}
+.randnotiz{padding:4px 0 4px 12px;border-left:3px solid var(--ocker);font-size:15.5px;line-height:1.4;color:var(--tinte-2)}
+.randnotiz p{margin:0 0 4px}
+.ablauf-pfeil > span{display:flex;justify-content:center;color:var(--schiefer)}
+.ablauf-pfeil svg{width:26px;height:30px;display:block}
+@media (max-width:600px){ .mk-ablauf.mit-notizen .schritt,.mk-ablauf.mit-notizen .ablauf-pfeil{grid-template-columns:minmax(0,1fr)} }
+.mk-schaubild{position:relative;margin:4px 0 8px}
+.sb-reihe{display:flex;justify-content:space-evenly;align-items:center;gap:16px;margin:0 0 64px}
+.sb-reihe:last-child{margin-bottom:4px}
+.sb-knoten{position:relative;z-index:1;flex:0 1 30%;min-width:0;padding:10px 12px;border:2px solid var(--schiefer);border-radius:10px;background:#fff;font-family:var(--serif);font-size:16px;line-height:1.35;text-align:center;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.sb-reihe.n1 .sb-knoten{flex-basis:60%}
+.sb-reihe.n2 .sb-knoten{flex-basis:40%}
+.mk-schaubild[data-form="wirkungsgefuege"] .sb-knoten{border-color:var(--ocker);background:#FFFCF4}
+.sb-pfeile{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.sb-pfeile .pfeil{fill:none;stroke:#24344D;stroke-width:2.2px;stroke-linecap:round}
+.sb-pfeile .spitze{fill:#24344D}
+.sb-pfeile .pfeil-text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;fill:#24344D;stroke:#FFFDF9;stroke-width:5px;stroke-linejoin:round;paint-order:stroke}
+.karte-blatt.gross .mk-tabelle{font-size:17.5px}
+.karte-blatt.gross .sb-knoten,.karte-blatt.gross .schritt-text{font-size:18px}
+#druck{display:none}
+body.drucken #druck{display:block;position:absolute;left:-10000px;top:0;width:680px;max-width:none;margin:0;padding:0}
+@page{margin:14mm}
+
+/* Mappe (Overlay) */
+.overlay{position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;background:var(--papier);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.overlay-kopf{position:sticky;top:0;z-index:2;background:var(--tinte);color:#fff;padding-top:env(safe-area-inset-top)}
+.overlay-kopf .leiste-in{justify-content:space-between;flex-wrap:wrap}
+.overlay-kopf h2{margin:0;font-size:20px;color:#fff}
+.overlay-kopf .btn{background:#fff;color:var(--tinte);border-color:#fff;min-height:44px;padding:8px 14px}
+
+/* Ende */
+.auftrag{margin:18px 0;padding:16px 18px;border-radius:12px;background:var(--akzent-zart);border:1px solid #C9D7E2}
+.auftrag p{margin:6px 0 0;font-family:var(--serif);font-size:20px;line-height:1.5}
+.nb-box{margin:18px 0;padding:14px 18px;border-radius:12px;background:var(--rot-zart);border:1px solid #DDB3A9}
+.nb-box h3{margin:0 0 6px;font-size:18px;color:var(--rot)}
+.nb-box ul{margin:0;padding-left:1.2em}
+.offene-fragen{margin:26px 0;padding:18px;border-radius:12px;background:var(--tinte);color:#fff}
+.offene-fragen .kicker{color:#C9D7E2}
+.offene-fragen ol{margin:8px 0 0;padding-left:1.3em;font-family:var(--serif);font-size:20px;line-height:1.45}
+.offene-fragen li{margin:0 0 10px}
+.code-box{margin:30px 0 0;text-align:center}
+.code{display:inline-block;margin:8px 0 6px;padding:12px 20px;border-radius:12px;background:var(--blatt);border:2px solid var(--schiefer);font-size:clamp(20px,5.5vw,30px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.03em;overflow-wrap:anywhere}
+
+/* Lehrkraft */
+.lehrkraft-link{margin-top:44px;text-align:center}
+.lehrkraft-link button{background:none;border:none;color:var(--tinte-2);text-decoration:underline;font-size:14px;padding:12px 16px;min-height:44px}
+.knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.raster3{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}
+@media (max-width:520px){ .raster3{grid-template-columns:1fr} }
+.raster3 label{font-weight:700;font-size:15px}
+details.lk-schloss{background:var(--blatt);border:1px solid var(--rahmen);border-radius:10px;padding:4px 16px;margin:0 0 10px}
+details.lk-schloss summary{font-weight:700;cursor:pointer;padding:12px 0;min-height:44px}
+.lk-inhalt{padding:0 0 12px;font-size:16px}
+.lk-inhalt h4{margin:14px 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--schiefer)}
+.lk-inhalt p{margin:0 0 6px}
+.lk-inhalt ol{margin:0;padding-left:1.3em}
+.lk-inhalt li{margin:0 0 8px}
+.lk-karten .mappe-raum{margin-bottom:14px}
+.richtig-opt{font-weight:700;color:var(--gruen)}
+.falsch-opt{color:var(--tinte-2)}
+.lk-tabelle{display:block;overflow-x:auto;max-width:100%;border-collapse:collapse;font-size:15px}
+.lk-tabelle td,.lk-tabelle th{border-top:1px solid var(--rahmen-zart);padding:6px 6px 6px 0;vertical-align:top;text-align:left}
+.lk-tabelle th{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinte-2)}
+@media print{ .leiste,.lehrkraft-link,.overlay-kopf .btn,.mappe-knopf,.sichern,.knoepfe{display:none !important} body{background:#fff}
+  body.drucken > *:not(#druck){display:none !important} body.drucken #druck{display:block !important;position:static;left:auto;width:680px;max-width:none;margin:0 auto;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #druck h1{font-family:var(--serif);font-size:24pt;margin:0 0 4pt} #druck .karte-blatt,#druck .mappe-raum{break-inside:avoid}
+  #druck .karte-blatt{box-shadow:none} }
+@media (prefers-reduced-motion: reduce){ *{transition:none !important;scroll-behavior:auto !important} }
+</style>
+</head>
+<body>
+<header class="leiste hidden" id="leiste"><div class="leiste-in">
+  <div class="kopf-titel"><span class="marke" id="marke"></span><span class="team" id="kopfteam"></span></div>
+  <ol class="punkte" id="punkte" aria-label="Räume"></ol>
+  <div class="uhr" aria-live="off"><span class="uhr-label">Zeit</span><span class="restzeit" id="uhr">00:00</span><span class="abzug" id="abzug" aria-live="polite"></span></div>
+  <button class="mappe-knopf" id="mappeknopf" type="button">Mappe<span class="zahl" id="mappezahl">0</span></button>
+</div></header>
+<main class="wrap" id="app"><p style="margin-top:40px;font-size:20px">Das Spiel startet nicht? Diese Datei nicht in der Dateivorschau öffnen, sondern über den Link bzw. QR-Code in Safari.</p></main>
+<div class="overlay hidden" id="mappe" role="dialog" aria-modal="true" aria-labelledby="mappetitel">
+  <div class="overlay-kopf"><div class="leiste-in">
+    <h2 id="mappetitel">Mappe</h2>
+    <div class="uhr"><span class="uhr-label">Zeit</span><span class="restzeit">00:00</span></div>
+    <button class="btn" id="mappezu" type="button">Zurück zum Raum</button>
+  </div></div>
+  <div class="wrap" id="mappeinhalt"></div>
+</div>
+<div class="wrap" id="druck" aria-hidden="true"></div>
+
+<script>
+const DATA_B64 = "eyJ2ZXJzaW9uIjogImktZjU0YzdhMzA2MCIsICJxdWVsbGUiOiAiRnJhZ2Vuc2V0Lm1kIiwgInNwZWljaGVyIjogImFrdGUxOTE5X3MxIiwgInNhbHoiOiAiYWt0ZS0xOTE5LWZyaWVkZW4iLCAicGluX2giOiAzOTYxMjY5NjE5MTQ0NTU3LCAia29zdGVuIjogeyJmZWhsZXIiOiBbMSwgMSwgMl0sICJ0aXBwIjogMSwgIm5vdCI6IDMsICJrbGVtbV9zIjogNjAsICJrbGVtbV9hbGxlIjogMywgInJ1ZWNrbWVsZHVuZ19iZWkiOiAyLCAibm90X2FiX2ZlaGxlciI6IDIsICJhdWZiZXdhaHJlbl90YWdlIjogMjEsICJ1bnRlcmJyZWNodW5nX21pbiI6IDMwLCAibWFwcGVfcGF1c2VfcyI6IDMwMH0sICJyZWdlbG4iOiBbeyJhbiI6ICJEaWUgPGI+VWhyPC9iPiB6w6RobHQgYWIg4oCeQWt0ZSDDtmZmbmVu4oCcIGhvY2guIEZlaGx2ZXJzdWNoZSwgVGlwcHMgdW5kIGRlciBOb3RzY2hsw7xzc2VsIGdlYmVuIDxiPlN0cmFmbWludXRlbjwvYj4uIEdld2VydGV0IHdpcmQgZGllIEdlc2FtdHplaXQ6IGdlc3BpZWx0ZSBaZWl0IHBsdXMgU3RyYWZtaW51dGVuLiBOZXVsYWRlbiBzZXR6dCBuaWNodHMgenVyw7xjay4iLCAiYXVzIjogIklociBzcGllbHQgPGI+b2huZSBVaHI8L2I+LiBMZXN0IGplZGVuIEFic2Nobml0dCBncsO8bmRsaWNoLCBiZXZvciBpaHIgZWluIFNjaGxvc3MgcHLDvGZ0LiJ9LCAiSWhyIGFyYmVpdGV0IG1pdCBkZW0gPGI+U2NodWxidWNoPC9iPi4gSmVkZXIgUmF1bSBzYWd0IGV1Y2gsIHdlbGNoZW4gQWJzY2huaXR0IGlociBsZXN0LiBMZXN0IGlobiBnYW56LiBEYW5uIMO2ZmZuZXQgZGllIFNjaGzDtnNzZXIuIiwgIkRpZSBSw6R1bWUgdW5kIGRpZSBTY2hsw7Zzc2VyIGRhcmluIGdlaGVuIDxiPm5hY2hlaW5hbmRlcjwvYj4gYXVmLiBEYXMgbsOkY2hzdGUgU2NobG9zcyBlcnNjaGVpbnQsIHNvYmFsZCBkYXMgdm9yaWdlIG9mZmVuIGlzdC4iLCB7ImFuIjogIkZlaGx2ZXJzdWNoZSBnZWJlbiBTdHJhZm1pbnV0ZW46IGRlciAxLiB1bmQgMi4gamUgPGI+MSBTdHJhZm1pbnV0ZTwvYj4sIGFiIGRlbSAzLiBqZSA8Yj4yIFN0cmFmbWludXRlbjwvYj4uIE5hY2ggamVkZW0gZHJpdHRlbiBGZWhsdmVyc3VjaCBrbGVtbXQgZGFzIFNjaGxvc3MgNjAgU2VrdW5kZW4uIERpZXNlbGJlIGZhbHNjaGUgQW50d29ydCB6d2VpbWFsIGhpbnRlcmVpbmFuZGVyIHrDpGhsdCBuaWNodC4iLCAiYXVzIjogIk5hY2ggamVkZW0gZHJpdHRlbiBGZWhsdmVyc3VjaCBrbGVtbXQgZGFzIFNjaGxvc3MgPGI+NjAgU2VrdW5kZW48L2I+LiBEaWVzZWxiZSBmYWxzY2hlIEFudHdvcnQgendlaW1hbCBoaW50ZXJlaW5hbmRlciB6w6RobHQgbmljaHQuIn0sICJCZWkgTMO8Y2tlbnRleHRlbiwgWnVvcmRudW5nZW4gdW5kIFJlaWhlbmZvbGdlbiBlcmZhaHJ0IGlociA8Yj5laW5tYWw8L2I+IChiZWltIDIuIEZlaGx2ZXJzdWNoKSwgd2llIHZpZWwgc2Nob24gc3RpbW10LiBEaWUgQW5nYWJlIGJsZWlidCBhbSBTY2hsb3NzIHN0ZWhlbi4gU29uc3QgaGVpw590IGVzIG51ciDigJ5mYWxzY2jigJwuIiwgeyJhbiI6ICJKZSBTY2hsb3NzIGdpYnQgZXMgPGI+endlaSBUaXBwczwvYj4sIG5hY2hlaW5hbmRlciwgamUgMSBTdHJhZm1pbnV0ZS4gV2VyIGJlaWRlIFRpcHBzIGdlbm9tbWVuIGhhdCB1bmQgendlaW1hbCBkYW5lYmVubGFnLCBrYW5uIGRlbiA8Yj5Ob3RzY2hsw7xzc2VsPC9iPiBuZWhtZW4gKDMgU3RyYWZtaW51dGVuKS4gRXIgw7ZmZm5ldCBkYXMgU2NobG9zcywgemVpZ3QgYWJlciBrZWluZSBFcmtsw6RydW5nLiBEYW5uIGxlc3QgaWhyIGRpZSBTdGVsbGUgc2VsYnN0IG5hY2guIiwgImF1cyI6ICJKZSBTY2hsb3NzIGdpYnQgZXMgPGI+endlaSBUaXBwczwvYj4sIG5hY2hlaW5hbmRlci4gV2VyIGJlaWRlIFRpcHBzIGdlbm9tbWVuIGhhdCB1bmQgendlaW1hbCBkYW5lYmVubGFnLCBrYW5uIGRlbiA8Yj5Ob3RzY2hsw7xzc2VsPC9iPiBuZWhtZW4uIEVyIMO2ZmZuZXQgZGFzIFNjaGxvc3MsIHplaWd0IGFiZXIga2VpbmUgRXJrbMOkcnVuZy4gRGFubiBsZXN0IGlociBkaWUgU3RlbGxlIHNlbGJzdCBuYWNoLiJ9LCB7ImFuIjogIklzdCBlaW4gUmF1bSBnZXNjaGFmZnQsIGVyc2NoZWludCBlaW4gPGI+RWludHJhZyBmw7xyIGV1cmUgTWFwcGU8L2I+LiDDnGJlcnRyYWd0IGlobi4gU29sYW5nZSBlciBvZmZlbiBpc3QsIHN0ZWh0IGRpZSBVaHIsIGjDtmNoc3RlbnMgNSBNaW51dGVuIGplIFJhdW0uIE1pdCDigJ5BYmdlc2NocmllYmVu4oCcIGdlaHQgZXMgaW4gZGVuIG7DpGNoc3RlbiBSYXVtLiIsICJhdXMiOiAiSXN0IGVpbiBSYXVtIGdlc2NoYWZmdCwgZXJzY2hlaW50IGVpbiA8Yj5FaW50cmFnIGbDvHIgZXVyZSBNYXBwZTwvYj4uIMOcYmVydHJhZ3QgaWhuLiBNaXQg4oCeQWJnZXNjaHJpZWJlbuKAnCBnZWh0IGVzIGluIGRlbiBuw6RjaHN0ZW4gUmF1bS4ifSwgIkFsbGUgRWludHLDpGdlIGZpbmRldCBpaHIgamVkZXJ6ZWl0IHVudGVyIOKAnk1hcHBl4oCcIG9iZW4sIGRvcnQgc3RlaGVuIGF1Y2ggZGllc2UgUmVnZWxuLiBTaWNoZXJ0IGRpZSBNYXBwZSBhbSBFbmRlIG1pdCDigJ5NYXBwZSBzaWNoZXJuIChQREYp4oCcLiBBdWYgZGllc2VtIGlQYWQgYmxlaWJ0IGRhcyBTcGllbCAyMSBUYWdlLiBJc3QgZGllIFN0dW5kZSB2b3JiZWksIMO2ZmZuZXQgaWhyIGVzIGluIGRlciBuw6RjaHN0ZW4gU3R1bmRlIGVpbmZhY2ggd2llZGVyIHVuZCBzcGllbHQgd2VpdGVyLiJdLCAibGsiOiB7ImVya2VubnRuaXN6aWVsIjogIkRpZSBTdVMgZHVyY2hzY2hhdWVuLCB3YXJ1bSBkZXIgRnJpZWRlbiB2b24gMTkxOSBuaWNodCB0cnVnOiBJbiBEZXV0c2NobGFuZCB3dXJkZW4gZGllIHZvbiBkZXIgT0hMIGVpbmdlc3RhbmRlbmUgTmllZGVybGFnZSB1bmQgZGllIGVudHTDpHVzY2h0ZSBIb2ZmbnVuZyBhdWYgZWluZW4gV2lsc29uLUZyaWVkZW4gZGVuIERlbW9rcmF0ZW4gYW5nZWxhc3RldCwgaW4gRXVyb3BhIHZlcnRlaWx0ZW4gZGllIFNpZWdlciBkYXMgU2VsYnN0YmVzdGltbXVuZ3NyZWNodCBuYWNoIGVpZ2VuZW0gTnV0emVuLCB1bmQgZGllIG5ldWVuIE5hdGlvbmFsc3RhYXRlbiBtYWNodGVuIE5hY2hiYXJuIHp1IE1pbmRlcmhlaXRlbi4ifSwgInRpdGVsIjogIkFrdGUgMTkxOSIsICJ1bnRlcnRpdGVsIjogIkZyaWVkZW4gb2huZSBGcmllZGVuPyIsICJyYWhtZW4iOiAiSW0gTm92ZW1iZXIgMTkxOCBzY2h3ZWlnZW4gZGllIFdhZmZlbi4gRnJpZWRlbiB3aXJkIGRhcmF1cyBuaWNodCwgd2VkZXIgaW4gRGV1dHNjaGxhbmQgbm9jaCBpbiBFdXJvcGEuIElociDDtmZmbmV0IGRpZSBBa3RlIDE5MTkgUmF1bSBmw7xyIFJhdW0uIEV1ZXIgTWF0ZXJpYWwgaXN0IGRhcyBTY2h1bGJ1Y2gsIFMuIDYy4oCTNjc6IEplZGVyIFJhdW0gaXN0IGVpbiBBYnNjaG5pdHQsIGRlciBsZXR6dGUgdmVyYmluZGV0IHNpZS4gTGVzdCBqZWRlbiBBYnNjaG5pdHQgZ2FueiwgZGFubiDDtmZmbmV0IGRpZSBTY2hsw7Zzc2VyLiBOYWNoIGplZGVtIFJhdW0gw7xiZXJ0cmFndCBpaHIgZWluZW4gRWludHJhZyBpbiBldXJlIE1hcHBlOiBtYWwgZWluZSBUYWJlbGxlLCBtYWwgZWluZSBaZWl0dGFmZWwsIG1hbCBlaW4gU2NoYXViaWxkLiIsICJsZWl0ZnJhZ2UiOiAiV2FydW0gYnJhY2h0ZSBkYXMgS3JpZWdzZW5kZSAxOTE4LzE5IGtlaW5lbiBkYXVlcmhhZnRlbiBGcmllZGVuPyIsICJyYWV1bWUiOiBbeyJpZCI6ICJyMSIsICJuciI6IDEsICJ0aXRlbCI6ICJLcmllZ3NlbmRlIGltIE9zdGVuIHVuZCBpbSBXZXN0ZW4iLCAiYnVjaHN0ZWxsZSI6ICJTLiA2MiwgWi4gMSDigJMgUy4gNjMsIFouIDQxIiwgInNjaGxvZXNzZXIiOiBbeyJpZCI6ICJzMSIsICJuciI6IDEsICJ0eXAiOiAienVvcmRuZW4iLCAibmFtZSI6ICJXZXIgd29sbHRlIHdhcz8iLCAibGsiOiB7ImtuaWZmbGlnIjogIlp3ZWkgQmVmcmVpdW5nc2lkZWVuIGxpZWdlbiBuYWggYmVpZWluYW5kZXIgKEtvbG9uaWFsdsO2bGtlciBiZWkgTGVuaW4sIFNlbGJzdGJlc3RpbW11bmcgYmVpIFdpbHNvbikuIEVpbiBXYWZmZW5zdGlsbHN0YW5kIG5hY2ggZGVtIFByb2dyYW1tIGVpbmVzIEtyaWVnc2dlZ25lcnMgdmVybGFuZ3QsIGRlbiBTYXR6IHp1IFouIDIy4oCTMjUgenUga2VubmVuOiBEaWUgT0hMIGdyaWZmIGF1ZiBXaWxzb25zIFByb2dyYW1tIHp1csO8Y2suIERlbiDigJ5EaWt0YXRmcmllZGVu4oCcIHZlcmJpbmRlbiB2aWVsZSBtaXQgVmVyc2FpbGxlcyB1bmQgZGFtaXQgbWl0IGRlbiBTaWVnZXJuLCBpbSBCdWNoIHN0ZWh0IGVyIGbDvHIgQnJlc3QtTGl0b3dzay4g4oCeQXRlbXBhdXNl4oCcIHZlcmJpbmRlbiBLZW5uZXIgbWl0IExlbmlucyBUYWt0aWsgaW4gQnJlc3QtTGl0b3dzaywgaW0gQnVjaCBnZWjDtnJ0IHNpZSB6dXIgT0hMLiDigJ5WZXJzdMOkbmRpZ3VuZ3NmcmllZGVu4oCcIGtsaW5ndCBuYWNoIExlbmluIG9kZXIgV2lsc29uLCBzdGVodCBhYmVyIGluIGRlbSBTYXR6LCBtaXQgZGVtIGRpZSBPSEwgaWhyZSBHZWduZXIgYmVsYXN0ZXQuIn0sICJ0aXBwcyI6IFsiTGVuaW4gdW5kIFdpbHNvbiBoYWJlbiBqZSB6d2VpIFppZWxlLCBkaWUgZGV1dHNjaGUgRsO8aHJ1bmcgdmllci4gTGVuaW5zIFppZWxlIHN0ZWhlbiBhdWYgUy4gNjIsIFouIDPigJM2LCBXaWxzb25zIDE0IFB1bmt0ZSBpbiBaLiAyN+KAkzMyLiBBbGxlcyBhbmRlcmUgZ2Vow7ZydCB6dXIgZGV1dHNjaGVuIEbDvGhydW5nIChaLiA24oCTOSB1bmQgWi4gMjIgYmlzIFMuIDYzLCBaLiA0MSkuIiwgIkRpZSBCZWZyZWl1bmcgZGVyIEtvbG9uaWFsdsO2bGtlciBzdGVodCBiZWkgTGVuaW4sIG5pY2h0IGJlaSBXaWxzb24uIERlbiDigJpEaWt0YXRmcmllZGVu4oCYIHp3YW5nIGRhcyBSZWljaCBSdXNzbGFuZCBhdWYuIERpZSDigJpBdGVtcGF1c2XigJggd29sbHRlIGltIEJ1Y2ggZGllIGRldXRzY2hlIE1pbGl0w6RyZsO8aHJ1bmcsIG5pY2h0IExlbmluLiJdLCAiZXJrbGFlcnVuZyI6ICJMZW5pbiB0cmF0IGbDvHIgZWluZW4gRnJpZWRlbiBvaG5lIEdlYmlldHNhYnRyZXR1bmdlbiB1bmQgRW50c2Now6RkaWd1bmdlbiB1bmQgZsO8ciBkaWUgQmVmcmVpdW5nIGRlciBLb2xvbmlhbHbDtmxrZXIgZWluIChTLiA2MiwgWi4gM+KAkzYpLiBXaWxzb25zIDE0IFB1bmt0ZSB2ZXJzcHJhY2hlbiBlaW5lbiBtaWxkZW4gRnJpZWRlbiBvaG5lIFNpZWdlciB1bmQgQmVzaWVndGUsIGVpbmUgUGFydG5lcnNjaGFmdCBkZW1va3JhdGlzY2hlciBOYXRpb25lbiB1bmQgZGFzIFNlbGJzdGJlc3RpbW11bmdzcmVjaHQgKFouIDI34oCTMzIpLiBEYXMgUmVpY2ggendhbmcgUnVzc2xhbmQgZWluZW4g4oCeRGlrdGF0ZnJpZWRlbuKAnCBhdWYgKFouIDbigJM5KS4gRGllIE9ITCBiZXJpZWYgc2ljaCBlcnN0IGluIGRlciBOaWVkZXJsYWdlIGF1ZiBkYXMgUHJvZ3JhbW0gZGVzIEtyaWVnc2dlZ25lcnMgV2lsc29uOiBTaWUgd29sbHRlIGVpbmUgQXRlbXBhdXNlIHVuZCBkaWUgVmVyYW50d29ydHVuZyBkZW4gQmVmw7xyd29ydGVybiBlaW5lcyBWZXJzdMOkbmRpZ3VuZ3NmcmllZGVucyB6dXNjaGllYmVuIChaLiAyMuKAkzI2LCBaLiAzMyDigJMgUy4gNjMsIFouIDQxKS4iLCAiZnJhZ2UiOiAiV2VyIHZlcmZvbGd0ZSBkaWVzZXMgWmllbCAxOTE3LzE4IGxhdXQgQnVjaHRleHQ/IiwgImFubGVpdHVuZyI6ICJXw6RobHQgYmVpIGplZGVyIEF1c3NhZ2UgZWluZSBLYXRlZ29yaWUuIiwgImthdGVnb3JpZW4iOiBbIkxlbmluIHVuZCBkaWUgQm9sc2NoZXdpa2kiLCAiVVMtUHLDpHNpZGVudCBXaWxzb24iLCAiZGllIGRldXRzY2hlIEbDvGhydW5nIl0sICJlbGVtZW50ZSI6IFt7InQiOiAiQWxsZSBLb2xvbmlhbHbDtmxrZXIgYmVmcmVpZW4uIiwgImsiOiAwLCAiYiI6ICJTLiA2MiwgWi4gNeKAkzYifSwgeyJ0IjogIkVpbiBGcmllZGVuIGFsbGVyIFNlaXRlbiBvaG5lIEdlYmlldHNhYnRyZXR1bmdlbiB1bmQgS3JpZWdzZW50c2Now6RkaWd1bmdlbi4iLCAiayI6IDAsICJiIjogIlouIDXigJM2In0sIHsidCI6ICJFaW4gRnJpZWRlbiwgZGVyIHdlZGVyIFNpZWdlciBub2NoIEJlc2llZ3RlIGZlc3RzdGVsbHQuIiwgImsiOiAxLCAiYiI6ICJaLiAyOOKAkzI5In0sIHsidCI6ICJFaW5lIFBhcnRuZXJzY2hhZnQgZGVtb2tyYXRpc2NoZXIgTmF0aW9uZW4gc2NoYWZmZW4sIGRpZSBhdWYgZGVtIFNlbGJzdGJlc3RpbW11bmdzcmVjaHQgYmVydWh0LiIsICJrIjogMSwgImIiOiAiWi4gMzDigJMzMiJ9LCB7InQiOiAiRWluIFdhZmZlbnN0aWxsc3RhbmQgYXVmIGRlciBHcnVuZGxhZ2UgZGVzIFByb2dyYW1tcyBlaW5lcyBLcmllZ3NnZWduZXJzLiIsICJrIjogMiwgImIiOiAiWi4gMjLigJMyNSwgRm9yZGVydW5nIGRlciBPSEwgbmFjaCBkZW4gMTQgUHVua3RlbiBXaWxzb25zIn0sIHsidCI6ICJEZW4gZWlnZW5lbiBUcnVwcGVuIGVpbmUgQXRlbXBhdXNlIHZlcnNjaGFmZmVuLiIsICJrIjogMiwgImIiOiAiWi4gMzPigJMzNCJ9LCB7InQiOiAiRWluIEZyaWVkZW4sIGRlbiBkYXMgQnVjaCBlaW5lbiDigJpEaWt0YXRmcmllZGVu4oCYIG5lbm50LiIsICJrIjogMiwgImIiOiAiWi4gNuKAkzksIEJyZXN0LUxpdG93c2sifSwgeyJ0IjogIkRpZSBOaWVkZXJsYWdlIGRlbmVuIGFubGFzdGVuLCBkaWUgZWluZW4gVmVyc3TDpG5kaWd1bmdzZnJpZWRlbiBnZWZvcmRlcnQgaGF0dGVuLiIsICJrIjogMiwgImIiOiAiWi4gMzUg4oCTIFMuIDYzLCBaLiAzOCJ9XX1dLCAibWFwcGUiOiB7InRpdGVsIjogIktyaWVnc2VuZGUgMTkxODogendlaSBXZWdlIGF1cyBkZW0gS3JpZWciLCAiZm9ybSI6ICJ0YWJlbGxlIiwgIm5vdGl6ZW4iOiBbXSwgImtvcGYiOiBbIktyaXRlcml1bSIsICJPc3RlbjogQnJlc3QtTGl0b3dzayIsICJXZXN0ZW46IEZyaWVkZW5zYW5nZWJvdCBkZXIgT0hMIl0sICJ6ZWlsZW4iOiBbWyJEYXR1bSIsICIzLjMuMTkxOCIsICIyOS45LjE5MTgiXSwgWyJMYWdlIiwgIkRhcyBSZWljaCBrYW5uIGplZGVyemVpdCB3ZWl0ZXJrw6RtcGZlbi4iLCAiOC44LiBlbmdsaXNjaGUgVHJ1cHBlbiBkdXJjaGJyZWNoZW4gZGllIEZyb250IOKGkiBMdWRlbmRvcmZmOiBEZXIgS3JpZWcgbXVzcyBlbmRlbi4iXSwgWyJHcnVuZGxhZ2UiLCAi4oCeRGlrdGF0ZnJpZWRlbuKAnCBkZXMgUmVpY2hzIiwgIldpbHNvbnMgMTQgUHVua3RlOiBtaWxkZXIgRnJpZWRlbiwgU2VsYnN0YmVzdGltbXVuZ3NyZWNodC4gT0hMIHZlcmxhbmd0IGRhenUgZWluZSBwYXJsYW1lbnRhcmlzY2hlIFJlZ2llcnVuZy4iXSwgWyJOdXR6ZW4gZsO8ciBkaWUgZGV1dHNjaGUgRsO8aHJ1bmciLCAiUG9sZW4gdW5kIEJhbHRpa3VtIGFscyBJbnRlcmVzc2VuZ2ViaWV0IiwgIkF0ZW1wYXVzZSwgTmllZGVybGFnZSBkZW4gUGFybGFtZW50YXJpZXJuIHp1c2NoaWViZW4iXSwgWyJWZXJsdXN0ZSIsICJSdXNzbGFuZDoga25hcHAgMSw1IE1pby4ga23CsiwgNjAgTWlvLiBNZW5zY2hlbiIsICJzaWVoZSBSYXVtIDMiXV19LCAiYW5zYWdlIjogIlJhdW0gMSDigJMgS3JpZWdzZW5kZSBpbSBPc3RlbiB1bmQgaW0gV2VzdGVuLiBMZXN0IFMuIDYyIGJpcyBTLiA2MyBvYmVuLCBhbHNvIGJpcyB6dXIgw5xiZXJzY2hyaWZ0IOKAnk9rdG9iZXJyZWZvcm1lbiB1bmQgTm92ZW1iZXJyZXZvbHV0aW9uIDE5MTjigJwsIG1pdCBkZXIgUmFuZHNwYWx0ZS4gRGFubiDDtmZmbmV0IGRhcyBTY2hsb3NzLiIsICJwcnVlZmF1ZnRyYWciOiAiTGVzdCBTLiA2MiBiaXMgUy4gNjMgb2JlbiBzZWxic3Q6IFdlbGNoZW4gRnJpZWRlbiBlcnp3YW5nIGRhcyBSZWljaCBpbSBPc3RlbiDigJMgdW5kIHdhcyBiZXp3ZWNrdGUgZGllIE9ITCBtaXQgaWhyZW0gRnJpZWRlbnNhbmdlYm90IGltIFdlc3Rlbj8ifSwgeyJpZCI6ICJyMiIsICJuciI6IDIsICJ0aXRlbCI6ICJPa3RvYmVyIHVuZCBOb3ZlbWJlciAxOTE4IiwgImJ1Y2hzdGVsbGUiOiAiUy4gNjMsIFouIDEg4oCTIFMuIDY0LCBaLiA1NSIsICJzY2hsb2Vzc2VyIjogW3siaWQiOiAiczIiLCAibnIiOiAyLCAidHlwIjogInJlaWhlbmZvbGdlIiwgIm5hbWUiOiAiSGVyYnN0IDE5MTgiLCAibGsiOiB7ImtuaWZmbGlnIjogIldlciBsaWVzdCwgZmluZGV0IGRpZSBFcmVpZ25pc3NlIGluIGRlciBSZWloZW5mb2xnZSBkZXMgVGV4dGVzLCBkYXMgU2NobG9zcyBzaWNoZXJ0IGFsc28gdm9yIGFsbGVtIGRpZSBDaHJvbm9sb2dpZSBmw7xyIFNjaGxvc3MgMTAuIE9obmUgTGVzZW4gc2V0emVuIHZpZWxlIExpZWJrbmVjaHQgdm9yIFNjaGVpZGVtYW5uLiBEaWUgRmx1Y2h0IGRlcyBLYWlzZXJzIHdpcmQgb2Z0IHZvciBkZW4gOS4gTm92ZW1iZXIgZ2VsZWd0LCBkYWJlaSB3dXJkZSBzZWluIFRocm9udmVyemljaHQgdmVya8O8bmRldCwgYmV2b3IgZXIgZ2luZy4gT2t0b2JlcnJlZm9ybWVuIHVuZCBNZXV0ZXJlaSBsaWVnZW4gbnVyIGVpbmVuIFRhZyBhdXNlaW5hbmRlci4gRmFjaHdpc3NlbiBmw7xyIGRpZSBMZWhya3JhZnQ6IERlciBPcGVyYXRpb25zYmVmZWhsIGRlciBTZWVrcmllZ3NsZWl0dW5nIHN0YW1tdCB2b20gMjQuMTAuLCBkZXNoYWxiIGZyYWd0IGRhcyBTY2hsb3NzIG5hY2ggZGVyIE1ldXRlcmVpLCBkaWUgaW4gamVkZW0gRmFsbCBuYWNoIGRlbSAyOC4xMC4gbGllZ3QuIn0sICJ0aXBwcyI6IFsiRGFzIEJ1Y2ggZXJ6w6RobHQgYWxsZSBhY2h0IEVyZWlnbmlzc2UgaW4gaWhyZXIgemVpdGxpY2hlbiBSZWloZW5mb2xnZSAoUy4gNjMsIFouIDggYmlzIFMuIDY0LCBaLiA1MSkuIE5vdGllcnQgenUgamVkZXIgS2FydGUgZGFzIERhdHVtIGF1cyBkZW0gVGV4dDogMy4xMC4sIDI4LjEwLiwgMjkuMTAuLCA5LjExLiwgMTAuMTEuIG9kZXIgMTEuMTEuIiwgIkFtIDkuIE5vdmVtYmVyIGdpYnQgenVlcnN0IE1heCB2b24gQmFkZW4gZ2VnZW4gTWl0dGFnIGRlbiBUaHJvbnZlcnppY2h0IGJla2FubnQsIGRhbm4gcnVmdCBTY2hlaWRlbWFubiBkaWUgUmVwdWJsaWsgYXVzLCBrdXJ6IGRhbmFjaCBMaWVia25lY2h0LiBEZXIgS2Fpc2VyIGdlaHQgZXJzdCBhbSBNb3JnZW4gZGVzIDEwLiBOb3ZlbWJlciBpbnMgRXhpbC4iXSwgImVya2xhZXJ1bmciOiAiMy4xMC4gTWF4IHZvbiBCYWRlbiB3aXJkIEthbnpsZXIg4oaSIDI4LjEwLiBPa3RvYmVycmVmb3JtZW4g4oaSIDI5LjEwLiBNZXV0ZXJlaSBnZWdlbiBkZW4gQmVmZWhsIHp1bSBBdXNsYXVmZW4g4oaSIDkuMTEuIGdlZ2VuIE1pdHRhZyBUaHJvbnZlcnppY2h0IHZlcmvDvG5kZXQsIG9obmUgRWludmVyc3TDpG5kbmlzIGRlcyBLYWlzZXJzIOKGkiBTY2hlaWRlbWFubiBydWZ0IGRpZSBSZXB1YmxpayBhdXMg4oaSIGt1cnogZGFuYWNoIExpZWJrbmVjaHQg4oaSIDEwLjExLiBkZXIgS2Fpc2VyIGdlaHQgaW5zIEV4aWwg4oaSIDExLjExLiBFcnpiZXJnZXIgdW50ZXJ6ZWljaG5ldCAoUy4gNjMsIFouIDjigJM0NiwgUy4gNjQsIFouIDQ34oCTNTEpLiIsICJmcmFnZSI6ICJCcmluZ3QgZGllIEVyZWlnbmlzc2UgbGF1dCBCdWNodGV4dCBpbiBkaWUgemVpdGxpY2hlIFJlaWhlbmZvbGdlLCBkYXMgZnLDvGhlc3RlIHp1ZXJzdC4iLCAiYW5sZWl0dW5nIjogIlRpcHB0IGRpZSBLYXJ0ZW4gaW4gZGVyIHJpY2h0aWdlbiBSZWloZW5mb2xnZSBhbi4gTm9jaG1hbCBBbnRpcHBlbiBuaW1tdCBlaW5lIEthcnRlIHdpZWRlciBoZXJhdXMuIiwgImVsZW1lbnRlIjogW3sidCI6ICJFaW4gbGliZXJhbGVyIFByaW56IHdpcmQgUmVpY2hza2FuemxlciB1bmQgaG9sdCBBYmdlb3JkbmV0ZSBpbiBkaWUgUmVnaWVydW5nLiIsICJiIjogIjMuMTAuMTkxOCwgUy4gNjMsIFouIDjigJMxMiJ9LCB7InQiOiAiUmVpY2hza2FuemxlciB1bmQgUmVnaWVydW5nIGJyYXVjaGVuIGZvcnRhbiBkYXMgVmVydHJhdWVuIGRlcyBQYXJsYW1lbnRzLiIsICJiIjogIjI4LjEwLjE5MTgsIFouIDEz4oCTMTYifSwgeyJ0IjogIk1hdHJvc2VuIGRlciBIb2Noc2VlZmxvdHRlIG1ldXRlcm4gZ2VnZW4gZGVuIEJlZmVobCB6dW0gQXVzbGF1ZmVuLiIsICJiIjogIjI5LjEwLjE5MTgsIFouIDIx4oCTMjMifSwgeyJ0IjogIkRlciBSZWljaHNrYW56bGVyIGdpYnQgZWlnZW5tw6RjaHRpZyBkZW4gVGhyb252ZXJ6aWNodCBkZXMgS2Fpc2VycyBiZWthbm50LiIsICJiIjogIjkuMTEuLCBnZWdlbiBNaXR0YWcsIFouIDI34oCTMzAifSwgeyJ0IjogIlNjaGVpZGVtYW5uIHJ1ZnQgZGllIFJlcHVibGlrIGF1cy4iLCAiYiI6ICI5LjExLiwg4oCed2VuaWcgc3DDpHRlcuKAnCwg4oCeaW4gZGVyIFp3aXNjaGVuemVpdOKAnCwgWi4gMzLigJM0MyJ9LCB7InQiOiAiTGllYmtuZWNodCB2ZXJrw7xuZGV0IGRpZSBTb3ppYWxpc3Rpc2NoZSBSZXB1Ymxpay4iLCAiYiI6ICI5LjExLiwg4oCea3VyeiBuYWNoIFNjaGVpZGVtYW5u4oCcLCBaLiA0M+KAkzQ2In0sIHsidCI6ICJXaWxoZWxtIElJLiBnZWh0IGlucyBob2xsw6RuZGlzY2hlIEV4aWwuIiwgImIiOiAiMTAuMTEuMTkxOCwgbW9yZ2VucywgUy4gNjQsIFouIDQ34oCTNDgifSwgeyJ0IjogIkVyemJlcmdlciB1bnRlcnplaWNobmV0IGRlbiBXYWZmZW5zdGlsbHN0YW5kLiIsICJiIjogIjExLjExLjE5MTgsIFouIDQ44oCTNTEifV19LCB7ImlkIjogInMzIiwgIm5yIjogMywgInR5cCI6ICJsdWVja2VuIiwgIm5hbWUiOiAiV2VyIHRyZWlidCwgd2VyIGJyZW1zdD8iLCAibGsiOiB7ImtuaWZmbGlnIjogIkwxIGRyZWh0IGRpZSBuYWhlbGllZ2VuZGUgQW5uYWhtZSB1bSAoUmVmb3JtIOKGkiBSZXZvbHV0aW9uKS4gTDIgYmlldGV0IHp3ZWkgbWlsaXTDpHJpc2NoIHZlcm7DvG5mdGlnZSBHcsO8bmRlIGFuLCBkZXIgVGV4dCBuZW5udCBlaW5lbiBFaHJiZWdyaWZmLiBMMyBsZWd0IGRhcyBBcmd1bWVudCBkZXIgTVNQRC1BYm9yZG51bmcgbmViZW4gRWJlcnRzIGVpZ2VuZW4gR3J1bmQ6IFdlciBudXIg4oCeTVNQROKAnCB1bmQg4oCeVmVydHJhdWVu4oCcIHdpZWRlcmVya2VubnQsIGdyZWlmdCBkYW5lYmVuLiIsICJiZWxlZyI6ICJMMSBTLiA2MywgWi4gMTnigJMyMCAo4oCeTmljaHQgZGllIE9rdG9iZXJyZWZvcm0sIHNvbmRlcm4gZGFzIEVpbmdlc3TDpG5kbmlzIGRlciBOaWVkZXJsYWdlIOKApuKAnCkuIFdpbHNvbnMgRm9yZGVydW5nIHN0ZWh0IFouIDPigJM1LCBsw7ZzdCBhYmVyIG5pY2h0cyBhdXMuIEwyIFouIDIx4oCTMjMgKEF1c2xhdWZlbiB6dSBlaW5lbSDigJ56dXIgRW50c2NoZWlkdW5nc3NjaGxhY2h0IGhvY2hzdGlsaXNpZXJ0ZW4gS2FtcGYgbWl0IEVuZ2xhbmTigJwsIHVtIGRpZSDigJ5taWxpdMOkcmlzY2hlIEVocmUgenUgcmV0dGVu4oCcKS4gS8O8c3RlbnNjaHV0eiB1bmQgZWluIGJyaXRpc2NoZXIgQW5ncmlmZiBzdGVoZW4gbmljaHQgaW0gVGV4dC4gTDMgWi4gMzfigJM0MCAo4oCeZGEgZXIgZGVuIEVpbmZsdXNzIHNlaW5lciBQYXJ0ZWkgYXVmIGRpZSByYWRpa2FsaXNpZXJ0ZW4gS3LDpGZ0ZSBuaWNodCB2ZXJsaWVyZW4gd29sbHRl4oCcKS4gRGFzIFZlcnRyYXVlbiBkZXMgVm9sa2VzIGlzdCBkYXMgQXJndW1lbnQgZGVyIE1TUEQtQWJvcmRudW5nIGdlZ2Vuw7xiZXIgTWF4IHZvbiBCYWRlbiAoWi4gMzLigJMzNSksIG5pY2h0IEViZXJ0cyBHcnVuZC4gRWluZSBadXNhZ2UgZGVyIE9ITCBzdGVodCBuaWNodCBpbSBUZXh0IChGYWNod2lzc2VuOiBkYXMgQsO8bmRuaXMgRWJlcnTigJNHcm9lbmVyIGVudHN0YW5kIGVyc3QgYW0gMTAuMTEuKS4ifSwgInRpcHBzIjogWyJMw7xja2UgMTogUy4gNjMsIFouIDE54oCTMjAgbmVubnQgZGVuIEF1c2zDtnNlciB1bmQgc2NobGllw590IGF1c2Ryw7xja2xpY2ggZWluZW4gYW5kZXJlbiBhdXMuIEzDvGNrZSAyOiBaLiAyMeKAkzIzIG5lbm50IGRlbiBHZWduZXIgdW5kIGRlbiBad2VjayBkZXIgZ2VwbGFudGVuIFNjaGxhY2h0LiBMw7xja2UgMzogWi4gMzLigJM0MC4iLCAiTMO8Y2tlIDM6IEluIFouIDMy4oCTNDAgc3RlaGVuIHp3ZWkgQmVncsO8bmR1bmdlbi4gTWl0IGRlbSBWZXJ0cmF1ZW4gZGVzIFZvbGtlcyBiZWRyw6RuZ3QgZGllIE1TUEQtQWJvcmRudW5nIE1heCB2b24gQmFkZW4uIEViZXJ0cyBlaWdlbmVuIEdydW5kIG5lbm50IGRhcyBCdWNoIG5hY2ggZGVtIFdvcnQg4oCaZGHigJguIERpZSBPSEwga29tbXQgaW4gZGllc2VtIEFic2Nobml0dCBuaWNodCB2b3IuIl0sICJlcmtsYWVydW5nIjogIkRpZSBSZXZvbHV0aW9uIGzDtnN0ZSBuaWNodCBkaWUgUmVmb3JtIGF1cywgc29uZGVybiBkYXMgRWluZ2VzdMOkbmRuaXMsIGRhc3MgZGVyIEtyaWVnIHZlcmxvcmVuIHdhciAoUy4gNjMsIFouIDE54oCTMjApLiBEaWUgTWF0cm9zZW4gbWV1dGVydGVuIGdlZ2VuIGRhcyBBdXNsYXVmZW4genUgZWluZXIgU2NobGFjaHQgdW0gZGllIOKAnkVocmXigJwgZGVyIE1hcmluZSAoWi4gMjHigJMyMykuIEViZXJ0IMO8YmVybmFobSBkYXMgS2FuemxlcmFtdCB0cm90eiBCZWRlbmtlbiwgZGFtaXQgc2VpbmUgUGFydGVpIGlocmVuIEVpbmZsdXNzIGF1ZiBkaWUgcmFkaWthbGlzaWVydGVuIEtyw6RmdGUgYmVoaWVsdCAoWi4gMzbigJM0MCkuIiwgImFubGVpdHVuZyI6ICJXw6RobHQgZsO8ciBqZWRlIEzDvGNrZSBkaWUgcGFzc2VuZGUgRXJnw6RuenVuZy4iLCAic2FldHplIjogW3sidiI6ICJJbiBHYW5nIGdlc2V0enQgd3VyZGUgZGllIFJldm9sdXRpb25zYmV3ZWd1bmcgbGF1dCBCdWNodGV4dCBkdXJjaCIsICJvIjogWyJkYXMgRWluZ2VzdMOkbmRuaXMgZGVyIG1pbGl0w6RyaXNjaGVuIE5pZWRlcmxhZ2UiLCAiZGllIFBhcmxhbWVudGFyaXNpZXJ1bmcgZHVyY2ggZGllIE9rdG9iZXJyZWZvcm1lbiIsICJXaWxzb25zIEZvcmRlcnVuZywgZGllIE1vbmFyY2hpZSBhYnp1c2NoYWZmZW4iXSwgInIiOiAwLCAibiI6ICIuIn0sIHsidiI6ICJEaWUgQWRtaXJhbGl0w6R0IGJlZmFobCBkZXIgRmxvdHRlIGF1c3p1bGF1ZmVuLCB1bSIsICJvIjogWyJpbiBlaW5lciBsZXR6dGVuIFNjaGxhY2h0IGdlZ2VuIEVuZ2xhbmQgZGllIEVocmUgenUgcmV0dGVuIiwgImRpZSBkZXV0c2NoZSBLw7xzdGUgdm9yIGVpbmVyIGJyaXRpc2NoZW4gTGFuZHVuZyB6dSBzY2jDvHR6ZW4iLCAiZWluZW0gQW5ncmlmZiBkZXIgYnJpdGlzY2hlbiBGbG90dGUgYXVmIEtpZWwgbm9jaCB6dXZvcnp1a29tbWVuIl0sICJyIjogMCwgIm4iOiAiLiJ9LCB7InYiOiAiRWJlcnQgc3RlbGx0ZSBsYXV0IEJ1Y2h0ZXh0IHNlaW5lIEJlZGVua2VuIGdlZ2VuIGRlbiB2ZXJmYXNzdW5nc3dpZHJpZ2VuIE1hY2h0d2VjaHNlbCB6dXLDvGNrLCB3ZWlsIiwgIm8iOiBbImRpZSBNU1BEIHNvbnN0IGlocmVuIEVpbmZsdXNzIGF1ZiBkaWUgcmFkaWthbGlzaWVydGVuIEtyw6RmdGUgdmVybG9yZW4gaMOkdHRlIiwgImRpZSBNU1BEIGFscyBzdMOkcmtzdGUgUGFydGVpIGRhcyBWZXJ0cmF1ZW4gZGVzIFZvbGtlcyBiZXNhw58iLCAiZGllIE9ITCBpaG0gZGllIFVudGVyc3TDvHR6dW5nIGRlcyBIZWVyZXMgenVnZXNhZ3QgaGF0dGUiXSwgInIiOiAwLCAibiI6ICIuIn1dfV0sICJtYXBwZSI6IHsidGl0ZWwiOiAiSGVyYnN0IDE5MTg6IHZvbiBvYmVuIHVuZCB2b24gdW50ZW4iLCAiZm9ybSI6ICJ6ZWl0dGFmZWwiLCAibm90aXplbiI6IFsiQW5zdG/DnyBkZXIgUmVmb3JtOiBkaWUgRm9yZGVydW5nIGRlciBPSEwgbmFjaCBlaW5lciBwYXJsYW1lbnRhcmlzY2hlbiBSZWdpZXJ1bmcgKDI5LjkuKSwgZGFuYWNoIFdpbHNvbnMgRHJ1Y2suIEF1c2zDtnNlciBkZXIgUmV2b2x1dGlvbjogZGFzIEVpbmdlc3TDpG5kbmlzIGRlciBOaWVkZXJsYWdlLiIsICJCZWltIFdhZmZlbnN0aWxsc3RhbmQgc3RlaGVuIGRldXRzY2hlIFRydXBwZW4gbm9jaCBpbiBGcmFua3JlaWNoIHVuZCBCZWxnaWVuLiJdLCAia29wZiI6IFsiRGF0dW0iLCAiUmVnaWVydW5nICh2b24gb2JlbikiLCAiQmV3ZWd1bmcgKHZvbiB1bnRlbikiXSwgInplaWxlbiI6IFtbIjMuMTAuIiwgIk1heCB2b24gQmFkZW4gS2FuemxlciwgZXJzdGUgcGFybGFtZW50YXJpc2NoZSBSZWdpZXJ1bmciLCAi4oCTIl0sIFsiMjguMTAuIiwgIk9rdG9iZXJyZWZvcm1lbjogcGFybGFtZW50YXJpc2NoZSBNb25hcmNoaWUiLCAi4oCTIl0sIFsiMjkuMTAuIiwgIuKAkyIsICJNYXRyb3NlbiBtZXV0ZXJuIGdlZ2VuIGVpbmUgbGV0enRlIOKAnkVudHNjaGVpZHVuZ3NzY2hsYWNodOKAnCJdLCBbIkFuZi4gTm92LiIsICLigJMiLCAiQXVmc3TDpG5kZSBlcmZhc3NlbiB2b24gS2llbCBhdXMgZGFzIGdhbnplIFJlaWNoIl0sIFsiOS4xMS4iLCAiVGhyb252ZXJ6aWNodCB2ZXJrw7xuZGV0LCBFYmVydCAoTVNQRCkgS2FuemxlciIsICJBdWZzdGFuZHNiZXdlZ3VuZyBpbiBCZXJsaW4uIFVudGVyIGlocmVtIERydWNrIHJ1ZnQgU2NoZWlkZW1hbm4gKE1TUEQpIGRpZSBSZXB1YmxpayBhdXMsIGt1cnogZGFuYWNoIExpZWJrbmVjaHQgKFNwYXJ0YWt1cykiXSwgWyIxMS4xMS4iLCAiRXJ6YmVyZ2VyIChaZW50cnVtKSB1bnRlcnplaWNobmV0IGRlbiBXYWZmZW5zdGlsbHN0YW5kIiwgIuKAkyJdXX0sICJhbnNhZ2UiOiAiUmF1bSAyIOKAkyBPa3RvYmVyIHVuZCBOb3ZlbWJlciAxOTE4LiBMZXN0IFMuIDYzIGFiIOKAnk9rdG9iZXJyZWZvcm1lbiB1bmQgTm92ZW1iZXJyZXZvbHV0aW9uIDE5MTjigJwgYmlzIFMuIDY0IHZvciBkZXIgw5xiZXJzY2hyaWZ0IOKAnlBhcmlzZXIgRnJpZWRlbnNrb25mZXJlbnogdW5kIFZlcnNhaWxsZXIgVmVydHJhZ+KAnCwgbWl0IGRlciBSYW5kc3BhbHRlLiBEYW5uIMO2ZmZuZXQgZGllIFNjaGzDtnNzZXIuIiwgInBydWVmYXVmdHJhZyI6ICJMZXN0IFMuIDYzIGJpcyBTLiA2NCBvYmVuIHNlbGJzdDogV2FzIMOkbmRlcnRlbiBkaWUgT2t0b2JlcnJlZm9ybWVuIOKAkyB1bmQgd2FzIHNldHp0ZSBkaWUgUmV2b2x1dGlvbiBpbiBHYW5nPyJ9LCB7ImlkIjogInIzIiwgIm5yIjogMywgInRpdGVsIjogIlBhcmlzIDE5MTkiLCAiYnVjaHN0ZWxsZSI6ICJTLiA2NCwgWi4gMSDigJMgUy4gNjUsIFouIDMxLCBNNCIsICJzY2hsb2Vzc2VyIjogW3siaWQiOiAiczQiLCAibnIiOiA0LCAidHlwIjogInp1b3JkbmVuIiwgIm5hbWUiOiAiV2VyIHdvbGx0ZSB3YXMgaW4gUGFyaXM/IiwgImxrIjogeyJrbmlmZmxpZyI6ICLigJ5VbnRlcnN0w7x0emVu4oCcIGdlaMO2cnQgenUgR3Jvw59icml0YW5uaWVuLCBuaWNodCB6dSBGcmFua3JlaWNoIHNlbGJzdC4gRGllIGdlbWVpbnNhbWUgS2F0ZWdvcmllIHZlcmxhbmd0LCBkZW4gU2F0eiBtaXQg4oCeRGVubiBlciB3YXIgc2ljaCBtaXQgZGVuIFVTQSBlaW5pZ+KAnCBnYW56IHp1IGxlc2VuLiBXZXIgV2lsc29uIGbDvHIgZGVuIGVpbnppZ2VuIEbDvHJzcHJlY2hlciBEZXV0c2NobGFuZHMgaMOkbHQsIGxlZ3QgZGFzIE1pdHRlbG1hY2h0LVppZWwgYWxsZWluIHp1IGRlbiBVU0EuIFNhYXIgdW5kIEtvbG9uaWVuIHNjaHJlaWJlbiB2aWVsZSBHcm/Dn2JyaXRhbm5pZW4genUuIn0sICJ0aXBwcyI6IFsiRnJhbmtyZWljaCwgR3Jvw59icml0YW5uaWVuIHVuZCBkaWUgVVNBIGhhYmVuIGplIHp3ZWkgWmllbGUsIOKAmkdyb8OfYnJpdGFubmllbiB1bmQgVVNB4oCYIGhhdCBlaW5lcy4gQXVmIFMuIDY0IGdlaHQgZXMgaW4gWi4gMTDigJMxMiB1bSBGcmFua3JlaWNoLCBpbiBaLiAxM+KAkzE3IHVtIEdyb8OfYnJpdGFubmllbiwgaW4gWi4gMTfigJMxOSB1bSBXaWxzb24uIiwgIkdlbWVpbnNhbSB3b2xsdGVuIEdyb8OfYnJpdGFubmllbiB1bmQgZGllIFVTQSBsYXV0IEJ1Y2ggbnVyIGVpbmVzOiBEZXV0c2NobGFuZCBhbHMgTWl0dGVsbWFjaHQgZ2VnZW4gUnVzc2xhbmQgZXJoYWx0ZW4gKFouIDE14oCTMTcpLiBEZXIgVmVyYsO8bmRldGUsIGRlc3NlbiBTaWNoZXJoZWl0IEdyb8OfYnJpdGFubmllbiB1bnRlcnN0w7x0enRlLCBpc3QgRnJhbmtyZWljaC4iXSwgImVya2xhZXJ1bmciOiAiRnJhbmtyZWljaCBzZXR6dGUgYXVmIGRpZSBTY2h3w6RjaHVuZyBEZXV0c2NobGFuZHMsIHVtIHNpY2ggdm9yIGvDvG5mdGlnZW4gQmVkcm9odW5nZW4genUgc2Now7x0emVuIChTLiA2NCwgWi4gMTDigJMxMikuIEdyb8OfYnJpdGFubmllbiB1bnRlcnN0w7x0enRlIGRpZXNlIFNpY2hlcmhlaXRzaW50ZXJlc3Nlbiwgd29sbHRlIGFiZXIga2VpbmUgZnJhbnrDtnNpc2NoZSBWb3JoZXJyc2NoYWZ0IGF1ZiBkZW0gS29udGluZW50IChaLiAxM+KAkzE0KS4gRGVyIGJyaXRpc2NoZSBQcmVtaWVyIHdhciBzaWNoIG1pdCBkZW4gVVNBIGVpbmlnLCBkYXNzIERldXRzY2hsYW5kIGFscyBNaXR0ZWxtYWNodCBnZWdlbiBSdXNzbGFuZCBnZWJyYXVjaHQgd2VyZGVuIGvDtm5udGUgKFouIDE04oCTMTcpLiBXaWxzb24gdmVyaGluZGVydGUgZGllIEFubmV4aW9uIGRlcyBTYWFybGFuZHMgdW5kIGRpZSBkaXJla3RlIEFidHJldHVuZyBkZXIgS29sb25pZW4sIGRpZSBIYWx0dW5nIEZyYW5rcmVpY2hzIGJsaWViIGFiZXIgYmVzdGltbWVuZCAoWi4gMTfigJMyMCkuIiwgImZyYWdlIjogIldlbGNoZSBNYWNodCB2ZXJmb2xndGUgZGllc2VzIFppZWwgbGF1dCBCdWNodGV4dD8iLCAiYW5sZWl0dW5nIjogIlfDpGhsdCBiZWkgamVkZXIgQXVzc2FnZSBlaW5lIEthdGVnb3JpZS4iLCAia2F0ZWdvcmllbiI6IFsiRnJhbmtyZWljaCIsICJHcm/Dn2JyaXRhbm5pZW4iLCAiVVNBIiwgIkdyb8OfYnJpdGFubmllbiB1bmQgVVNBIl0sICJlbGVtZW50ZSI6IFt7InQiOiAiRGV1dHNjaGxhbmQgbWlsaXTDpHJpc2NoIHVuZCB3aXJ0c2NoYWZ0bGljaCBzY2h3w6RjaGVuLiIsICJrIjogMCwgImIiOiAiUy4gNjQsIFouIDEw4oCTMTEifSwgeyJ0IjogIlNpY2ggdm9yIGvDvG5mdGlnZW4gQmVkcm9odW5nZW4gZHVyY2ggRGV1dHNjaGxhbmQgc2Now7x0emVuLiIsICJrIjogMCwgImIiOiAiWi4gMTIifSwgeyJ0IjogIkRpZSBTaWNoZXJoZWl0c2ludGVyZXNzZW4gZWluZXMgVmVyYsO8bmRldGVuIHVudGVyc3TDvHR6ZW4uIiwgImsiOiAxLCAiYiI6ICJaLiAxMyJ9LCB7InQiOiAiRWluZSBWb3JoZXJyc2NoYWZ0IEZyYW5rcmVpY2hzIGF1ZiBkZW0gS29udGluZW50IHZlcmhpbmRlcm4uIiwgImsiOiAxLCAiYiI6ICJaLiAxM+KAkzE0In0sIHsidCI6ICJEaWUgQW5uZXhpb24gZGVzIFNhYXJsYW5kcyB2ZXJoaW5kZXJuLiIsICJrIjogMiwgImIiOiAiWi4gMTfigJMxOCJ9LCB7InQiOiAiVmVyaGluZGVybiwgZGFzcyBkaWUgS29sb25pZW4gZGlyZWt0IGFuIGFuZGVyZSBTaWVnZXJtw6RjaHRlIGdlaGVuLiIsICJrIjogMiwgImIiOiAiWi4gMTjigJMxOSJ9LCB7InQiOiAiRGV1dHNjaGxhbmQgYWxzIE1pdHRlbG1hY2h0IGdlZ2VuIGRhcyBzb3ppYWxpc3Rpc2NoZSBSdXNzbGFuZCBlcmhhbHRlbi4iLCAiayI6IDMsICJiIjogIlouIDE04oCTMTcifV19LCB7ImlkIjogInM1IiwgIm5yIjogNSwgInR5cCI6ICJsdWVja2VuIiwgIm5hbWUiOiAiV2FzIFRleHQgdW5kIEthcnRlIHplaWdlbiIsICJsayI6IHsia25pZmZsaWciOiAiTDEgYmlldGV0IHp3ZWkgdmVyYnJlaXRldGUgQW5uYWhtZW4gYW4gKEJlc2llZ3RlIG51ciBtw7xuZGxpY2ggZ2Vow7ZydCwgYWxsZSBTaWVnZXIgZWluaWcpLCBkaWUgZGVyIFRleHQgd2lkZXJsZWd0LiBMMiB2ZXJsYW5ndCBkaWUgTGVnZW5kZSB2b24gTTQgKEVpbndvaG5lciBpbiBUYXVzZW5kLCBrZWluZSBGbMOkY2hlKSB1bmQgZGllIHJpY2h0aWdlIFN0ZWxsZSBkZXIgS2FydGUgKDEsOSBNaW8uIGlzdCBFbHNhc3MtTG90aHJpbmdlbikuIFdlciBvaG5lIEthcnRlIHLDpHQsIGjDpGx0IDE4NzQgdW5kIDEsOSBNaW8uIGbDvHIgZGFzIHBhc3NlbmRlIFBhYXIuIEwzIHRyZW5udCBOYXRpb25hbHZlcnNhbW1sdW5nIHVuZCBSZWljaHNwcsOkc2lkZW50LiIsICJiZWxlZyI6ICJMMSBTLiA2NCwgWi4gMTAgKOKAnkRpZSBIb2ZmbnVuZ2VuIERldXRzY2hsYW5kcyBhdWYgZWluZW4gbWlsZGVuIEZyaWVkZW4gd3VyZGVuIGVudHTDpHVzY2h04oCcKSwgWi4gMTnigJMyMSAoSGFsdHVuZyBGcmFua3JlaWNocyDigJ5iZXN0aW1tZW5k4oCcLCDigJ5TbyBrZWhydGUgc2ljaCBkaWUgWnV2ZXJzaWNodCDigKYgaW4gRmFzc3VuZ3Nsb3NpZ2tlaXTigJwpLiBEaWUgQmVzaWVndGVuIGR1cmZ0ZW4gc2NocmlmdGxpY2ggU3RlbGx1bmcgbmVobWVuIChaLiAy4oCTNCkuIEdyb8OfYnJpdGFubmllbiB3YXJudGUgZGF2b3IsIERldXRzY2hsYW5kIHp1IHNjaHfDpGNoZW4sIHVuZCB3YXIgc2ljaCBkYXJpbiBtaXQgZGVuIFVTQSBlaW5pZyAoWi4gMTPigJMxNykuIEwyIE00OiBXZXN0cHJldcOfZW4vUG9zZW4gMjkzOCwgbGF1dCBMZWdlbmRlIEVpbndvaG5lciBpbiBUYXVzZW5kLiAxLDkgTWlvLiBpc3QgZGllIFphaGwgdm9uIEVsc2Fzcy1Mb3RocmluZ2VuICgxODc0KS4gRGllIEZsw6RjaGUgbGllc3QgZGllIFphaGwgdm9uIEVsc2Fzcy1Mb3RocmluZ2VuIGFscyBRdWFkcmF0a2lsb21ldGVyLCBNNCB6ZWlndCBrZWluZSBGbMOkY2hlbi4gTDMgUy4gNjUsIFouIDI34oCTMzEgKG51ciBzY2hyaWZ0bGljaGUgVmVyaGFuZGx1bmdlbiwg4oCebnVyIHdlbmlnZSDDhG5kZXJ1bmdlbuKAnCwgVWx0aW1hdHVtLCBBdWZ0cmFnIGRlciBOYXRpb25hbHZlcnNhbW1sdW5nKS4gRWluIEF1ZnRyYWcgZGVzIFJlaWNoc3Byw6RzaWRlbnRlbiBzdGVodCBuaWNodCBpbSBUZXh0LiJ9LCAidGlwcHMiOiBbIkzDvGNrZSAxOiBTLiA2NCwgWi4gMuKAkzQgc2FndCwgd2llIGRpZSBCZXNpZWd0ZW4gU3RlbGx1bmcgbmVobWVuIGR1cmZ0ZW4sIFouIDEz4oCTMTcsIHdhcyBHcm/Dn2JyaXRhbm5pZW4gdW5kIGRpZSBVU0Egd29sbHRlbi4gTMO8Y2tlIDM6IFMuIDY1LCBaLiAyN+KAkzMxIG5lbm50LCB3ZXIgZGllIFJlZ2llcnVuZyBtaXQgZGVyIFVudGVyc2NocmlmdCBiZWF1ZnRyYWd0ZS4iLCAiTMO8Y2tlIDI6IFN1Y2h0IGF1ZiBNNCBkaWUgWmFobCBpbiBXZXN0cHJldcOfZW4gdW5kIFBvc2VuLiAxODc0IGlzdCBkaWUgWmFobCB2b24gRWxzYXNzLUxvdGhyaW5nZW4uIERpZSBsZXR6dGUgWmVpbGUgZGVyIExlZ2VuZGUgc2FndCwgd2FzIGRpZSBaYWhsZW4gesOkaGxlbiB1bmQgaW4gd2VsY2hlciBFaW5oZWl0LiJdLCAiZXJrbGFlcnVuZyI6ICJEaWUgRGV1dHNjaGVuIGhhdHRlbiBhdWYgZWluZW4gbWlsZGVuIEZyaWVkZW4gZ2Vob2ZmdCwgRnJhbmtyZWljaHMgSGFsdHVuZyBibGllYiBhYmVyIGJlc3RpbW1lbmQsIGRhaGVyIGRpZSBGYXNzdW5nc2xvc2lna2VpdCBhbSA3LiBNYWkgKFMuIDY0LCBaLiAxMCwgMTnigJMyMSkuIE1pdCBXZXN0cHJldcOfZW4gdW5kIFBvc2VuIHZlcmxvciBEZXV0c2NobGFuZCBydW5kIDIsOSBNaW8uIEVpbndvaG5lcjogRGllIFphaGwgMjkzOCBhdWYgTTQgesOkaGx0IGxhdXQgTGVnZW5kZSBFaW53b2huZXIgaW4gVGF1c2VuZCwga2VpbmUgRmzDpGNoZS4gVW50ZXJ6ZWljaG5ldCB3dXJkZSBuYWNoIGhlZnRpZ2VtIFN0cmVpdCBpbiBkZXIgUmVnaWVydW5nLCB1bnRlciBhbGxpaWVydGVtIFVsdGltYXR1bSB1bmQgaW0gQXVmdHJhZyBkZXIgTmF0aW9uYWx2ZXJzYW1tbHVuZyAoUy4gNjUsIFouIDI34oCTMzEpLiIsICJhbmxlaXR1bmciOiAiV8OkaGx0IGbDvHIgamVkZSBMw7xja2UgZGllIHBhc3NlbmRlIEVyZ8Okbnp1bmcuIiwgInNhZXR6ZSI6IFt7InYiOiAiQW0gNy4gTWFpIDE5MTkgc2NobHVnIGRpZSBadXZlcnNpY2h0IGRlciBEZXV0c2NoZW4gaW4gRmFzc3VuZ3Nsb3NpZ2tlaXQgdW0sIGRlbm4iLCAibyI6IFsiZGllIGVyaG9mZnRlIE1pbGRlIGJsaWViIGF1cywgRnJhbmtyZWljaHMgSGFsdHVuZyB3YXIgYmVzdGltbWVuZCIsICJkaWUgQmVzaWVndGVuIGR1cmZ0ZW4gbnVyIG3DvG5kbGljaCBTdGVsbHVuZyBuZWhtZW4iLCAiR3Jvw59icml0YW5uaWVuIHVuZCBkaWUgVVNBIHdvbGx0ZW4gRGV1dHNjaGxhbmQgZWJlbnNvIHNjaHfDpGNoZW4gd2llIEZyYW5rcmVpY2giXSwgInIiOiAwLCAibiI6ICIuIn0sIHsidiI6ICJNaXQgV2VzdHByZXXDn2VuIHVuZCBQb3NlbiB2ZXJsb3IgRGV1dHNjaGxhbmQgbGF1dCBNNCIsICJvIjogWyJydW5kIDIsOSBNaWxsaW9uZW4gRWlud29obmVyIiwgInJ1bmQgMSw5IE1pbGxpb25lbiBFaW53b2huZXIiLCAicnVuZCAxODc0IFF1YWRyYXRraWxvbWV0ZXIiXSwgInIiOiAwLCAibiI6ICIuIn0sIHsidiI6ICJEaWUgUmVnaWVydW5nIHVudGVyemVpY2huZXRlIGRlbiBWZXJ0cmFnIGFtIDI4LiBKdW5pIDE5MTksIiwgIm8iOiBbIm5hY2hkZW0gZGllIE5hdGlvbmFsdmVyc2FtbWx1bmcgc2llIHVudGVyIGVpbmVtIGFsbGlpZXJ0ZW4gVWx0aW1hdHVtIGJlYXVmdHJhZ3QgaGF0dGUiLCAibmFjaGRlbSBSZWljaHNwcsOkc2lkZW50IEViZXJ0IHNpZSBvaG5lIEFic3RpbW11bmcgZGVyIE5hdGlvbmFsdmVyc2FtbWx1bmcgYmVhdWZ0cmFndCBoYXR0ZSIsICJuYWNoZGVtIHNpZSBpbiBtw7xuZGxpY2hlbiBWZXJoYW5kbHVuZ2VuIHdlc2VudGxpY2hlIMOEbmRlcnVuZ2VuIGVycmVpY2h0IGhhdHRlIl0sICJyIjogMCwgIm4iOiAiLiJ9XX1dLCAibWFwcGUiOiB7InRpdGVsIjogIlBhcmlzIDE5MTk6IEludGVyZXNzZW4gdW5kIEVyZ2VibmlzIiwgImZvcm0iOiAic2NoYXViaWxkIiwgImtub3RlbiI6IFt7ImsiOiAiRiIsICJyZWloZSI6IDEsICJ0IjogIkZyYW5rcmVpY2g6IFNpY2hlcmhlaXQgZHVyY2ggU2Nod8OkY2h1bmcgRGV1dHNjaGxhbmRzIn0sIHsiayI6ICJCIiwgInJlaWhlIjogMSwgInQiOiAiR3Jvw59icml0YW5uaWVuIHVuZCBVU0E6IERldXRzY2hsYW5kIGFscyBNaXR0ZWxtYWNodCBnZWdlbiBSdXNzbGFuZCBlcmhhbHRlbiJ9LCB7ImsiOiAiUiIsICJyZWloZSI6IDIsICJ0IjogIuKAnlJhdCBkZXIgVmllcuKAnCBlbnRzY2hlaWRldCwgZGllIEJlc2llZ3RlbiBkw7xyZmVuIG51ciBzY2hyaWZ0bGljaCBTdGVsbHVuZyBuZWhtZW4ifSwgeyJrIjogIlYiLCAicmVpaGUiOiAzLCAidCI6ICJWZXJ0cmFnOiBldHdhIDEvNyBkZXMgR2ViaWV0cywgMS8xMCBkZXIgQmV2w7Zsa2VydW5nLCBNaWxpdMOkcmJlc2NocsOkbmt1bmdlbiwgUmVwYXJhdGlvbmVuIn0sIHsiayI6ICJEIiwgInJlaWhlIjogNCwgInQiOiAiRGV1dHNjaGxhbmQ6IEhvZmZudW5nIGF1ZiBtaWxkZW4gRnJpZWRlbiDihpIgNy41LiBGYXNzdW5nc2xvc2lna2VpdCDihpIgMjguNi4gVW50ZXJzY2hyaWZ0IHVudGVyIFVsdGltYXR1bSJ9XSwgInBmZWlsZSI6IFt7InZvbiI6ICJGIiwgIm5hY2giOiAiUiIsICJiZWlkIjogZmFsc2UsICJ0ZXh0IjogImJlc3RpbW1lbmQifSwgeyJ2b24iOiAiQiIsICJuYWNoIjogIlIiLCAiYmVpZCI6IGZhbHNlLCAidGV4dCI6ICJicmVtc2VuZCJ9LCB7InZvbiI6ICJSIiwgIm5hY2giOiAiViIsICJiZWlkIjogZmFsc2UsICJ0ZXh0IjogIiJ9LCB7InZvbiI6ICJWIiwgIm5hY2giOiAiRCIsICJiZWlkIjogZmFsc2UsICJ0ZXh0IjogIiJ9XSwgIm5vdGl6ZW4iOiBbXX0sICJhbnNhZ2UiOiAiUmF1bSAzIOKAkyBQYXJpcyAxOTE5LiBMZXN0IFMuIDY0IGFiIOKAnlBhcmlzZXIgRnJpZWRlbnNrb25mZXJlbnogdW5kIFZlcnNhaWxsZXIgVmVydHJhZ+KAnCBiaXMgUy4gNjUgb2JlbiAoYmlzIFouIDMxKSwgbWl0IGRlciBLYXJ0ZSBNNCB1bmQgaWhyZXIgTGVnZW5kZS4gRGFubiDDtmZmbmV0IGRpZSBTY2hsw7Zzc2VyLiIsICJwcnVlZmF1ZnRyYWciOiAiTGVzdCBTLiA2NCBiaXMgUy4gNjUgb2JlbiBzZWxic3Q6IFdlciBlbnRzY2hpZWQgaW4gUGFyaXMsIG1pdCB3ZWxjaGVuIEludGVyZXNzZW4g4oCTIHVuZCB3YXMgdmVybG9yIERldXRzY2hsYW5kPyJ9LCB7ImlkIjogInI0IiwgIm5yIjogNCwgInRpdGVsIjogIkFydGlrZWwgMjMxIiwgImJ1Y2hzdGVsbGUiOiAiUy4gNjUsIFouIDHigJMzNiwgTTUiLCAic2NobG9lc3NlciI6IFt7ImlkIjogInM2IiwgIm5yIjogNiwgInR5cCI6ICJsdWVja2VuIiwgIm5hbWUiOiAiV2FzIGluIEFydGlrZWwgMjMxIHN0ZWh0IOKAkyB1bmQgd2FzIGRhcmF1cyB3dXJkZSIsICJsayI6IHsia25pZmZsaWciOiAiTDEgcHLDvGZ0IGRhcyBnZW5hdWUgTGVzZW4gZ2VnZW4gZGFzIHNww6R0ZXJlIFNjaGxhZ3dvcnQg4oCeQWxsZWluc2NodWxk4oCcOiDigJ5kYXMgRGV1dHNjaGUgUmVpY2jigJwga2xpbmd0IHZlcnRyYXV0LiBMMyBsZWd0IGRpZSByZWNodGxpY2hlIEZ1bmt0aW9uIG5lYmVuIGRpZSBMZXNhcnQgZGVyIFJlcHVibGlrZ2VnbmVyLCBnZW5hdSBkaWUgVW50ZXJzY2hlaWR1bmcsIGRpZSBBdWZnYWJlIDIgZGVzIEJ1Y2hlcyB2ZXJsYW5ndC4gTDQgYmlldGV0IGRhcyBHZWdlbnRlaWwgZGVyIFRleHRhdXNzYWdlIGFuLiIsICJiZWxlZyI6ICJMMSBNNSAo4oCeRGV1dHNjaGxhbmQgdW5kIHNlaW5lIFZlcmLDvG5kZXRlbiBhbHMgVXJoZWJlciBmw7xyIGFsbGUgVmVybHVzdGUgdW5kIFNjaMOkZGVuIHZlcmFudHdvcnRsaWNo4oCcKS4gVm9uIERldXRzY2hsYW5kIGFsbGVpbiBzcHJpY2h0IE01IG5pY2h0LCBPSEwgdW5kIEthaXNlciBuZW5udCBNNSBuaWNodC4gTDIgUy4gNjUsIFouIDI04oCTMjcgaW0gQWJzY2huaXR0IGRhdm9yIChaYWhsdW5nZW4g4oCecmVzdWx0aWVydGVuIGF1cyBkZXIgVmVycGZsaWNodHVuZyB6dXIgV2llZGVyZ3V0bWFjaHVuZyBhbGxlciBLcmllZ3NzY2jDpGRlbuKAnCBpbSDigJ5LcmllZ3NzY2h1bGRwYXJhZ3JhZmVu4oCcKS4gTDMgWi4gM+KAkzYgKOKAnm1vcmFsaXNjaCB2ZXJ1cnRlaWxl4oCcLCDigJ5yZWNodGZlcnRpZ2XigJwgZGllIOKAnmVub3JtZW4gQmVsYXN0dW5nZW7igJwpLiBMNCBaLiA44oCTMTMgKEF1c3fDpHJ0aWdlcyBBbXQgdW5kIFJlaWNoc2thbnpsZWkgdmVybWllZGVuIGJpcyAxOTIwIGRpZSBWZXLDtmZmZW50bGljaHVuZyBicmlzYW50ZXIgRG9rdW1lbnRlLCBhdXMgRnVyY2h0IHZvciBzdHJlbmdlcmVuIFNhbmt0aW9uZW4pLiBFaW5lIHZvbGxzdMOkbmRpZ2UgVmVyw7ZmZmVudGxpY2h1bmcgd2lkZXJzcHJpY2h0IGRlbSBUZXh0IChGYWNod2lzc2VuOiB2ZXLDtmZmZW50bGljaHQgd3VyZGUgbnVyIEF1c2dld8OkaGx0ZXMsIHouIEIuIGRhcyBXZWnDn2J1Y2ggMTkxOSksIGRlbiBBdWZ0cmFnIGRlciBOYXRpb25hbHZlcnNhbW1sdW5nIGtlbm5lbiBkaWUgU3VTIGF1cyBSYXVtIDMgKFMuIDY1LCBaLiAyOeKAkzMxKS4ifSwgInRpcHBzIjogWyJMw7xja2UgMTogTGVzdCBpbiBNNSBkZW4gZ2FuemVuIEF1c2RydWNrIHZvciDigJphbHMgVXJoZWJlcuKAmC4gTMO8Y2tlIDI6IFMuIDY1LCBaLiAyNOKAkzI3ICjDvGJlciBkZXIgw5xiZXJzY2hyaWZ0KSB2ZXJiaW5kZXQgQXJ0aWtlbCAyMzEgbWl0IGVpbmVyIGJlc3RpbW10ZW4gQXJ0IHZvbiBaYWhsdW5nZW4uIEzDvGNrZSAzIHVuZCA0IHN0ZWhlbiBuYWNoIGRlciDDnGJlcnNjaHJpZnQgaW4gWi4gMeKAkzEzLiIsICJMw7xja2UgMzogTGF1dCBaLiAz4oCTNiBzYWhlbiBkaWUgR2VnbmVyIGRlciBSZXB1YmxpayBpbSBBcnRpa2VsIGVpbiBtb3JhbGlzY2hlcyBVcnRlaWwgw7xiZXIgRGV1dHNjaGxhbmQuIEzDvGNrZSA0OiBaLiAxMOKAkzEzIHNhZ3QsIHdhcyBBdXN3w6RydGlnZXMgQW10IHVuZCBSZWljaHNrYW56bGVpIGJpcyAxOTIwIHZlcm1pZWRlbiwgdW5kIHdhcnVtLiJdLCAiZXJrbGFlcnVuZyI6ICJNNSBuZW5udCBEZXV0c2NobGFuZCB1bmQgc2VpbmUgVmVyYsO8bmRldGVuIGFscyDigJ5VcmhlYmVy4oCcIGFsbGVyIFZlcmx1c3RlIHVuZCBTY2jDpGRlbi4gUmVjaHRsaWNoIGJlZ3LDvG5kZXQgZGFzIGRpZSBSZXBhcmF0aW9uZW4gKFMuIDY1LCBaLiAyNOKAkzI3IGltIEFic2Nobml0dCBkYXZvcikuIERpZSBHZWduZXIgZGVyIFJlcHVibGlrIG1hY2h0ZW4gZGFyYXVzIGVpbmUgbW9yYWxpc2NoZSBWZXJ1cnRlaWx1bmcsIGRpZSBhbGxlIExhc3RlbiByZWNodGZlcnRpZ2VuIHNvbGx0ZSAoWi4gM+KAkzYpLiBEaWUgUmVnaWVydW5nIGhpZWx0IERva3VtZW50ZSB6dXLDvGNrLCBhdXMgRnVyY2h0IHZvciBzdHJlbmdlcmVuIFNhbmt0aW9uZW4sIHVuZCBrYW0gc28gZGVtIFd1bnNjaCBuYWNoIFZlcmRyw6RuZ3VuZyBlbnRnZWdlbiAoWi4gOOKAkzE1KS4iLCAiYW5sZWl0dW5nIjogIlfDpGhsdCBmw7xyIGplZGUgTMO8Y2tlIGRpZSBwYXNzZW5kZSBFcmfDpG56dW5nLiIsICJzYWV0emUiOiBbeyJ2IjogIkFscyB2ZXJhbnR3b3J0bGljaCBmw7xyIGRpZSBWZXJsdXN0ZSB1bmQgU2Now6RkZW4gZGVyIEFsbGlpZXJ0ZW4gbmVubnQgTTUiLCAibyI6IFsiRGV1dHNjaGxhbmQgdW5kIHNlaW5lIFZlcmLDvG5kZXRlbiIsICJkYXMgRGV1dHNjaGUgUmVpY2ggYWxsZWluIiwgImRpZSBPYmVyc3RlIEhlZXJlc2xlaXR1bmcgdW5kIGRlbiBLYWlzZXIiXSwgInIiOiAwLCAibiI6ICIuIn0sIHsidiI6ICJSZWNodGxpY2ggaXN0IGRlciBBcnRpa2VsIHZvciBhbGxlbSBkaWUgR3J1bmRsYWdlIGbDvHIiLCAibyI6IFsiZGllIFJlcGFyYXRpb25zemFobHVuZ2VuIiwgImRpZSBHZWJpZXRzYWJ0cmV0dW5nZW4gaW0gT3N0ZW4iLCAiZGllIEJlc2NocsOkbmt1bmcgZGVzIEhlZXJlcyJdLCAiciI6IDAsICJuIjogIi4ifSwgeyJ2IjogIkRpZSBHZWduZXIgZGVyIFJlcHVibGlrIGxhc2VuIGlobiBhbHMiLCAibyI6IFsibW9yYWxpc2NoZSBWZXJ1cnRlaWx1bmcsIGRpZSBhbGxlIExhc3RlbiByZWNodGZlcnRpZ2VuIHNvbGx0ZSIsICJSZWNodHNncnVuZGxhZ2UgZGVyIFphaGx1bmdlbiBhbiBkaWUgU2llZ2VyLCBvaG5lIFVydGVpbCDDvGJlciBkaWUgU2NodWxkIiwgIktvbXByb21pc3MsIGRlbiBkaWUgZGV1dHNjaGUgRGVsZWdhdGlvbiBpbiBQYXJpcyBzZWxic3QgYXVzZ2VoYW5kZWx0IGhhdHRlIl0sICJyIjogMCwgIm4iOiAiLiJ9LCB7InYiOiAiRGllIGVyc3RlIFdlaW1hcmVyIFJlaWNoc3JlZ2llcnVuZyB0cnVnIHNlbGJzdCB6dXIgRW1ww7ZydW5nIGJlaSwgd2VpbCBzaWUiLCAibyI6IFsiQWt0ZW4genVyw7xja2hpZWx0LCBkaWUgZGVuIGRldXRzY2hlbiBBbnRlaWwgYW0gS3JpZWdzYXVzYnJ1Y2ggZ2VuYXVlciBiZWxldWNodGV0IGjDpHR0ZW4iLCAiZGllIEtyaWVnc2FrdGVuIHZvbGxzdMOkbmRpZyB2ZXLDtmZmZW50bGljaHRlLCB1bSBkaWUgZGV1dHNjaGUgVW5zY2h1bGQgenUgYmVsZWdlbiIsICJkZW4gVmVydHJhZyBvaG5lIEF1ZnRyYWcgZGVyIE5hdGlvbmFsdmVyc2FtbWx1bmcgdW50ZXJzY2hyaWViIl0sICJyIjogMCwgIm4iOiAiLiJ9XX0sIHsiaWQiOiAiczciLCAibnIiOiA3LCAidHlwIjogInp1b3JkbmVuIiwgIm5hbWUiOiAiTGVnZW5kZW4gdW5kIGVpbiBWb3J3dXJmIiwgImxrIjogeyJrbmlmZmxpZyI6ICLigJ5MZWdlbmRl4oCcIGlzdCBrZWluIFdvcnQgZGVyIFJlcHVibGlrZ2VnbmVyLCBzb25kZXJuIGVpbiBVcnRlaWw6IFdlciBkYXMgZHVyY2hzY2hhdXQsIGZpbmRldCBkZW4gSGlzdG9yaWtlci4gRGFzIGxldHp0ZSBFbGVtZW50IGJlc2NocmVpYnQgZGllIEFic2ljaHQgZGVyIFJlZ2llcnVuZywgbmljaHQgZGVuIFZvcnd1cmYuIFdlciBudXIgbmFjaCBWb3J3w7xyZmVuIHNvcnRpZXJ0LCB6w7ZnZXJ0LiDigJ5Qcm9wYWdhbmRhbMO8Z2XigJwgc3RlaHQgbnVyIGluIGRlciBSYW5kc3BhbHRlLiJ9LCAidGlwcHMiOiBbIlp1IGplZGVyIEthdGVnb3JpZSBnZWjDtnJlbiB6d2VpIEF1c3NhZ2VuLiBEZXIgVGV4dCBudW1tZXJpZXJ0IGF1ZiBTLiA2NTogMS4gS3JpZWdzdW5zY2h1bGRsZWdlbmRlIChaLiAxN+KAkzE5KSwgMi4gRG9sY2hzdG/Dn2xlZ2VuZGUgKFouIDE54oCTMjMpLCAzLiDigJpFcmbDvGxsdW5nc3BvbGl0aWvigJggKFouIDI24oCTMzApLiBFaW5lIFJhbmRzcGFsdGUgZ2lidCBlcyBudXIgenVyIERvbGNoc3Rvw59sZWdlbmRlLiIsICJEZXIgSGlzdG9yaWtlciBpbiBLbGFtbWVybiBpc3QgSGVpbnJpY2ggQXVndXN0IFdpbmtsZXIgKFouIDE5KS4gU2VpbmUgRm9ybXVsaWVydW5nIGdpbHQgZGVyIEtyaWVnc3Vuc2NodWxkbGVnZW5kZS4gRGllIEFic2ljaHQgZGVyIFJlZ2llcnVuZywgZGllIFVuZXJmw7xsbGJhcmtlaXQgZGVyIEZvcmRlcnVuZ2VuIHp1IHplaWdlbiwgZ3JpZmZlbiBkaWUgUmVwdWJsaWtmZWluZGUgbWl0IGRlbSBTY2hsYWd3b3J0IOKAmkVyZsO8bGx1bmdzcG9saXRpa+KAmCBhbi4iXSwgImVya2xhZXJ1bmciOiAiRGllIEtyaWVnc3Vuc2NodWxkbGVnZW5kZSBlbnRzdGFuZCwgd2VpbCB2aWVsZSBEZXV0c2NoZSBkaWUgVGhlc2Ugdm9uIGRlciBkZXV0c2NoZW4gQWxsZWluc2NodWxkIGFtIEtyaWVnIGFid2VocnRlbi4gRGVuIEJlZ3JpZmYgeml0aWVydCBkYXMgQnVjaCB2b20gSGlzdG9yaWtlciBIZWlucmljaCBBdWd1c3QgV2lua2xlciAoUy4gNjUsIFouIDE34oCTMTkpLiBEaWUgRG9sY2hzdG/Dn2xlZ2VuZGUgbWFjaHRlIGRpZSDigJ5Ob3ZlbWJlcnZlcmJyZWNoZXLigJwgdmVyYW50d29ydGxpY2gsIGRpZSBSYW5kc3BhbHRlIG5lbm50IHNpZSBlaW5lIGdyb8OfZSBQcm9wYWdhbmRhbMO8Z2UgKFouIDE54oCTMjMsIFJhbmRzcGFsdGUpLiDigJ5FcmbDvGxsdW5nc3BvbGl0aWvigJwgd3VyZGUgYWIgMTkyMCB6dW0gU2NobGFnd29ydCBnZWdlbiBlaW5lIFJlZ2llcnVuZywgZGllIGR1cmNoIEVyZsO8bGx1bmdzYmVyZWl0c2NoYWZ0IGRpZSBVbmVyZsO8bGxiYXJrZWl0IGRlciBGb3JkZXJ1bmdlbiB6ZWlnZW4gd29sbHRlIChaLiAyNuKAkzMwKS4iLCAiZnJhZ2UiOiAiV296dSBnZWjDtnJ0IGRpZSBBdXNzYWdlIGxhdXQgQnVjaHRleHQgdW5kIFJhbmRzcGFsdGU/IiwgImFubGVpdHVuZyI6ICJXw6RobHQgYmVpIGplZGVyIEF1c3NhZ2UgZWluZSBLYXRlZ29yaWUuIiwgImthdGVnb3JpZW4iOiBbIktyaWVnc3Vuc2NodWxkbGVnZW5kZSIsICJEb2xjaHN0b8OfbGVnZW5kZSIsICJWb3J3dXJmIGRlciDigJ5FcmbDvGxsdW5nc3BvbGl0aWvigJwiXSwgImVsZW1lbnRlIjogW3sidCI6ICJEYXMgQnVjaCDDvGJlcm5pbW10IGRlbiBCZWdyaWZmIHZvbiBlaW5lbSBIaXN0b3Jpa2VyLiIsICJrIjogMCwgImIiOiAiUy4gNjUsIFouIDE5LCBXaW5rbGVyIn0sIHsidCI6ICJFbnRzdGFuZCBhdXMgZGVyIEFid2VociBlaW5lciBUaGVzZSDDvGJlciBkaWUgVmVyYW50d29ydHVuZyBmw7xyIGRlbiBLcmllZ3NhdXNicnVjaCAxOTE0LiIsICJrIjogMCwgImIiOiAiWi4gMTfigJMxOSJ9LCB7InQiOiAiRGllIFJhbmRzcGFsdGUgbmVubnQgZGFzIGVpbmUgZ3Jvw59lIFByb3BhZ2FuZGFsw7xnZS4iLCAiayI6IDEsICJiIjogIlJhbmRzcGFsdGUifSwgeyJ0IjogIk1hY2h0ZSBkaWUgS3LDpGZ0ZSBkZXIgTm92ZW1iZXJyZXZvbHV0aW9uIGbDvHIgTmllZGVybGFnZSB1bmQgVmVydHJhZyB2ZXJhbnR3b3J0bGljaC4iLCAiayI6IDEsICJiIjogIlouIDIx4oCTMjMifSwgeyJ0IjogIkVyc3QgYWIgMTkyMCB6dW0gS2FtcGZiZWdyaWZmIGRlciBSZXB1Ymxpa2ZlaW5kZSBnZXdvcmRlbi4iLCAiayI6IDIsICJiIjogIlouIDI24oCTMjcifSwgeyJ0IjogIkRpZSBSZWdpZXJ1bmcgd29sbHRlIHplaWdlbiwgZGFzcyBkaWUgRm9yZGVydW5nZW4gZGllIEtyw6RmdGUgRGV1dHNjaGxhbmRzIMO8YmVyc3RlaWdlbi4iLCAiayI6IDIsICJiIjogIlouIDI34oCTMzAifV19XSwgIm1hcHBlIjogeyJ0aXRlbCI6ICJBcnRpa2VsIDIzMSB1bmQgZGllIEJlbGFzdHVuZyBkZXIgUmVwdWJsaWsiLCAiZm9ybSI6ICJ3aXJrdW5nc2dlZnVlZ2UiLCAia25vdGVuIjogW3siayI6ICJBIiwgInJlaWhlIjogMSwgInQiOiAiQXJ0LiAyMzEgKE01KTogRGV1dHNjaGxhbmQgdW5kIHNlaW5lIFZlcmLDvG5kZXRlbiBzaW5kIOKAnlVyaGViZXLigJwgYWxsZXIgU2Now6RkZW4ifSwgeyJrIjogIlIiLCAicmVpaGUiOiAyLCAidCI6ICJyZWNodGxpY2g6IEdydW5kbGFnZSBkZXIgUmVwYXJhdGlvbmVuIn0sIHsiayI6ICJNIiwgInJlaWhlIjogMiwgInQiOiAiUmVwdWJsaWtnZWduZXI6IG1vcmFsaXNjaGUgVmVydXJ0ZWlsdW5nLCBkaWUgRGVtb2tyYXRlbiBow6R0dGVuIGRlciBEZW3DvHRpZ3VuZyB6dWdlc3RpbW10In0sIHsiayI6ICJLIiwgInJlaWhlIjogMiwgInQiOiAiUmVnaWVydW5nIGjDpGx0IEFrdGVuIGJpcyAxOTIwIHp1csO8Y2sifSwgeyJrIjogIkUiLCAicmVpaGUiOiAzLCAidCI6ICJhYiAxOTIwIFZvcnd1cmYg4oCeRXJmw7xsbHVuZ3Nwb2xpdGlr4oCcIn0sIHsiayI6ICJMIiwgInJlaWhlIjogMywgInQiOiAiTGVnZW5kZW46IEtyaWVnc3Vuc2NodWxkLCBEb2xjaHN0b8OfIChSZXZvbHV0aW9uIHNjaHVsZCBhbiBkZXIgTmllZGVybGFnZSwg4oCeTm92ZW1iZXJ2ZXJicmVjaGVy4oCcKSJ9LCB7ImsiOiAiQiIsICJyZWloZSI6IDQsICJ0IjogIkhldHplIHVuZCBBdHRlbnRhdGU6IEJlbGFzdHVuZyBkZXIganVuZ2VuIFJlcHVibGlrIn1dLCAicGZlaWxlIjogW3sidm9uIjogIkEiLCAibmFjaCI6ICJSIiwgImJlaWQiOiBmYWxzZSwgInRleHQiOiAiIn0sIHsidm9uIjogIkEiLCAibmFjaCI6ICJNIiwgImJlaWQiOiBmYWxzZSwgInRleHQiOiAiIn0sIHsidm9uIjogIlIiLCAibmFjaCI6ICJFIiwgImJlaWQiOiBmYWxzZSwgInRleHQiOiAiIn0sIHsidm9uIjogIk0iLCAibmFjaCI6ICJMIiwgImJlaWQiOiB0cnVlLCAidGV4dCI6ICJ2ZXJidW5kZW4ifSwgeyJ2b24iOiAiSyIsICJuYWNoIjogIkwiLCAiYmVpZCI6IGZhbHNlLCAidGV4dCI6ICJWZXJkcsOkbmd1bmcifSwgeyJ2b24iOiAiRSIsICJuYWNoIjogIkIiLCAiYmVpZCI6IGZhbHNlLCAidGV4dCI6ICIifSwgeyJ2b24iOiAiTCIsICJuYWNoIjogIkIiLCAiYmVpZCI6IGZhbHNlLCAidGV4dCI6ICIifV0sICJub3RpemVuIjogW119LCAiYW5zYWdlIjogIlJhdW0gNCDigJMgQXJ0aWtlbCAyMzEuIExlc3QgUy4gNjUgYWIg4oCeVmVyc2FpbGxlciDigJpTY2htYWNoZnJpZWRlbuKAmCB1bmQgS3JpZWdzc2NodWxkZnJhZ2XigJwgZ2FueiwgZGF6dSBNNSB1bmQgZGllIFJhbmRzcGFsdGUuIERpZSBaZWlsZW4gw7xiZXIgZGVyIMOcYmVyc2NocmlmdCBrZW5udCBpaHIgYXVzIFJhdW0gMy4gRGFubiDDtmZmbmV0IGRpZSBTY2hsw7Zzc2VyLiIsICJwcnVlZmF1ZnRyYWciOiAiTGVzdCBTLiA2NSB1bmQgTTUgc2VsYnN0OiBXYXMgc3RlaHQgaW4gQXJ0aWtlbCAyMzEg4oCTIHVuZCBtaXQgd2VsY2hlbiBMZWdlbmRlbiB1bmQgVm9yd8O8cmZlbiBiZWvDpG1wZnRlbiBkaWUgR2VnbmVyIGRpZSBSZXB1Ymxpaz8ifSwgeyJpZCI6ICJyNSIsICJuciI6IDUsICJ0aXRlbCI6ICJOZXVlIEdyZW56ZW4gaW4gRXVyb3BhIiwgImJ1Y2hzdGVsbGUiOiAiUy4gNjYsIFouIDHigJMzOCIsICJzY2hsb2Vzc2VyIjogW3siaWQiOiAiczgiLCAibnIiOiA4LCAidHlwIjogImx1ZWNrZW4iLCAibmFtZSI6ICJOZXVlIFN0YWF0ZW4sIG5ldWUgR3JlbnplbiIsICJsayI6IHsia25pZmZsaWciOiAiTDEgYmlldGV0IFdpbHNvbnMgUHJpbnppcCBhbHMgR3J1bmQgYW4sIGRlciBUZXh0IG5lbm50IGRhcyBJbnRlcmVzc2UgZGVyIFNpZWdlci4gTDIgdmVydGF1c2NodCBCZXNpZWd0ZSB1bmQgU2llZ2VyIChCYWxrYW4pLiBMMyBiaWV0ZXQgZGFzIElkZWFsIGRlcyBOYXRpb25hbHN0YWF0cyBhbiwgZGFzIGRpZSBuZXVlbiBTdGFhdGVuIGdlcmFkZSBuaWNodCBlcmbDvGxsdGVuLiBMNCBmw7xocnQgbWl0IEN1cnpvbiBhdWYgZGllIG7DpGNoc3RlIFNlaXRlIHVuZCBiaWV0ZXQgbWl0IGRlbSBWw7Zsa2VyYnVuZCBlaW5lIEluc3RhbnogYW4sIGRpZSBkZXIgQWJzY2huaXR0IG5pY2h0IG5lbm50LiIsICJiZWxlZyI6ICJMMSBTLiA2NiwgWi4gNuKAkzE0ICjigJ5TY2h1dHpzY2hpcm1zICjigJpjb3Jkb24gc2FuaXRhaXJl4oCYKeKAnCwg4oCeRGVzd2VnZW4gc3ByYWNoZW4gc2llIGRpZXNlbiBTdGFhdGVuIGRhcyBTZWxic3RiZXN0aW1tdW5nc3JlY2h0IGF1ZiBLb3N0ZW4gUnVzc2xhbmRzIHp14oCcKS4gV2lsc29ucyBQcm9ncmFtbSBuZW5udCBkZXIgQWJzY2huaXR0IG5pY2h0IGFscyBHcnVuZCwgQWJzdGltbXVuZ2VuIGtvbW1lbiBudXIgYXVmIE00IGbDvHIgZGV1dHNjaGUgR3JlbnpnZWJpZXRlIHZvci4gTDIgWi4gMTXigJMxOS4gRGllIEF1c2RlaG51bmcgw7xiZXIgZGVuIEJhbGthbiBnZXN0YW5kZW4gZGllIFNpZWdlciBTZXJiaWVuIHp1LCDigJ5kYXMgenUgZGVuIFNpZWdlcnN0YWF0ZW4gesOkaGx0ZeKAnCAoWi4gMTjigJMxOSkuIEwzIFouIDIw4oCTMjUgKOKAnm11bHRpZXRobmlzY2hlIFN0YWF04oCcLCBUc2NoZWNob3Nsb3dha2VpIG1pdCDigJ5ncsO2w59lcmVuIGRldXRzY2hlbiB1bmQgdW5nYXJpc2NoZW4gTWluZGVyaGVpdGVu4oCcKS4gQmVpZGUgU3RhYXRlbiBlbnRzdGFuZGVuIGF1cyBoYWJzYnVyZ2lzY2hlbSBHZWJpZXQsIGRhcyBLw7ZuaWdyZWljaCBkZXIgU2VyYmVuLCBLcm9hdGVuIHVuZCBTbG93ZW5lbiB6dXPDpHR6bGljaCBhdXMgU2VyYmllbiB1bmQgTW9udGVuZWdybywga2VpbmVyIGF1cyBkZW0gWmFyZW5yZWljaC4gTDQgWi4gMzPigJMzOC4gQ3Vyem9uIHN0ZWh0IGVyc3QgYXVmIFMuIDY3IGJlaW0gZ3JpZWNoaXNjaC10w7xya2lzY2hlbiBBdXN0YXVzY2guIERlbiBWw7Zsa2VyYnVuZCBuZW5udCBkZXIgQWJzY2huaXR0IG5pY2h0IChGYWNod2lzc2VuOiBTw6h2cmVzIHd1cmRlIG5pZSByYXRpZml6aWVydCB1bmQgZHVyY2ggTGF1c2FubmUgZXJzZXR6dCwgZWluZSBFcmtsw6RydW5nIGRlcyBWw7Zsa2VyYnVuZHMgZ2FiIGVzIG5pY2h0KS4ifSwgInRpcHBzIjogWyJMw7xja2UgMTogUy4gNjYsIFouIDbigJMxNC4gRGVyIEdydW5kIHN0ZWh0IG5hY2gg4oCaRGFoZXLigJggdW5kIOKAmkRlc3dlZ2Vu4oCYLiBMw7xja2UgMjogWi4gMTXigJMxOS4gV2FzIGRpZSBTaWVnZXIgw5ZzdGVycmVpY2ggdW5kIFVuZ2FybiB1bnRlcnNhZ3Rlbiwgc3RlaHQgdm9yIOKAmkRhZ2VnZW7igJguIEzDvGNrZSAzOiBaLiAyMOKAkzI1LiIsICJMw7xja2UgMzogRGFzIEvDtm5pZ3JlaWNoIG5lbm50IGRhcyBCdWNoIOKAmm11bHRpZXRobmlzY2jigJgsIGRlciBUc2NoZWNob3Nsb3dha2VpIHd1cmRlbiBHZWJpZXRlIG1pdCBncsO2w59lcmVuIE1pbmRlcmhlaXRlbiB6dWdlc2NobGFnZW4uIEzDvGNrZSA0OiBaLiAzMOKAkzM4IG5lbm50IGFscyBHcnVuZCBudXIgZGVuIEVyZm9sZyB2b24gS2VtYWxzIEJld2VndW5nLiBDdXJ6b24gdW5kIGRlciBWw7Zsa2VyYnVuZCBrb21tZW4gZG9ydCBuaWNodCB2b3IuIl0sICJlcmtsYWVydW5nIjogIkRpZSBTaWVnZXIgc3ByYWNoZW4gZGFzIFNlbGJzdGJlc3RpbW11bmdzcmVjaHQgZGVuIFN0YWF0ZW4genUsIGRpZSBhbHMg4oCeY29yZG9uIHNhbml0YWlyZeKAnCBnZWdlbiBSdXNzbGFuZCBkaWVuZW4gc29sbHRlbiwgYXVmIEtvc3RlbiBSdXNzbGFuZHMgKFMuIDY2LCBaLiA24oCTMTQpLiDDlnN0ZXJyZWljaCB1bmQgVW5nYXJuIHd1cmRlIGRlciBadWdyaWZmIGF1ZiBHZWJpZXRlIG1pdCBkZXV0c2NoLSBvZGVyIHVuZ2FyaXNjaHNwcmFjaGlnZW4gTWluZGVyaGVpdGVuIHVudGVyc2FndCwgZGVtIFNpZWdlciBTZXJiaWVuIGRpZSBBdXNkZWhudW5nIGVybGF1YnQgKFouIDE14oCTMTkpLiBOZXVlIFN0YWF0ZW4gd2llIGRpZSBUc2NoZWNob3Nsb3dha2VpIHVuZCBkYXMgS8O2bmlncmVpY2ggZGVyIFNlcmJlbiwgS3JvYXRlbiB1bmQgU2xvd2VuZW4gdW1mYXNzdGVuIHNlbGJzdCBtZWhyZXJlIFbDtmxrZXIgKFouIDE54oCTMjUpLiBEaWUgVMO8cmtlaSBzZXR6dGUgc2ljaCBtaWxpdMOkcmlzY2ggZ2VnZW4gU8OodnJlcyBkdXJjaCB1bmQgZXJoaWVsdCBpbiBMYXVzYW5uZSBkaWUgdm9sbGUgU291dmVyw6RuaXTDpHQgKFouIDMw4oCTMzgpLiIsICJhbmxlaXR1bmciOiAiV8OkaGx0IGbDvHIgamVkZSBMw7xja2UgZGllIHBhc3NlbmRlIEVyZ8Okbnp1bmcuIiwgInNhZXR6ZSI6IFt7InYiOiAiRGllIFNpZWdlciBzdMOkcmt0ZW4gbGF1dCBCdWNodGV4dCBGaW5ubGFuZCwgZGllIGJhbHRpc2NoZW4gU3RhYXRlbiwgUG9sZW4gdW5kIFJ1bcOkbmllbiwgd2VpbCIsICJvIjogWyJkaWVzZSBlaW5lbiBTY2h1dHpzY2hpcm0gZ2VnZW4gZGFzIHJldm9sdXRpb27DpHJlIFJ1c3NsYW5kIGJpbGRlbiBzb2xsdGVuIiwgImRlcmVuIFbDtmxrZXIgbmFjaCBXaWxzb25zIFByb2dyYW1tIGVpZ2VuZSBTdGFhdGVuIGVyaGFsdGVuIHNvbGx0ZW4iLCAiZGllIEJldsO2bGtlcnVuZyBkb3J0IGluIEFic3RpbW11bmdlbiBmw7xyIGRpZSBVbmFiaMOkbmdpZ2tlaXQgZ2VzdGltbXQgaGF0dGUiXSwgInIiOiAwLCAibiI6ICIuIn0sIHsidiI6ICJEZW4gQmVzaWVndGVuIMOWc3RlcnJlaWNoIHVuZCBVbmdhcm4iLCAibyI6IFsidmVyYm90ZW4gZGllIFNpZWdlciwgR2ViaWV0ZSBtaXQgZGV1dHNjaC0gb2RlciB1bmdhcmlzY2hzcHJhY2hpZ2VuIE1pbmRlcmhlaXRlbiB6dSDDvGJlcm5laG1lbiIsICJzcHJhY2hlbiBkaWUgU2llZ2VyIGFsbGUgR2ViaWV0ZSBtaXQgZGV1dHNjaC0gb2RlciB1bmdhcmlzY2hzcHJhY2hpZ2VyIE1laHJoZWl0IHp1IiwgImdlc3RhbmRlbiBkaWUgU2llZ2VyIGVpbmUgQXVzZGVobnVuZyDDvGJlciBkZW4gQmFsa2FuIHp1Il0sICJyIjogMCwgIm4iOiAiLiJ9LCB7InYiOiAiRGllIFRzY2hlY2hvc2xvd2FrZWkgdW5kIGRhcyBLw7ZuaWdyZWljaCBkZXIgU2VyYmVuLCBLcm9hdGVuIHVuZCBTbG93ZW5lbiB3YXJlbiBTdGFhdGVuLCBkaWUiLCAibyI6IFsic2VsYnN0IG1laHJlcmUgVsO2bGtlciB1bmQgZ3LDtsOfZXJlIE1pbmRlcmhlaXRlbiB1bWZhc3N0ZW4iLCAiaW4gaWhyZW4gR3JlbnplbiB3ZWl0Z2VoZW5kIGRlbiBTcHJhY2hncmVuemVuIGZvbGd0ZW4iLCAiYXVzIGRlbSBaZXJmYWxsIGRlcyBydXNzaXNjaGVuIFphcmVucmVpY2hzIGhlcnZvcmdpbmdlbiJdLCAiciI6IDAsICJuIjogIi4ifSwgeyJ2IjogIlZvbGxlIFNvdXZlcsOkbml0w6R0IGVyaGllbHQgZGllIFTDvHJrZWkgbGF1dCBCdWNodGV4dCBpbiBMYXVzYW5uZSwgd2VpbCIsICJvIjogWyJLZW1hbHMgQmV3ZWd1bmcgZ3JpZWNoaXNjaGUgVHJ1cHBlbiB6dXLDvGNrZ2VkcsOkbmd0IGhhdHRlIiwgImRlciBicml0aXNjaGUgQXXDn2VubWluaXN0ZXIgQ3Vyem9uIHNpY2ggZsO8ciBzaWUgZWluZ2VzZXR6dCBoYXR0ZSIsICJkZXIgVsO2bGtlcmJ1bmQgZGVuIFZlcnRyYWcgdm9uIFPDqHZyZXMgZsO8ciB1bmfDvGx0aWcgZXJrbMOkcnQgaGF0dGUiXSwgInIiOiAwLCAibiI6ICIuIn1dfV0sICJtYXBwZSI6IHsidGl0ZWwiOiAiTmV1b3JkbnVuZyBFdXJvcGFzOiB3ZXIgYmVrYW0gd2FzPyIsICJmb3JtIjogInRhYmVsbGUiLCAibm90aXplbiI6IFtdLCAia29wZiI6IFsiU3RhYXRlbiIsICJFbnRzY2hlaWR1bmcgZGVyIFNpZWdlciIsICJCZWdyw7xuZHVuZyBpbSBCdWNoIl0sICJ6ZWlsZW4iOiBbWyJGaW5ubGFuZCwgQmFsdGlrdW0sIFBvbGVuLCBSdW3DpG5pZW4iLCAiZ2VzdMOkcmt0IGF1ZiBLb3N0ZW4gUnVzc2xhbmRzIiwgIlNjaHV0enNjaGlybSAo4oCeY29yZG9uIHNhbml0YWlyZeKAnCkgZ2VnZW4gUnVzc2xhbmQiXSwgWyLDlnN0ZXJyZWljaCwgVW5nYXJuIiwgImTDvHJmZW4gR2ViaWV0ZSBtaXQgZGV1dHNjaC0gb2RlciB1bmdhcmlzY2hzcHJhY2hpZ2VuIE1pbmRlcmhlaXRlbiBuaWNodCDDvGJlcm5laG1lbiIsICJCZXNpZWd0ZSwgYW5kZXJzIGFscyBTZXJiaWVuIl0sIFsiU2VyYmllbiIsICJkYXJmIHNpY2ggw7xiZXIgZGVuIEJhbGthbiBhdXNkZWhuZW4iLCAiesOkaGx0IHp1IGRlbiBTaWVnZXJuIl0sIFsiVHNjaGVjaG9zbG93YWtlaSwgS8O2bmlncmVpY2ggZGVyIFNlcmJlbiwgS3JvYXRlbiB1bmQgU2xvd2VuZW4iLCAibmV1ZSBTdGFhdGVuIG1pdCBtZWhyZXJlbiBWw7Zsa2VybiIsICLigJMiXSwgWyJQb2xlbiIsICJ3aWVkZXIgTmF0aW9uYWxzdGFhdCwgZXJow6RsdCBUZWlsZSBkZXMgRGV1dHNjaGVuIFJlaWNocyIsICLigJMiXSwgWyJUw7xya2VpIiwgIlPDqHZyZXMgMTkyMCDihpIgTGF1c2FubmUgMTkyMzogdm9sbGUgU291dmVyw6RuaXTDpHQiLCAiS2VtYWxzIEJld2VndW5nIGRyw6RuZ3QgR3JpZWNoZW4genVyw7xjayJdXX0sICJhbnNhZ2UiOiAiUmF1bSA1IOKAkyBOZXVlIEdyZW56ZW4gaW4gRXVyb3BhLiBMZXN0IGF1ZiBTLiA2NiBkZW4gQWJzY2huaXR0IOKAnlRlcnJpdG9yaWFsZSBOZXVvcmdhbmlzYXRpb24gRXVyb3Bhc+KAnCBnYW56LiBEYW5uIMO2ZmZuZXQgZGFzIFNjaGxvc3MuIiwgInBydWVmYXVmdHJhZyI6ICJMZXN0IFMuIDY2IG9iZW4gc2VsYnN0OiBXZW0gc3ByYWNoZW4gZGllIFNpZWdlciBkYXMgU2VsYnN0YmVzdGltbXVuZ3NyZWNodCB6dSwgd2VtIG5pY2h0IOKAkyB1bmQgd2llIGVudGthbSBkaWUgVMO8cmtlaSBpaHJlbSBWZXJ0cmFnPyJ9LCB7ImlkIjogInI2IiwgIm5yIjogNiwgInRpdGVsIjogIlp3YW5nc21pZ3JhdGlvbiIsICJidWNoc3RlbGxlIjogIlMuIDY2LCBaLiAxIOKAkyBTLiA2NywgWi4gNDgsIE03IiwgInNjaGxvZXNzZXIiOiBbeyJpZCI6ICJzOSIsICJuciI6IDksICJ0eXAiOiAibHVlY2tlbiIsICJuYW1lIjogIldlciBnZWhlbiBtdXNzdGUiLCAibGsiOiB7ImtuaWZmbGlnIjogIkwxIGJpZXRldCB6d2VpIG5haGVsaWVnZW5kZSBFcmtsw6RydW5nZW4gYW4sIGRlciBUZXh0IG5lbm50IGVpbiBQYXJhZG94OiBBdXNncmVuenVuZywgdW0gS29uZmxpa3RlIHp1IHZlcm1laWRlbi4gTDIgbG9ja3QgbWl0IGRlciBUc2NoZWNob3Nsb3dha2VpLCBkaWUgYWxzIGxpYmVyYWwgZ2lsdC4gTDMgYmlldGV0IGVpbmUgcmljaHRpZ2UgRWluemVsaGVpdCAoSXN0YW5idWwpIGFscyBmYWxzY2hlbiBHcnVuZCBhbi4gTDQgcHLDvGZ0LCBvYiBNNyBEZXV0c2NobGFuZCB6dWdlb3JkbmV0IHdpcmQsIGRhcyB2aWVsZSBiZWltIFRoZW1hIE1pZ3JhdGlvbiBuaWNodCBtaXRkZW5rZW4uIiwgImJlbGVnIjogIkwxIFMuIDY3LCBaLiAxNuKAkzE5ICjigJ5laW5oZWl0bGljaGVuLCBob21vZ2VuZW4gTmF0aW9uYWxzdGFhdCB6dSBzY2hhZmZlbiwgdW0gS29uZmxpa3RlIHp1IHZlcm1laWRlbuKAnCkuIFNjaHV0emJlc3RpbW11bmdlbiBnYWIgZXMsIHNpZSDigJ5ncmlmZmVuIOKApiBpbiBkZXIgUmVnZWwgbmljaHTigJwgKFouIDE04oCTMTYpLiBFaW5lIEJlZGluZ3VuZyBkZXIgU2llZ2VyIHN0ZWh0IG5pY2h0IGltIFRleHQgKEZhY2h3aXNzZW46IERpZSBNaW5kZXJoZWl0ZW5zY2h1dHp2ZXJ0csOkZ2UgdmVybGFuZ3RlbiBTY2h1dHosIG5pY2h0IEF1c2dyZW56dW5nKS4gTDIgWi4gMTLigJMxNiAoZmlubmlzY2hlIFJlZ2llcnVuZywgQXV0b25vbWllcmVnZWx1bmcgZsO8ciBkaWUgc2Nod2VkaXNjaGUgTWluZGVyaGVpdCwgc29uc3QgZ3JpZmZlbiBkaWUgU2NodXR6YmVzdGltbXVuZ2VuIOKAnmluIGRlciBSZWdlbCBuaWNodOKAnCkuIEwzIFouIDQ24oCTNDggKOKAnmluIGRlciBQcmF4aXMgdmVybGllZmVuIGRpZXNlIFByb3plc3NlIGVoZXIgdW5nZXJlZ2VsdCB1bmQgZXh0cmVtIGdld2FsdHNhbeKAnCkuIERpZSBBdXNuYWhtZSBmw7xyIElzdGFuYnVsIChaLiA0MikgaXN0IHJpY2h0aWcsIGVya2zDpHJ0IGFiZXIgZGllIEFuZsO8aHJ1bmdzemVpY2hlbiBuaWNodC4gRGllIFZlcmVpbmJhcnVuZyBnYWx0IGbDvHIgR3JpZWNoZW4gdW5kIE11c2xpbWUgKFouIDQy4oCTNDMpLiBGYWNod2lzc2VuIGbDvHIgZGllIExlaHJrcmFmdDogRGllIEtvbnZlbnRpb24gdm9uIExhdXNhbm5lIHNjaHJpZWIgYXVzZHLDvGNrbGljaCBlaW5lbiBad2FuZ3NhdXN0YXVzY2ggdm9yLCBkYXMg4oCeZnJlaXdpbGxpZ2XigJwgZGVzIEJ1Y2hlcyBpc3QgaGlzdG9yaXNjaCBmcmFnd8O8cmRpZy4gRGllIEzDvGNrZSB0csOkZ3QgdHJvdHpkZW0sIHdlaWwgc2llIG51ciBkZW4gR2VnZW5zYXR6IHZvbiBBYnNpY2h0IHVuZCBQcmF4aXMgbnV0enQuIEw0IE03LCBCaWxkdW50ZXJzY2hyaWZ0IChCdW5kIGRlciBkZXV0c2NoZW4gR3JlbnptYXJrZW4tU2NodXR6dmVyYsOkbmRlLCAxOTE5LCDigJ5IZWxmdCBkZW4gRmzDvGNodGxpbmdlbiBhdXMgdW5zZXJlbiBHcmVuemxhbmRlbiwgZGVuIEF1c2dld2llc2VuZW4g4oCm4oCcKS4gS3JpZWdzZ2VmYW5nZW5lIHVuZCBSdXNzZW4gbmVubnQgZGllIEJpbGR1bnRlcnNjaHJpZnQgbmljaHQuIn0sICJ0aXBwcyI6IFsiTMO8Y2tlIDE6IERlciBHcnVuZCBzdGVodCBhdWYgUy4gNjcgaW0gU2F0eiwgZGVyIG1pdCDigJpEYXNzIGVzIHp1ciBBdXNncmVuenVuZ+KAmCBiZWdpbm50IChaLiAxNuKAkzE5KS4gTMO8Y2tlIDI6IFouIDEy4oCTMTQgbmVubnQgZ2VuYXUgZWluZSBSZWdpZXJ1bmcgbWl0IEF1dG9ub21pZXJlZ2VsdW5nLiBMw7xja2UgNDogTGVzdCBkaWUgQmlsZHVudGVyc2NocmlmdCB2b24gTTcuIiwgIkzDvGNrZSAxOiBTY2h1dHpiZXN0aW1tdW5nZW4gZ2FiIGVzLCBzaWUgZ3JpZmZlbiBudXIgbWVpc3QgbmljaHQgKFouIDE04oCTMTYpLiBMw7xja2UgMzogRGllIEFuZsO8aHJ1bmdzemVpY2hlbiBtYXJraWVyZW4gZGVuIFBsYW4sIHdhcyBpbiBkZXIgUHJheGlzIGdlc2NoYWgsIHN0ZWh0IGFtIEVuZGUgZGVzIFNhdHplcyAoWi4gNDbigJM0OCkuIEzDvGNrZSA0OiBNaXQg4oCaR3JlbnpsYW5kZW7igJggc2luZCBkaWUgZGV1dHNjaGVuIEdyZW56Z2ViaWV0ZSBnZW1laW50LCBkaWUgYWJnZXRyZXRlbiB3dXJkZW4uIl0sICJlcmtsYWVydW5nIjogIlZpZWxlIFJlZ2llcnVuZ2VuIHdvbGx0ZW4gZWluZW4gaG9tb2dlbmVuIE5hdGlvbmFsc3RhYXQgdW5kIGdyZW56dGVuIE1pbmRlcmhlaXRlbiBhdXMsIGdlcmFkZSB1bSBLb25mbGlrdGUgenUgdmVybWVpZGVuIChTLiA2NywgWi4gMTbigJMyNikuIEZpbm5sYW5kIHJlZ2VsdGUgZGllIEF1dG9ub21pZSBzZWluZXIgc2Nod2VkaXNjaGVuIE1pbmRlcmhlaXQsIGluIGRlbiDDvGJyaWdlbiBTdGFhdGVuIGdyaWZmIGRlciBNaW5kZXJoZWl0ZW5zY2h1dHogbWVpc3QgbmljaHQgKFouIDEy4oCTMTYpLiBEZXIgQXVzdGF1c2NoIG5hY2ggTGF1c2FubmUgc29sbHRlIOKAnmZyZWl3aWxsaWfigJwgdW5kIOKAnmdlcmVnZWx04oCcIHNlaW4sIHZlcmxpZWYgYWJlciB1bmdlcmVnZWx0IHVuZCBleHRyZW0gZ2V3YWx0c2FtIChaLiA0NuKAkzQ4KS4gTTcgd2lyYnQgMTkxOSB1bSBTcGVuZGVuIGbDvHIgZGV1dHNjaGUgRmzDvGNodGxpbmdlIHVuZCBBdXNnZXdpZXNlbmUgYXVzIGRlbiBhYmdldHJldGVuZW4gR3JlbnpnZWJpZXRlbi4iLCAiYW5sZWl0dW5nIjogIlfDpGhsdCBmw7xyIGplZGUgTMO8Y2tlIGRpZSBwYXNzZW5kZSBFcmfDpG56dW5nLiIsICJzYWV0emUiOiBbeyJ2IjogIlZpZWxlIFN0YWF0c2bDvGhydW5nZW4gZ3Jlbnp0ZW4gTWluZGVyaGVpdGVuIGxhdXQgQnVjaHRleHQgYXVjaCBkZXNoYWxiIGF1cywgd2VpbCIsICJvIjogWyJzaWUgZWluZW4gaG9tb2dlbmVuIE5hdGlvbmFsc3RhYXQgc2NoYWZmZW4gd29sbHRlbiwgdW0gS29uZmxpa3RlIHp1IHZlcm1laWRlbiIsICJkaWUgU2llZ2VybcOkY2h0ZSBkaWVzIGFscyBCZWRpbmd1bmcgZsO8ciBkaWUgQW5lcmtlbm51bmcgZGVyIG5ldWVuIFN0YWF0ZW4gdmVybGFuZ3RlbiIsICJkaWUgbWVpc3RlbiBTdGFhdGVuIGtlaW5lIFNjaHV0emJlc3RpbW11bmdlbiBmw7xyIE1pbmRlcmhlaXRlbiB2ZXJhYnNjaGllZGV0IGhhdHRlbiJdLCAiciI6IDAsICJuIjogIi4ifSwgeyJ2IjogIkVpbmUgQXV0b25vbWllcmVnZWx1bmcgZsO8ciBlaW5lIE1pbmRlcmhlaXQgdmVyYWJzY2hpZWRldGUgbGF1dCBCdWNodGV4dCIsICJvIjogWyJkaWUgZmlubmlzY2hlIFJlZ2llcnVuZyIsICJkaWUgUmVnaWVydW5nIFBvbGVucyIsICJkaWUgdHNjaGVjaG9zbG93YWtpc2NoZSBSZWdpZXJ1bmciXSwgInIiOiAwLCAibiI6ICIuIn0sIHsidiI6ICLigJpGcmVpd2lsbGln4oCYIHVuZCDigJpnZXJlZ2VsdOKAmCBzdGVoZW4gYmVpbSBncmllY2hpc2NoLXTDvHJraXNjaGVuIEF1c3RhdXNjaCBpbiBBbmbDvGhydW5nc3plaWNoZW4sIHdlaWwiLCAibyI6IFsiZGllIFVtc2llZGx1bmdlbiBpbiBkZXIgUHJheGlzIHVuZ2VyZWdlbHQgdW5kIGdld2FsdHNhbSB2ZXJsaWVmZW4iLCAiZGllIEdyaWVjaGVuIGluIElzdGFuYnVsIGF1c2dlbm9tbWVuIHdhcmVuIiwgImRpZSBWZXJlaW5iYXJ1bmcgbnVyIGbDvHIgR3JpZWNoZW4sIG5pY2h0IGbDvHIgTXVzbGltZSBnYWx0Il0sICJyIjogMCwgIm4iOiAiLiJ9LCB7InYiOiAiRGllIFBvc3RrYXJ0ZSBNNyBiaXR0ZXQgdW0gU3BlbmRlbiBmw7xyIiwgIm8iOiBbIkRldXRzY2hlLCBkaWUgYXVzIGFiZ2V0cmV0ZW5lbiBHZWJpZXRlbiBmbGllaGVuIG11c3N0ZW4gb2RlciBhdXNnZXdpZXNlbiB3dXJkZW4iLCAiZGV1dHNjaGUgS3JpZWdzZ2VmYW5nZW5lLCBkaWUgbmFjaCBLcmllZ3NlbmRlIGF1cyBSdXNzbGFuZCBoZWlta2VocnRlbiIsICJSdXNzZW4sIGRpZSB2b3IgZGVtIELDvHJnZXJrcmllZyBuYWNoIERldXRzY2hsYW5kIGdlZmxvaGVuIHdhcmVuIl0sICJyIjogMCwgIm4iOiAiLiJ9XX1dLCAibWFwcGUiOiB7InRpdGVsIjogIlp3YW5nc21pZ3JhdGlvbjogdm9uIGRlciBHcmVuemUgenVyIEZsdWNodCIsICJmb3JtIjogImFibGF1ZiIsICJzY2hyaXR0ZSI6IFt7InQiOiAiTmV1ZSBHcmVuemVuOiBWaWVsZSBNZW5zY2hlbiB3ZXJkZW4genUgTWluZGVyaGVpdGVuLiIsICJub3RpemVuIjogW119LCB7InQiOiAiTmV1ZSBTdGFhdGVuIHdvbGxlbiBob21vZ2VuIHNlaW4sIOKAnnVtIEtvbmZsaWt0ZSB6dSB2ZXJtZWlkZW7igJwuIiwgIm5vdGl6ZW4iOiBbXX0sIHsidCI6ICJNaW5kZXJoZWl0ZW4gYmVuYWNodGVpbGlndDogU3RhYXRzZGllbnN0LCBTcHJhY2hlIGFuIFNjaHVsZW4gdW5kIEdlcmljaHRlbi4iLCAibm90aXplbiI6IFsiR2VnZW5iZWlzcGllbCBpbSBCdWNoOiBGaW5ubGFuZCAoQXV0b25vbWllIGbDvHIgZGllIHNjaHdlZGlzY2hlIE1pbmRlcmhlaXQpIl19LCB7InQiOiAiS29uZmxpa3RlIOKGkiBBYndhbmRlcnVuZzogZXJzdCBCZWFtdGUsIFBvbGl6aXN0ZW4sIExlaHJlciwgZGFubiBVbnRlcm5laG1lciwgenVsZXR6dCBNYXNzZW4uIiwgIm5vdGl6ZW4iOiBbIkxhdXNhbm5lIDE5MjM6IFVtc2llZGx1bmcgdm9uIEdyaWVjaGVuIHVuZCBUw7xya2VuLCBnZXBsYW50IGFscyDigJ5mcmVpd2lsbGln4oCcIHVuZCDigJ5nZXJlZ2VsdOKAnCwgaW4gZGVyIFByYXhpcyBleHRyZW0gZ2V3YWx0c2FtIiwgIkRldXRzY2hlIGF1cyBhYmdldHJldGVuZW4gR2ViaWV0ZW4gKE03KSJdfSwgeyJ0IjogIkVyZ2VibmlzOiBldHdhIDEwIE1pby4gTWVuc2NoZW4gw7xiZXJzY2hyZWl0ZW4gdW5mcmVpd2lsbGlnIEdyZW56ZW4uIiwgIm5vdGl6ZW4iOiBbXX1dfSwgImFuc2FnZSI6ICJSYXVtIDYg4oCTIFp3YW5nc21pZ3JhdGlvbi4gTGVzdCBkZW4gQWJzY2huaXR0IOKAnlp3YW5nc21pZ3JhdGlvbuKAnCBhdWYgUy4gNjYgdW50ZW4gdW5kIFMuIDY3LCBkYXp1IGRpZSBQb3N0a2FydGUgTTcgbWl0IEJpbGR1bnRlcnNjaHJpZnQuIERhbm4gw7ZmZm5ldCBkYXMgU2NobG9zcy4iLCAicHJ1ZWZhdWZ0cmFnIjogIkxlc3QgUy4gNjYgdW50ZW4gdW5kIFMuIDY3IHNlbGJzdDogV2FydW0gdmVybGllw59lbiBNZW5zY2hlbiBpaHJlIEhlaW1hdCDigJMgdW5kIGbDvHIgd2VuIGJpdHRldCBkaWUgUG9zdGthcnRlIE03PyJ9LCB7ImlkIjogInI3IiwgIm5yIjogNywgInRpdGVsIjogIkF1c2dhbmciLCAiYnVjaHN0ZWxsZSI6ICJldXJlIE1hcHBlLCBNNCIsICJzY2hsb2Vzc2VyIjogW3siaWQiOiAiczEwIiwgIm5yIjogMTAsICJ0eXAiOiAibHVlY2tlbiIsICJuYW1lIjogIkRpZSBTcHVyZW4gdmVyYmluZGVuIiwgImxrIjogeyJrbmlmZmxpZyI6ICJMMSB1bmQgTDIgdmVybGFuZ2VuLCB6d2VpIE1hcHBlbmVpbnRyw6RnZSB6dSB2ZXJiaW5kZW4sIHN0YXR0IGVpbmVuIGFienVzY2hyZWliZW4uIEwzIHZlcmJpbmRldCBkaWUgS2FydGUgYXVzIFJhdW0gMyBtaXQgUmF1bSA2OiBEaWUgRGlzdHJha3RvcmVuIHdpZGVybGVndCBudXIgZGllIExlZ2VuZGUgdm9uIE00LiBEaWUgRGV1dHNjaGVuLCBkaWUgaW4gUmF1bSA2IG51ciBhbHMgRmzDvGNodGxpbmdlIGF1ZnRhdWNoZW4sIHdhcmVuIGRvcnQsIHdvIHNpZSBibGllYmVuLCBkaWUgbmV1ZSBNaW5kZXJoZWl0LiIsICJiZWxlZyI6ICJMMSBNYXBwZSBSYXVtIDEgKDI5LjkuIE9ITCkgdW5kIFJhdW0gMiAoMjkuMTAuIE1ldXRlcmVpKSwgUy4gNjIsIFouIDIy4oCTMjQsIFMuIDYzLCBaLiAyMeKAkzIzLiBEaWUgUmV2b2x1dGlvbiBlcmZhc3N0ZSBpbiBkZXIgZXJzdGVuIE5vdmVtYmVyd29jaGUgZGFzIFJlaWNoIChTLiA2MywgWi4gMjXigJMyNyksIHZvciBkZW0gMTEuMTEuIEwyIE1hcHBlIFJhdW0gMSwgUy4gNjIsIFouIDE34oCTMjEgKEx1ZGVuZG9yZmYg4oCeZXJrYW5udCwgZGFzcyBkZXIgS3JpZWcgYmVlbmRldCB3ZXJkZW4gbXVzc3Rl4oCcKS4gQmVpbSBXYWZmZW5zdGlsbHN0YW5kIHN0YW5kZW4gZGV1dHNjaGUgVHJ1cHBlbiBub2NoIGluIEZyYW5rcmVpY2ggdW5kIEJlbGdpZW4gKFMuIDY0LCBaLiA1MeKAkzUzKS4gRWluZSBFaW5zdGVsbHVuZyBkZXMgU2Vla3JpZWdzIGltIFNlcHRlbWJlciBzdGVodCBuaWNodCBpbSBUZXh0LCBkaWUgQWRtaXJhbGl0w6R0IGJlZmFobCBub2NoIGFtIDI5LjEwLiBkYXMgQXVzbGF1ZmVuLiBMMyBNNDogV2VzdHByZXXDn2VuIHVuZCBQb3NlbiBzaW5kIGtyw6RmdGlnIGdlbGIgKOKAnmFiZ2V0cmV0ZW5lIEdlYmlldGXigJwpLCBuaWNodCBibGFzc2dlbGIgKOKAnm5hY2ggQWJzdGltbXVuZyBhYmdldHJldGVu4oCcKSB1bmQgbmljaHQgZ2VzdHJlaWZ0ICjigJ5lbnRtaWxpdGFyaXNpZXJ0ZSBab25l4oCcKS4gUy4gNjYsIFouIDI34oCTMjkgKFBvbGVuIHdpZWRlciBOYXRpb25hbHN0YWF0IG1pdCBUZWlsZW4gZGVzIERldXRzY2hlbiBSZWljaGVzKSwgUy4gNjcsIFouIDE24oCTMjkgKGhvbW9nZW5lciBOYXRpb25hbHN0YWF0LCBNaW5kZXJoZWl0ZW4gYmVuYWNodGVpbGlndCkuIn0sICJ0aXBwcyI6IFsiTMO8Y2tlIDE6IFN1Y2h0IGluIEVpbnRyYWcgMSBkYXMgRGF0dW0gZGVzIEZyaWVkZW5zYW5nZWJvdHMgZGVyIE9ITCB1bmQgaW4gRWludHJhZyAyIGRhcyBEYXR1bSBkZXIgTWV1dGVyZWkuIFdhcyBrYW0genVlcnN0PyBMw7xja2UgMjogRWludHJhZyAxIHNhZ3QsIHdhcyBMdWRlbmRvcmZmIG5hY2ggZGVtIDguOC4gZXJrYW5udGUsIEVpbnRyYWcgMiwgd28gZGllIGRldXRzY2hlbiBUcnVwcGVuIGJlaW0gV2FmZmVuc3RpbGxzdGFuZCBzdGFuZGVuLiIsICJMw7xja2UgMzogV2VzdHByZXXDn2VuIHVuZCBQb3NlbiBzaW5kIGF1ZiBNNCBrcsOkZnRpZyBnZWxiLiBMYXV0IExlZ2VuZGUgaGVpw590IGRhcyDigJphYmdldHJldGVuZSBHZWJpZXRl4oCYLCBuaWNodCDigJpuYWNoIEFic3RpbW11bmcgYWJnZXRyZXRlbuKAmC4gRWludHJhZyA2IHplaWd0LCB3YXMgYXVzIE1lbnNjaGVuIHd1cmRlLCBkaWUgaW4gc29sY2hlbiBHZWJpZXRlbiBibGllYmVuLiJdLCAiZXJrbGFlcnVuZyI6ICJEaWUgT0hMIGdhYiBkZW4gS3JpZWcgdmVybG9yZW4sIGJldm9yIGRpZSBSZXZvbHV0aW9uIGJlZ2FubjogRnJpZWRlbnNhbmdlYm90IGFtIDI5LjkuLCBNZXV0ZXJlaSBhbSAyOS4xMC4gTHVkZW5kb3JmZiBzZWxic3QgaGF0dGUgbmFjaCBkZW0gOC4gQXVndXN0IGVya2FubnQsIGRhc3MgZGVyIEtyaWVnIGVuZGVuIG11c3N0ZSAoUy4gNjIsIFouIDE34oCTMjQpLiBEaWUgRG9sY2hzdG/Dn2xlZ2VuZGUgZHJlaHRlIGRpZXNlIFJlaWhlbmZvbGdlIHVtLiBXZXN0cHJldcOfZW4gdW5kIFBvc2VuIGthbWVuIGFuIFBvbGVuIChMYWdlIGF1ZiBNNCwgUy4gNjYsIFouIDI34oCTMjkpLiBEaWUgRGV1dHNjaGVuIGRvcnQgd3VyZGVuIHNlbGJzdCB6dSBlaW5lciBNaW5kZXJoZWl0IGluIGVpbmVtIE5hdGlvbmFsc3RhYXQsIGRlciBlaW5oZWl0bGljaCBzZWluIHdvbGx0ZSAoUy4gNjcpLiIsICJhbmxlaXR1bmciOiAiV8OkaGx0IGbDvHIgamVkZSBMw7xja2UgZGllIHBhc3NlbmRlIEVyZ8Okbnp1bmcuIiwgInNhZXR6ZSI6IFt7InYiOiAiR2VnZW4gZGVuIOKAmkRvbGNoc3Rvw5/igJggc3ByaWNodCBzY2hvbiBkaWUgemVpdGxpY2hlIEFiZm9sZ2UgaW4gZXVyZXIgTWFwcGU6IiwgIm8iOiBbIkRpZSBPSEwgdmVybGFuZ3RlIGVpbiBGcmllZGVuc2FuZ2Vib3QgZWluZW4gTW9uYXQgdm9yIGRlciBNZXV0ZXJlaSIsICJEaWUgUmV2b2x1dGlvbiBicmFjaCBlcnN0IG5hY2ggZGVtIFdhZmZlbnN0aWxsc3RhbmQgdm9tIDExLiBOb3ZlbWJlciBhdXMiLCAiRGllIE1ldXRlcmVpIGRlciBIb2Noc2VlZmxvdHRlIGJlZ2FubiB2b3IgZGVtIGVuZ2xpc2NoZW4gRHVyY2hicnVjaCBpbSBBdWd1c3QiXSwgInIiOiAwLCAibiI6ICIuIn0sIHsidiI6ICJHZWdlbiBkaWUgQmVoYXVwdHVuZyB2b20g4oCaaW0gRmVsZGUgdW5iZXNpZWd0ZW4gSGVlcuKAmCBzcHJpY2h0IGF1w59lcmRlbToiLCAibyI6IFsiTHVkZW5kb3JmZiBzZWxic3Qgc2FoIG5hY2ggZGVtIDguIEF1Z3VzdCwgZGFzcyBkZXIgS3JpZWcgZW5kZW4gbXVzc3RlIiwgIkRpZSBBbGxpaWVydGVuIGhhdHRlbiBkYXMgZGV1dHNjaGUgSGVlciBiaXMgaGludGVyIGRlbiBSaGVpbiB6dXLDvGNrZ2VkcsOkbmd0IiwgIkRpZSBBZG1pcmFsaXTDpHQgaGF0dGUgaW0gU2VwdGVtYmVyIGRlbiBLYW1wZiB6dXIgU2VlIGVpbmdlc3RlbGx0Il0sICJyIjogMCwgIm4iOiAiLiJ9LCB7InYiOiAiRGV1dHNjaGUsIGRpZSBuYWNoIDE5MTkgaW4gZGVuIGFiZ2V0cmV0ZW5lbiBUZWlsZW4gV2VzdHByZXXDn2VucyB1bmQgUG9zZW5zIGJsaWViZW4gKE00KSwgbGVidGVuIG51biIsICJvIjogWyJhbHMgTWluZGVyaGVpdCBpbiBlaW5lbSBmcmVtZGVuIE5hdGlvbmFsc3RhYXQiLCAiaW4gZWluZW0gR2ViaWV0LCBkYXMgZXJzdCBuYWNoIGVpbmVyIFZvbGtzYWJzdGltbXVuZyBhYmdldHJldGVuIHd1cmRlIiwgImluIGVpbmVyIGVudG1pbGl0YXJpc2llcnRlbiBab25lIGRlcyBEZXV0c2NoZW4gUmVpY2hzIl0sICJyIjogMCwgIm4iOiAiLiJ9XX1dLCAibWFwcGUiOiB7InRpdGVsIjogIkV1cmUgQW50d29ydCBhdWYgZGllIExlaXRmcmFnZSIsICJmb3JtIjogInNjaHJlaWJhdWZ0cmFnIiwgInB1bmt0ZSI6IFsiU2NocmVpYnQgdW50ZXIgZXVyZSBFaW50csOkZ2UgZWluZSBBbnR3b3J0IGF1ZiBkaWUgTGVpdGZyYWdlOiBXYXJ1bSBicmFjaHRlIGRhcyBLcmllZ3NlbmRlIDE5MTgvMTkga2VpbmVuIGRhdWVyaGFmdGVuIEZyaWVkZW4/Il19LCAiYW5zYWdlIjogIlJhdW0gNyDigJMgQXVzZ2FuZy4gSGllciBicmF1Y2h0IGlociBldXJlIE1hcHBlIHVuZCBkaWUgS2FydGUgTTQuIERhcyBsZXR6dGUgU2NobG9zcyB2ZXJiaW5kZXQgZGllIFLDpHVtZS4gRGFubiBzZWlkIGlociBkcmF1w59lbi4iLCAicHJ1ZWZhdWZ0cmFnIjogIkxlc3QgZXVyZSBNYXBwZSBxdWVyOiBXbyBrbsO8cGZ0IGVpbiBSYXVtIGFuIGVpbmVuIGZyw7xoZXJlbiBhbj8ifV0sICJlbmRlIjogeyJ3YXJ0ZWF1ZnRyYWciOiAiVmVyZ2xlaWNodCBtaXQgZXVyZXIgTWFwcGUgZGllIEZyaWVkZW4gdm9uIEJyZXN0LUxpdG93c2sgdW5kIFZlcnNhaWxsZXM6IFdpZSBrYW1lbiBzaWUgenVzdGFuZGUsIHVuZCB3YXMgdmVybG9yZW4gZGllIEJlc2llZ3Rlbj8iLCAiZnJhZ2VuIjogWyJEYXMgUmVpY2ggaGF0dGUgUnVzc2xhbmQgMTkxOCBpbiBCcmVzdC1MaXRvd3NrIHNlbGJzdCBlaW5lbiDigJ5EaWt0YXRmcmllZGVu4oCcIGF1ZmVybGVndC4gV2FydW0gdmVyZmluZyBpbiBEZXV0c2NobGFuZCB0cm90emRlbSBkYXMgU2NobGFnd29ydCB2b20g4oCeU2NobWFjaGZyaWVkZW7igJw/IiwgIkxhZyBlcyBhbSBTZWxic3RiZXN0aW1tdW5nc3JlY2h0IHNlbGJzdCBvZGVyIGFuIHNlaW5lciBBbndlbmR1bmcgZHVyY2ggZGllIFNpZWdlciwgZGFzcyBuYWNoIDE5MTkgbmV1ZSBLb25mbGlrdGUgZW50c3RhbmRlbj8iXX19";
+</script>
+<script>
+"use strict";
+// ---------- Grundwerkzeuge ----------
+const DATA = (() => {
+  const bin = atob(DATA_B64);
+  try { return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)))); }
+  catch (e) { return JSON.parse(decodeURIComponent(escape(bin))); }
+})();
+const K = DATA.kosten;
+const MIN = 60000, PAUSE = (K.mappe_pause_s || 0) * 1000, LUECKE = (K.unterbrechung_min || 30) * MIN;
+// Speicherschlüssel wechselt nur bei Strukturänderungen. Stände unter anderen Schlüsseln mit demselben Präfix werden übernommen.
+const SPEICHER = DATA.speicher, UHR = DATA.speicher + "_uhr", MODUS = DATA.speicher + "_zeit", PRAEFIX = DATA.speicher.split("_")[0] + "_";
+const ALLE = [];
+DATA.raeume.forEach((r, ri) => r.schloesser.forEach(s => { s.ri = ri; ALLE.push(s); }));
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = s => esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
+let speicherOk = true;
+function lesenRoh(k){ try { return localStorage.getItem(k); } catch(e){ speicherOk = false; return null; } } // nur Zugriffsfehler = kein Speicher
+function schreiben(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ speicherOk = false; } }
+function entfernen(k){ try { localStorage.removeItem(k); } catch(e){} }
+function hash(str){ let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < str.length; i++){ const ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return 4294967296 * (2097151 & h2) + (h1 >>> 0); }
+function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function permutation(n, r){ const p = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } return p; }
+function norm(s){ return String(s).toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[^a-z0-9]/g,""); }
+function uhrzeit(t){ const d = new Date(t); return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); }
+function pruefzeichen(team, sek, beginn){ const h = hash(norm(team) + "|" + sek + "|" + (beginn || "") + "|" + DATA.salz); const A = "ABCDEFGHKLMNPRSTUVWXZ"; return A[h % A.length] + A[Math.floor(h / 97) % A.length]; }
+const pinOk = eingabe => hash(String(eingabe).trim() + "|" + DATA.salz) === DATA.pin_h; // PIN steht nur als Prüfwert in der Datei
+const sek = ms => Math.max(0, Math.ceil(ms / 1000));
+function mmss(ms){ const s = sek(ms); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+function mss(ms){ const s = sek(ms); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+function stoppuhr(ms){ const s = Math.max(0, Math.floor(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); } // zählt hoch, volle Sekunden
+const strafminuten = n => n === 1 ? "1 Strafminute" : n + " Strafminuten";
+function zufallsSeed(){ try { return crypto.getRandomValues(new Uint32Array(1))[0]; } catch(e){ return Math.floor(Math.random() * 4294967296); } }
+function scrollZu(el, block){ try { if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: block || "start" }); } catch(e){} }
+function nachOben(){ try { window.scrollTo(0, 0); } catch(e){} }
+function fokus(el){ try { if (el) el.focus({ preventScroll: true }); } catch(e){} }
+function adresseBereinigen(){ try { history.replaceState(null, "", location.pathname); } catch(e){} }
+
+// ---------- Mischen: Optionen und Elemente pro Gerät ----------
+function seedFuer(s){ return hash(s.id + "|" + DATA.salz + "|" + S.seed) % 1000000007; }
+function ordZuordnen(s, seed){
+  const n = s.elemente.length, nk = s.kategorien.length, kk = i => s.elemente[i].k, r = rng(seed), zufall = Math.ceil(n / nk);
+  const treffer = (ord, q, f) => ord.filter((k, i) => q[f(i)] === kk(k)).length;
+  // periodische Folgen (z. B. ABCABCAB) verwerfen: Wer drei Elemente kennt, könnte sonst den Rest ablesen
+  const periodisch = ord => { for (let p = 2; p <= Math.max(nk, Math.ceil(n / 2)); p++){ let ja = true; for (let i = p; i < n && ja; i++) if (kk(ord[i]) !== kk(ord[i - p])) ja = false; if (ja) return true; } return false; };
+  let ord = [], kord = [];
+  for (let v = 0; v < 5000; v++){
+    // strenge Mischregel: keine zwei Elemente derselben Zielkategorie direkt hintereinander
+    ord = permutation(n, r);
+    if (!ord.every((x, i) => i === 0 || kk(ord[i - 1]) !== kk(x)) || periodisch(ord)) continue;
+    // Kategorienfolge gemischt, und so, dass stures Eintragen (blockweise oder reihum) nicht über Zufallsniveau trifft
+    for (let w = 0; w < 60; w++){
+      kord = permutation(nk, r);
+      if (kord.some((x, i) => x !== i) && treffer(ord, kord, i => Math.floor(i * nk / n)) <= zufall
+          && treffer(ord, kord, i => i % nk) <= zufall) return { ord, kord };
+    }
+  }
+  return { ord, kord };
+}
+function ordLuecken(s, seed){
+  // je Lücke eigene Reihenfolge, die richtige Option steht höchstens ceil(Lücken / Optionen)-mal an derselben Stelle
+  const r = rng(seed), g = s.saetze, max = Math.ceil(g.length / Math.min(...g.map(x => x.o.length)));
+  let perms = [];
+  for (let v = 0; v < 5000; v++){
+    perms = g.map(x => permutation(x.o.length, r));
+    const z = {}; perms.forEach((p, i) => { const pos = p.indexOf(g[i].r); z[pos] = (z[pos] || 0) + 1; });
+    if (Object.values(z).every(c => c <= max)) return perms;
+  }
+  return perms;
+}
+function ordReihe(s, seed){
+  // Anzeigeposition → Element. Das erste richtige Element steht nie vorn, und keine zwei in der Lösung
+  // aufeinanderfolgenden Elemente stehen in derselben Richtung direkt nebeneinander.
+  const n = s.elemente.length, r = rng(seed);
+  let ord = [];
+  for (let v = 0; v < 5000; v++){
+    ord = permutation(n, r);
+    if (ord[0] !== 0 && ord.every((k, p) => p === 0 || ord[p - 1] + 1 !== k)) return ord;
+  }
+  return ord;
+}
+
+// ---------- Spielstand ----------
+const TAG = 24 * 3600e3;
+function strukturOk(x){
+  return !!x && typeof x === "object" && typeof x.start === "number" && typeof x.abzug === "number" && typeof x.raum === "number"
+    && x.raum >= 0 && x.raum < DATA.raeume.length && !!x.geloest && !!x.eingaben && !!x.fehler && !!x.tipps && !!x.sperre && !!x.letzte
+    && (x.karte === undefined || (!!x.karte && typeof x.karte === "object"));
+}
+// Abschreibpausen in Rohzeit: je Raum höchstens PAUSE, gezählt vom Öffnen der Merkkarte bis „Abgeschrieben“ (zu) bzw. bis jetzt (r)
+function pausenVon(x, r){
+  let p = 0; const k = x.karte || {};
+  Object.keys(k).forEach(i => { const y = k[i]; if (y && typeof y.auf === "number") p += Math.max(0, Math.min(PAUSE, (y.zu != null ? y.zu : r) - y.auf)); });
+  return p;
+}
+function gueltig(x){
+  if (!strukturOk(x)) return false;
+  // Es gibt kein Zeitlimit. Beendete Spiele bleiben 21 Tage nach dem Ende, laufende 21 Tage nach der letzten Aktivität
+  // (so geht es in der nächsten Stunde einfach weiter).
+  return Date.now() - (x.ende || x.zuletzt || x.start) < (K.aufbewahren_tage || 21) * TAG;
+}
+function ergaenzen(x){
+  ["meld", "meldK", "rm", "karte"].forEach(k => { if (!x[k]) x[k] = {}; }); if (!x.korr) x.korr = 0; if (!x.luecken) x.luecken = 0;
+  if (x.ende && x.grund !== "fertig"){ x.ende = null; x.grund = null; }            // Zeitablauf gibt es nicht mehr: weiterspielen
+  if (x.ende && x.zeitEnde == null) x.zeitEnde = x.vergEnde != null ? x.vergEnde : 0;
+  if (x.v !== DATA.version){ // inhaltlich neue Fassung: Mappe, Zeit und Fortschritt bleiben, offene Eingaben werden zurückgesetzt
+    x.eingaben = {}; x.letzte = {}; x.meld = {}; x.rm = {}; x.v = DATA.version; x._neu = true;
+  }
+  return x;
+}
+const parse = roh => { try { return JSON.parse(roh); } catch(e){ return null; } }; // kaputter Inhalt ist kein Speicherfehler
+function standLaden(){
+  let x = null, umgezogen = false;
+  const roh = lesenRoh(SPEICHER);
+  if (roh){ x = parse(roh); if (!gueltig(x)){ entfernen(SPEICHER); entfernen(UHR); x = null; } } // abgelaufen/beschädigt: auch den Teamnamen löschen
+  else { // Spielstände unter älteren Schlüsseln dieses Spiels übernehmen (z. B. nach einem Neu-Upload)
+    const alt = [];
+    try { for (let i = 0; i < localStorage.length; i++){ const k = localStorage.key(i); if (k && k !== SPEICHER && k !== UHR && k !== MODUS && k.indexOf(PRAEFIX) === 0 && !/_(uhr|zeit)$/.test(k)) alt.push(k); } } catch(e){}
+    alt.forEach(k => { const y = parse(lesenRoh(k)); if (gueltig(y) && (!x || y.start > x.start)) x = y; entfernen(k); });
+    umgezogen = !!x;
+  }
+  if (!x) return null;
+  x = ergaenzen(x);
+  if (umgezogen || x._neu){ delete x._neu; schreiben(SPEICHER, x); }
+  return x;
+}
+let S = standLaden();
+// zuletzt gesehene Systemzeit (erkennt zurückgestellte Uhr). Sie wird alle 2 s getrennt vom Spielstand gesichert, damit
+// auch Uhr zurückstellen + Neuladen keine Zeit zurückgibt.
+let zuletzt = S ? Math.max(S.zuletzt || S.start, Number(lesenRoh(UHR)) || 0) : 0, uhrGesichert = 0;
+function speichern(){ if (S){ S.zuletzt = Date.now(); schreiben(SPEICHER, S); } }
+function neuerStand(team){ return { v: DATA.version, team, seed: zufallsSeed(), start: Date.now(), abzug: 0, korr: 0, luecken: 0, raum: 0, geloest: {}, tipps: {}, fehler: {}, sperre: {}, letzte: {}, eingaben: {}, meld: {}, meldK: {}, rm: {}, karte: {}, ende: null, grund: null, zeitEnde: null }; }
+let ansicht = "start", mappeOffen = false;
+// Zeitmodus je Gerät: „an“ (Stoppuhr und Strafminuten sichtbar, Standard) oder „aus“ (keine Zeit- und Strafanzeige).
+// Intern laufen Zeit und Strafen immer mit, der Modus steuert nur Anzeige und Wertung. Umschalten: Link ?zeit=an|aus oder Lehrkraft-Ansicht.
+let zeitModus = lesenRoh(MODUS) === "aus" ? "aus" : "an";
+const zeitAn = () => zeitModus !== "aus";
+function zeitModusSetzen(m){ zeitModus = m === "aus" ? "aus" : "an"; try { localStorage.setItem(MODUS, zeitModus); } catch(e){} }
+
+// ---------- Zeit ----------
+// Stoppuhr ohne Zeitlimit. Rohzeit = Systemzeit seit Start + Korrektur. Wird die Systemuhr zurückgestellt, gleicht die Korrektur
+// das aus, sodass die Rohzeit nie rückwärts läuft. Eine lange Unterbrechung ohne geöffnete Seite (mehr als LUECKE, z. B. bis zur
+// nächsten Stunde) zählt nicht, kürzere (Gerät gesperrt, App gewechselt) zählen voll. Spielzeit = Rohzeit − Abschreibpausen
+// (je Raum höchstens PAUSE, in Rohzeit gemessen). So stehen Uhr und Klemme während der Pause, auch über Neuladen,
+// Gerätesperre und zurückgestellte Uhr hinweg.
+function roh(){ return Date.now() - S.start + S.korr; }
+function pausen(){ return pausenVon(S, roh()); }
+function vergangen(){ const r = roh(); return r - pausenVon(S, r); }
+function gespielt(){ return S.ende ? (S.zeitEnde || 0) : Math.max(0, vergangen()); }
+function gesamt(){ return gespielt() + S.abzug * MIN; }                    // Wertung: gespielte Zeit + Strafminuten
+function pauseRest(){ // Abschreibzeit, die im aktuellen Raum noch bleibt (0 = die Uhr läuft)
+  if (!S || S.ende) return 0;
+  const y = S.karte[S.raum]; if (!y || y.zu != null) return 0;
+  return Math.max(0, PAUSE - (roh() - y.auf));
+}
+function karteOeffnen(ri){ if (!S.karte[ri]){ S.karte[ri] = { auf: roh(), zu: null }; return true; } return false; } // je Raum nur einmal
+function pausenSchliessen(){ const r = roh(); Object.keys(S.karte).forEach(i => { if (S.karte[i] && S.karte[i].zu == null) S.karte[i].zu = r; }); }
+function uhrPruefen(){
+  if (!S) return;
+  const jetzt = Date.now();
+  if (zuletzt && jetzt < zuletzt){ S.korr += zuletzt - jetzt; speichern(); }                 // Systemuhr zurückgestellt
+  else if (zuletzt && !S.ende && jetzt - zuletzt > LUECKE){                                   // lange Unterbrechung: zählt nicht
+    S.korr -= jetzt - zuletzt; S.luecken = (S.luecken || 0) + 1; speichern();
+  }
+  zuletzt = jetzt;
+  if (!S.ende && Math.abs(jetzt - uhrGesichert) >= 2000){ uhrGesichert = jetzt; try { localStorage.setItem(UHR, String(jetzt)); } catch(e){} }
+}
+function beenden(){ // nur nach dem letzten Raum: Uhr steht, Mappe vollständig
+  if (!S || S.ende) return;
+  S.zeitEnde = Math.max(0, vergangen());
+  pausenSchliessen();
+  S.ende = Date.now(); S.grund = "fertig"; speichern();
+}
+let toastTimer = null;
+function toast(min){
+  if (!zeitAn()) return;
+  const t = $("#abzug"); t.textContent = "+" + min + " Min."; t.classList.add("zeigen");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("zeigen"), 2200);
+}
+function abziehen(min){ S.abzug += min; speichern(); toast(min); uhrZeichnen(); }   // Strafminuten
+function tick(){
+  if (!S) return;
+  uhrPruefen();
+  uhrZeichnen();
+  if (ansicht === "spiel" && !S.ende){ const a = aktivesSchloss(); if (a && S.sperre[a.id]) aktionenZeichnen(a); pauseZeichnen(); }
+}
+function uhrZeichnen(){
+  const an = zeitAn() && !!S;
+  document.querySelectorAll(".uhr").forEach(el => el.classList.toggle("hidden", !an));
+  if (!an) return;
+  const txt = stoppuhr(gespielt()), steht = !S.ende && pauseRest() > 0;
+  const lab = (S.ende ? "Endzeit" : steht ? "Uhr steht" : "Zeit") + (S.abzug ? ` · Strafe +${S.abzug} Min.` : "");
+  document.querySelectorAll(".restzeit").forEach(el => { if (el.textContent !== txt) el.textContent = txt; el.classList.toggle("steht", steht); });
+  document.querySelectorAll(".uhr-label").forEach(el => { if (el.textContent !== lab) el.textContent = lab; });
+}
+setInterval(tick, 500);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+
+// ---------- Kopfleiste, Regeln, Mappe ----------
+const raumFertig = r => r.schloesser.every(s => S.geloest[s.id]);
+const anzahlOffen = () => ALLE.filter(s => S.geloest[s.id]).length;
+const anzahlNot = () => ALLE.filter(s => S.geloest[s.id] === "not").length;
+const anzahlKarten = () => DATA.raeume.filter(raumFertig).length;
+const alleOffen = () => ALLE.every(s => S.geloest[s.id]);
+function kopfZeichnen(){
+  $("#leiste").classList.remove("hidden");
+  $("#marke").textContent = DATA.titel;
+  $("#kopfteam").textContent = S.team;
+  $("#punkte").innerHTML = DATA.raeume.map((r, i) => {
+    const fertig = raumFertig(r);
+    return `<li class="${fertig ? "fertig" : i === S.raum && !S.ende ? "jetzt" : ""}" title="${esc(r.titel)}">${fertig ? "✓" : r.nr}</li>`;
+  }).join("");
+  $("#mappezahl").textContent = String(anzahlKarten());
+  uhrZeichnen();
+}
+// Regeln: Text für beide Zeitmodi oder { an, aus } (leer = entfällt im Modus)
+function regelListe(){ return DATA.regeln.map(r => typeof r === "string" ? r : (zeitAn() ? r.an : r.aus)).filter(Boolean); }
+function regelnHtml(offen){ return `<details class="regeln-box"${offen ? " open" : ""}><summary>Spielregeln</summary><ol class="regeln">${regelListe().map(r => `<li>${r}</li>`).join("")}</ol></details>`; }
+function offeneFragenHtml(){ return `<div class="offene-fragen"><span class="kicker">Offene Fragen</span><ol>${DATA.ende.fragen.map(f => `<li>${fmt(f)}</li>`).join("")}</ol></div>`; }
+// Mappeneintrag „Für die Mappe“ eines Raums, in einer von sieben Formen
+const FORMNAME = { liste: "", schreibauftrag: "Schreibauftrag", tabelle: "Tabelle", zeittafel: "Zeittafel", ablauf: "Ablauf", schaubild: "Schaubild", wirkungsgefuege: "Wirkungsgefüge" };
+const AUFTRAG = { liste: "Schreibt diese Karte in eure Mappe ab.", schreibauftrag: "Schreibt eure Antwort in die Mappe.", tabelle: "Übertragt diese Tabelle in eure Mappe.",
+  zeittafel: "Übertragt diese Zeittafel in eure Mappe.", ablauf: "Übertragt diesen Ablauf in eure Mappe.", schaubild: "Zeichnet dieses Schaubild in eure Mappe ab.",
+  wirkungsgefuege: "Zeichnet dieses Wirkungsgefüge in eure Mappe ab." };
+const STIFT = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>`;
+const PFEIL_UNTEN = `<div class="ablauf-pfeil" aria-hidden="true"><span><svg viewBox="0 0 26 30" focusable="false"><path d="M13 2 V25" stroke="currentColor" stroke-width="3" fill="none"/><path d="M4 18 L13 28 L22 18" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/></svg></span></div>`;
+const formVon = m => m.form || "liste";
+function notizenHtml(n){ return n && n.length ? `<ul class="mk-notizen">${n.map(x => `<li>${fmt(x)}</li>`).join("")}</ul>` : ""; }
+const zelle = t => t === "–" ? `<span class="leerzelle">–</span>` : fmt(t);
+function koerperHtml(r){
+  const m = r.mappe, f = formVon(m);
+  if (f === "schreibauftrag") return `<div class="mk-schreib"><p class="mk-stift">${STIFT}<span>In die Mappe schreiben</span></p><ul class="mk-punkte">${m.punkte.map(p => `<li>${fmt(p)}</li>`).join("")}</ul></div>`;
+  if (f === "tabelle" || f === "zeittafel")
+    return `<div class="mk-tabwrap"><table class="mk-tabelle${f === "zeittafel" ? " zeittafel" : ""}"><thead><tr>${m.kopf.map(k => `<th scope="col">${fmt(k)}</th>`).join("")}</tr></thead>`
+      + `<tbody>${m.zeilen.map(z => `<tr>${z.map((c, i) => i === 0 ? `<th scope="row">${zelle(c)}</th>` : `<td>${zelle(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` + notizenHtml(m.notizen);
+  if (f === "ablauf"){
+    const mit = m.schritte.some(x => x.notizen.length);
+    return `<div class="mk-ablauf${mit ? " mit-notizen" : ""}">${m.schritte.map((x, i) => (i ? PFEIL_UNTEN : "")
+      + `<div class="schritt"><p class="schritt-text">${fmt(x.t)}</p>${x.notizen.length ? `<div class="randnotiz">${x.notizen.map(n => `<p>${fmt(n)}</p>`).join("")}</div>` : ""}</div>`).join("")}</div>`;
+  }
+  if (f === "schaubild" || f === "wirkungsgefuege"){
+    const reihen = m.knoten.map(k => k.reihe).filter((x, i, a) => a.indexOf(x) === i).sort((x, y) => x - y);
+    return `<div class="mk-schaubild" data-r="${r.id}" data-form="${f}"><div class="sb-reihen">${reihen.map(n => { const ks = m.knoten.filter(k => k.reihe === n);
+        return `<div class="sb-reihe n${ks.length}">${ks.map(k => `<div class="sb-knoten" data-k="${k.k}">${fmt(k.t)}</div>`).join("")}</div>`; }).join("")}</div>`
+      + `<svg class="sb-pfeile" aria-hidden="true" focusable="false"></svg></div>` + notizenHtml(m.notizen);
+  }
+  return `<ul class="mk-punkte">${m.punkte.map(p => `<li>${fmt(p)}</li>`).join("")}</ul>`;
+}
+function karteHtml(r, gross){
+  const h = gross ? "h2" : "h3", f = formVon(r.mappe);
+  return `<article class="karte-blatt form-${f}${gross ? " gross" : ""}" data-r="${r.id}" data-form="${f}"><span class="kicker">Für die Mappe · Raum ${r.nr} – ${fmt(r.titel)}${FORMNAME[f] ? " · " + FORMNAME[f] : ""}</span>`
+    + `<${h} class="karte-titel"${gross ? ' id="mk-titel" tabindex="-1"' : ""}>${fmt(r.mappe.titel)}</${h}>` + koerperHtml(r) + `</article>`;
+}
+// Pfeile im Schaubild: aus den Kastenpositionen berechnet (nach dem Layout, bei Größenänderung und vor dem Drucken neu).
+// Gerade Linie von Mitte zu Mitte, an den Kastenrändern gekappt. Läuft sie durch einen anderen Kasten, wird sie zur Seite gebogen.
+let svgNr = 0;
+const rund = x => Math.round(x * 10) / 10;
+const drin = (p, q, rand) => p.x > q.x - rand && p.x < q.x + q.w + rand && p.y > q.y - rand && p.y < q.y + q.h + rand;
+function grenze(innen, lo, hi){ // lo liegt im Kasten, hi außerhalb: Übergang dazwischen suchen
+  if (!innen(lo)) return lo;
+  if (innen(hi)) return hi;
+  for (let i = 0; i < 24; i++){ const m = (lo + hi) / 2; if (innen(m)) lo = m; else hi = m; }
+  return hi;
+}
+function pfeilWeg(a, b, andere){
+  const P0 = { x: a.x + a.w / 2, y: a.y + a.h / 2 }, P2 = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
+  const dx = P2.x - P0.x, dy = P2.y - P0.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+  let erster = null;
+  for (const aus of [0, 40, -40, 80, -80, 130, -130, 190, -190]){
+    const C = { x: (P0.x + P2.x) / 2 + nx * aus * 2, y: (P0.y + P2.y) / 2 + ny * aus * 2 }; // Scheitel liegt um „aus“ neben der Geraden
+    const B = t => ({ x: (1 - t) * (1 - t) * P0.x + 2 * (1 - t) * t * C.x + t * t * P2.x, y: (1 - t) * (1 - t) * P0.y + 2 * (1 - t) * t * C.y + t * t * P2.y });
+    const t0 = grenze(t => drin(B(t), a, 2), 0, 0.5), t1 = grenze(t => drin(B(t), b, 2), 1, 0.5);
+    const pkt = []; for (let i = 0; i <= 24; i++) pkt.push(B(t0 + (t1 - t0) * i / 24));
+    const mitte = B((t0 + t1) / 2);
+    const w = { d: aus === 0 ? `M${rund(pkt[0].x)} ${rund(pkt[0].y)} L${rund(pkt[24].x)} ${rund(pkt[24].y)}` : "M" + pkt.map(p => rund(p.x) + " " + rund(p.y)).join(" L"), mx: mitte.x, my: mitte.y };
+    if (!pkt.some(p => andere.some(q => drin(p, q, 6)))) return w;
+    if (!erster) erster = w;
+  }
+  return erster; // kein freier Weg: gerade Linie
+}
+function pfeileZeichnen(wurzel){
+  const w = wurzel || document;
+  const liste = w.classList && w.classList.contains("mk-schaubild") ? [w] : [...w.querySelectorAll(".mk-schaubild")];
+  liste.forEach(sb => {
+    const r = DATA.raeume.find(x => x.id === sb.dataset.r), svg = sb.querySelector("svg.sb-pfeile"); if (!r || !svg) return;
+    const o = sb.getBoundingClientRect(), box = {};
+    sb.querySelectorAll(".sb-knoten").forEach(el => { const q = el.getBoundingClientRect(); box[el.dataset.k] = { x: q.left - o.left, y: q.top - o.top, w: q.width, h: q.height }; });
+    if (!svg._nr) svg._nr = ++svgNr;
+    const id = "sbp" + svg._nr;
+    svg.setAttribute("viewBox", `0 0 ${rund(o.width) || 1} ${rund(o.height) || 1}`);
+    let inhalt = `<defs><marker id="${id}e" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path class="spitze" d="M0,0 L12,6 L0,12 z"/></marker>`
+      + `<marker id="${id}s" viewBox="0 0 12 12" refX="1" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path class="spitze" d="M12,0 L0,6 L12,12 z"/></marker></defs>`;
+    let texte = "";
+    r.mappe.pfeile.forEach(p => {
+      const a = box[p.von], b = box[p.nach]; if (!a || !b) return;
+      const weg = pfeilWeg(a, b, Object.keys(box).filter(k => k !== p.von && k !== p.nach).map(k => box[k]));
+      inhalt += `<path class="pfeil${p.beid ? " beid" : ""}" data-von="${p.von}" data-nach="${p.nach}" d="${weg.d}" marker-end="url(#${id}e)"${p.beid ? ` marker-start="url(#${id}s)"` : ""}/>`;
+      if (p.text) texte += `<text class="pfeil-text" x="${rund(weg.mx)}" y="${rund(weg.my)}" text-anchor="middle" dominant-baseline="central">${esc(p.text)}</text>`;
+    });
+    svg.innerHTML = inhalt + texte;
+  });
+}
+let beobachter = null;
+try { beobachter = new ResizeObserver(e => e.forEach(x => pfeileZeichnen(x.target))); } catch(e){}
+function pfeileBald(wurzel){
+  const w = wurzel || document;
+  pfeileZeichnen(w);
+  if (beobachter && w.querySelectorAll) w.querySelectorAll(".mk-schaubild").forEach(sb => { if (!sb._beobachtet){ sb._beobachtet = true; beobachter.observe(sb); } });
+  try { requestAnimationFrame(() => pfeileZeichnen(w)); } catch(e){}
+  setTimeout(() => pfeileZeichnen(w), 400); // nach dem Laden der Schriften
+}
+window.addEventListener("resize", () => pfeileZeichnen(document));
+window.addEventListener("orientationchange", () => setTimeout(() => pfeileZeichnen(document), 300));
+window.addEventListener("beforeprint", () => pfeileZeichnen(document));
+function notizNot(r){
+  const n = S ? r.schloesser.filter(s => S.geloest[s.id] === "not") : [];
+  return n.length ? `<div class="pruefauftrag"><span class="kicker">Per Notschlüssel geöffnet (Schloss ${n.map(s => s.nr).join(", ")}) – selbst nachlesen:</span><p>${fmt(r.pruefauftrag)}</p></div>` : "";
+}
+// Mappe: Einträge der fertigen Räume
+function mappeHtml(){
+  return DATA.raeume.filter(raumFertig).map(r => `<section class="mappe-raum" data-r="${r.id}">${karteHtml(r)}${notizNot(r)}</section>`).join("");
+}
+function sichernHtml(id){ return `<div class="sichern"><button class="btn zweit" id="${id}" type="button">Mappe sichern (PDF)</button><p class="leise">Am iPad öffnet sich die Druckansicht: oben auf das Teilen-Symbol tippen und „In Dateien sichern“ wählen (oder per AirDrop an euch schicken).</p></div>`; }
+function drucken(inhalt){
+  const d = $("#druck");
+  d.innerHTML = inhalt;
+  document.body.classList.add("drucken");
+  pfeileZeichnen(d); // #druck hat auf dem Bildschirm (unsichtbar) und im Druck dieselbe feste Breite, die Pfeile passen in beiden
+  try { window.addEventListener("afterprint", () => document.body.classList.remove("drucken"), { once: true }); } catch(e){}
+  try { window.print(); } catch(e){}
+}
+function mappeSichern(){ // druckt nur die Karten
+  if (!S) return;
+  const datum = new Date(Date.now()).toLocaleDateString("de-DE");
+  drucken(`<h1>${esc(DATA.titel)}</h1><p>Mappe · Team ${esc(S.team)} · ${esc(datum)} · ${anzahlKarten()} von ${DATA.raeume.length} Einträgen${S.ende ? "" : " (Zwischenstand)"}</p>` + mappeHtml());
+}
+function oeffneMappe(){
+  if (!S) return;
+  if (S.ende && ansicht !== "spiel"){ zeigeEnde(); return; }
+  const n = anzahlKarten();
+  $("#mappeinhalt").innerHTML = `<p class="leise" style="margin:18px 0 8px">Hier stehen die Einträge aller geschafften Räume.${zeitAn() ? " Das Öffnen der Mappe hält die Uhr nicht an." : ""} Team ${esc(S.team)} · ${n} von ${DATA.raeume.length} Einträgen.</p>`
+    + (n ? mappeHtml() : `<p class="offen">Noch kein Eintrag. Der erste erscheint, sobald ihr Raum 1 geschafft habt.</p>`)
+    + sichernHtml("sichern2") + regelnHtml(false);
+  $("#sichern2").onclick = mappeSichern;
+  $("#mappe").classList.remove("hidden"); document.body.classList.add("gesperrt"); mappeOffen = true;
+  try { $("#mappe").scrollTop = 0; } catch(e){}
+  pfeileBald($("#mappeinhalt"));
+  uhrZeichnen(); fokus($("#mappezu"));
+}
+function schliesseMappe(){ $("#mappe").classList.add("hidden"); document.body.classList.remove("gesperrt"); mappeOffen = false; }
+function mappeZuVomNutzer(){ if (!mappeOffen) return; schliesseMappe(); fokus($("#mappeknopf")); }
+$("#mappeknopf").onclick = () => { if (ansicht === "ende"){ scrollZu($("#mappeliste")); return; } oeffneMappe(); };
+$("#mappezu").onclick = mappeZuVomNutzer;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && mappeOffen) mappeZuVomNutzer(); });
+
+// ---------- Startseite ----------
+const app = $("#app");
+function lehrkraftLink(){ return `<div class="lehrkraft-link"><button id="lkbtn" type="button">Lehrkraft</button></div>`; }
+function speicherHinweis(){ return speicherOk ? "" : `<p class="hinweis">Dieser Browser speichert den Spielstand nicht (z. B. privates Fenster). Das Spiel läuft trotzdem. Ladet die Seite aber nicht neu.</p>`; }
+function zeigeStart(hinweis){
+  ansicht = "start"; schliesseMappe(); $("#leiste").classList.add("hidden");
+  app.innerHTML = `<section class="start">
+    <div class="deckel"><span class="kicker">Escape Room</span><h1>${esc(DATA.titel)}</h1><div class="unter">${esc(DATA.untertitel)}</div></div>
+    <p class="rahmen">${fmt(DATA.rahmen)}</p>
+    <div class="leitfrage"><span class="kicker">Leitfrage</span><p>„${fmt(DATA.leitfrage)}“</p></div>
+    <h2>So funktioniert das Spiel</h2>
+    <ol class="regeln">${regelListe().map(r => `<li>${r}</li>`).join("")}</ol>
+    <div class="formular">
+      <label for="team">Teamname oder Tischnummer</label>
+      <input id="team" type="text" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="z. B. Tisch 4">
+      <p class="leise">Keine echten Namen. Ein Fantasiename oder die Tischnummer genügt. Ihr braucht das Schulbuch und eure Mappe.</p>
+      <button class="btn gross" id="los" type="button">Akte öffnen</button>
+      <div class="meldung falsch" id="startfehler" role="alert"></div>
+    </div>
+    ${speicherHinweis()}
+    ${lehrkraftLink()}
+  </section>`;
+  if (hinweis) $(".start .deckel").insertAdjacentHTML("afterend", `<p class="hinweis">${esc(hinweis)}</p>`);
+  $("#los").onclick = () => {
+    const team = $("#team").value.trim().replace(/\s+/g, " ").slice(0, 24);
+    if (!norm(team)){ $("#startfehler").textContent = "Gebt einen Teamnamen oder eure Tischnummer ein."; return; }
+    S = neuerStand(team); zuletzt = Date.now(); speichern(); zeigeSpiel();
+  };
+  $("#team").onkeydown = e => { if (e.key === "Enter") $("#los").click(); };
+  $("#lkbtn").onclick = () => zeigeLkLogin();
+}
+
+// ---------- Raum ----------
+function aktivesSchloss(){
+  if (!S || S.ende) return null;
+  return DATA.raeume[S.raum].schloesser.find(s => !S.geloest[s.id]) || null;
+}
+function zustand(s){
+  if (S.geloest[s.id]) return S.geloest[s.id];
+  return aktivesSchloss() === s ? "aktiv" : "wartet";
+}
+function zeigeSpiel(){
+  if (!S) return zeigeStart();
+  uhrPruefen();
+  ansicht = "spiel"; kopfZeichnen();
+  const r = DATA.raeume[S.raum];
+  app.innerHTML = `<section class="raum" data-r="${r.id}">
+    <div class="deckel"><span class="kicker">Raum ${r.nr} von ${DATA.raeume.length} · ${esc(r.buchstelle)}</span><h1>${fmt(r.titel)}</h1></div>
+    <p class="ansage">${fmt(r.ansage)}</p>
+    ${speicherHinweis()}
+    <div id="schloesser"></div>
+    <div id="kartenplatz"></div>
+    ${regelnHtml(false)}
+    ${lehrkraftLink()}
+  </section>`;
+  const box = $("#schloesser");
+  r.schloesser.forEach(s => box.appendChild(schlossKarte(s)));
+  const karteDa = merkkarteZeichnen();
+  $("#lkbtn").onclick = () => zeigeLkLogin();
+  if (karteDa) scrollZu($("#merkkarte")); else nachOben();
+}
+function pauseZeichnen(){
+  const p = $("#pausetext"); if (!p || !S) return;
+  const rest = pauseRest();
+  let t, kl = "mk-uhr";
+  if (S.ende) t = "Alle Räume sind geschafft – die Uhr ist angehalten.";
+  else if (rest > 0) t = `Die Uhr steht still – Abschreibzeit noch ${mss(rest)}`;
+  else { t = "Die Abschreibzeit ist vorbei – die Uhr läuft wieder."; kl += " laeuft"; }
+  if (!zeitAn()) kl += " hidden";                     // Zeit aus: kein Hinweis auf die Uhr
+  if (p.textContent !== t) p.textContent = t;
+  if (p.className !== kl) p.className = kl;
+}
+// Merkkarte „Für die Mappe“: erscheint, sobald das letzte Schloss des Raums offen ist, und bleibt bis „Abgeschrieben“
+function merkkarteZeichnen(){
+  const t = $("#kartenplatz"); if (!t) return false;
+  const r = DATA.raeume[S.raum];
+  if (!raumFertig(r)){ t.innerHTML = ""; return false; }
+  if (!S.ende && karteOeffnen(S.raum)) speichern(); // falls noch keine Pause vermerkt ist (je Raum nur einmal)
+  const letzter = S.raum === DATA.raeume.length - 1, n = DATA.raeume[S.raum + 1], raumVorher = S.raum;
+  t.innerHTML = `<section class="merkkarte" id="merkkarte" aria-labelledby="mk-titel">
+    <p class="mk-auftrag">${AUFTRAG[formVon(r.mappe)]}</p>
+    <p class="mk-uhr" id="pausetext"></p>
+    ${karteHtml(r, true)}
+    <button class="btn gross" id="weiter" type="button">${letzter ? "Abgeschrieben – zur ganzen Mappe" : `Abgeschrieben – weiter zu Raum ${n.nr}`}</button>
+  </section>`;
+  pauseZeichnen();
+  pfeileBald(t);
+  $("#weiter").onclick = () => {
+    if (!S || S.raum !== raumVorher || !raumFertig(DATA.raeume[S.raum])) return; // nur aus einem fertigen Raum
+    if (S.ende){ zeigeEnde(); return; }       // letzter Raum: das Spiel ist schon beendet
+    tick();
+    const y = S.karte[S.raum]; if (y && y.zu == null) y.zu = roh(); // Pause endet, der Rest verfällt
+    S.raum++; speichern(); zeigeSpiel();
+  };
+  return true;
+}
+
+// ---------- Schlösser ----------
+const karte = s => document.getElementById("s-" + s.id);
+function schlossKarte(s){
+  const z = zustand(s), el = document.createElement("section");
+  el.className = "schloss z-" + z; el.id = "s-" + s.id; el.dataset.zustand = z;
+  const status = { aktiv: "offen", wartet: "gesperrt", ok: "geöffnet", not: "Notschlüssel" }[z];
+  let html = `<div class="schloss-kopf"><span class="kicker">Schloss ${s.nr}</span><span class="status">${status}</span></div><h3 tabindex="-1">${fmt(s.name)}</h3>`;
+  if (z === "wartet"){
+    const liste = DATA.raeume[S.raum].schloesser, vor = liste[liste.indexOf(s) - 1];
+    html += `<p class="wartet-text">Geht auf, sobald Schloss ${vor ? vor.nr : s.nr - 1} offen ist.</p>`;
+    el.innerHTML = html; return el;
+  }
+  if (z === "not"){ // weder Lösung noch Erklärung, nur der Prüfauftrag des Raums
+    html += `<div class="pruefauftrag"><span class="kicker">Per Notschlüssel geöffnet – selbst nachlesen:</span><p>${fmt(DATA.raeume[s.ri].pruefauftrag)}</p></div>`;
+    el.innerHTML = html; return el;
+  }
+  if (z === "ok"){
+    html += `<div class="erklaerung"><span class="kicker">Geöffnet – die Erklärung</span>${fmt(s.erklaerung)}`
+      + (s.spielhinweis ? `<p class="spielhinweis">${fmt(s.spielhinweis)}</p>` : "") + `</div>`;
+    el.innerHTML = html; return el;
+  }
+  html += (s.frage ? `<p class="frage">${fmt(s.frage)}</p>` : "") + `<p class="anleitung">${fmt(s.anleitung)}</p>
+    <div class="eingabe"></div>
+    <div class="aktionen"><button class="btn pruef" type="button">Schloss prüfen</button><button class="btn zweit tipp" type="button"></button><button class="btn not hidden" type="button"></button></div>
+    <div class="meldung" role="status" aria-live="polite"></div>
+    <div class="zaehler"></div>
+    <div class="tipps"></div>`;
+  el.innerHTML = html;
+  baueEingabe(s, $(".eingabe", el));
+  $(".pruef", el).onclick = () => pruefen(s);
+  $(".tipp", el).onclick = e => tippNehmen(s, e.currentTarget);
+  $(".not", el).onclick = e => notNehmen(s, e.currentTarget);
+  meldungZeigen(s, el); tippsZeichnen(s, el); aktionenZeichnen(s, el);
+  return el;
+}
+function reiheVon(s){ // gespeicherte Reihe bereinigen: nur gültige Elemente, jedes höchstens einmal
+  const n = s.elemente.length, a = Array.isArray(S.eingaben[s.id]) ? S.eingaben[s.id] : [];
+  return a.filter((k, i) => Number.isInteger(k) && k >= 0 && k < n && a.indexOf(k) === i);
+}
+function baueEingabe(s, ein){
+  const seed = seedFuer(s);
+  if (s.typ === "luecken"){
+    const perms = ordLuecken(s, seed), gem = S.eingaben[s.id] || [];
+    ein.innerHTML = s.saetze.map((st, g) => `<div class="satz" data-g="${g}">
+        <p class="satz-text"><span class="lnr">${g + 1}</span>${fmt(st.v)} <span class="slot" data-slot="${g}">Lücke ${g + 1}</span>${fmt(st.n)}</p>
+        <div class="optionen" role="radiogroup" aria-label="Lücke ${g + 1}">${perms[g].map((k, pos) =>
+          `<label class="opt"><input type="radio" name="${s.id}-g${g}" value="${pos}"><span>${fmt(st.o[k])}</span></label>`).join("")}</div>
+      </div>`).join("");
+    const slot = g => { const v = (S.eingaben[s.id] || [])[g], sl = ein.querySelector(`[data-slot="${g}"]`);
+      if (v == null){ sl.className = "slot"; sl.textContent = "Lücke " + (g + 1); } else { sl.className = "slot voll"; sl.innerHTML = fmt(s.saetze[g].o[v]); } };
+    ein.querySelectorAll("input").forEach(i => {
+      // Der DOM-Wert ist nur die Anzeigeposition (je Gerät gemischt), nie der Index der richtigen Option
+      const g = +i.name.split("-g")[1], k = perms[g][+i.value];
+      if (gem[g] != null && k === gem[g]){ i.checked = true; i.parentNode.classList.add("gewaehlt"); }
+      i.onchange = () => {
+        const a = (S.eingaben[s.id] || s.saetze.map(() => null)).slice(); a[g] = k; S.eingaben[s.id] = a; speichern();
+        ein.querySelectorAll(`input[name="${i.name}"]`).forEach(x => x.parentNode.classList.toggle("gewaehlt", x.checked));
+        ein.querySelector(`.satz[data-g="${g}"]`).classList.remove("leer");
+        slot(g);
+      };
+    });
+    s.saetze.forEach((_, g) => slot(g));
+  }
+  else if (s.typ === "zuordnen"){
+    const { ord, kord } = ordZuordnen(s, seed), gem = S.eingaben[s.id] || {};
+    // DOM trägt nur Anzeigepositionen (Element und Knopf), nie den Index in der Zielordnung
+    ein.innerHTML = ord.map((k, pos) => `<div class="element" data-p="${pos}">
+        <p class="el-text"><span class="lnr">${pos + 1}</span>${fmt(s.elemente[k].t)}</p>
+        <div class="chips" role="radiogroup" aria-label="Kategorie für Aussage ${pos + 1}">${kord.map((c, cp) =>
+          `<label class="chip"><input class="vh" type="radio" name="${s.id}-e${pos}" value="${cp}"><span>${fmt(s.kategorien[c])}</span></label>`).join("")}</div>
+      </div>`).join("");
+    ein.querySelectorAll("input").forEach(i => {
+      const pos = +i.name.split("-e")[1], k = ord[pos], c = kord[+i.value];
+      if (gem[k] != null && c === gem[k]){ i.checked = true; i.parentNode.classList.add("gewaehlt"); }
+      i.onchange = () => {
+        const a = Object.assign({}, S.eingaben[s.id] || {}); a[k] = c; S.eingaben[s.id] = a; speichern();
+        ein.querySelectorAll(`input[name="${i.name}"]`).forEach(x => x.parentNode.classList.toggle("gewaehlt", x.checked));
+        ein.querySelector(`.element[data-p="${pos}"]`).classList.remove("leer");
+      };
+    });
+    ein._ord = ord;
+  }
+  else if (s.typ === "reihenfolge"){
+    // Karten in gemischter Reihenfolge. Antippen hängt eine Karte an die Reihe an, nochmal Antippen nimmt sie heraus.
+    // Der DOM trägt nur die Anzeigeposition (data-p), die Reihe selbst liegt im Spielstand.
+    const ord = ordReihe(s, seed);
+    S.eingaben[s.id] = reiheVon(s);
+    ein.innerHTML = `<div class="rkarten" role="group" aria-label="Karten">${ord.map((k, pos) =>
+        `<button type="button" class="rkarte" data-p="${pos}" aria-pressed="false"><span class="rnr" aria-hidden="true"></span><span class="rtext">${fmt(s.elemente[k].t)}</span></button>`).join("")}</div>
+      <div class="reihe-box"><div class="reihe-kopf"><span class="kicker">Eure Reihenfolge</span><button type="button" class="btn zweit zuruecksetzen">Zurücksetzen</button></div>
+        <ol class="reihe-liste"></ol><p class="reihe-leer leise">Noch keine Karte eingereiht.</p></div>`;
+    const zeichne = () => {
+      const a = reiheVon(s);
+      ein.querySelectorAll(".rkarte").forEach(b => {
+        const i = a.indexOf(ord[+b.dataset.p]);
+        b.classList.toggle("drin", i >= 0); b.setAttribute("aria-pressed", i >= 0 ? "true" : "false");
+        $(".rnr", b).textContent = i >= 0 ? String(i + 1) : "";
+        if (i >= 0) b.classList.remove("leer");
+      });
+      $(".reihe-liste", ein).innerHTML = a.map(k => `<li>${fmt(s.elemente[k].t)}</li>`).join("");
+      $(".reihe-leer", ein).classList.toggle("hidden", a.length > 0);
+    };
+    ein.querySelectorAll(".rkarte").forEach(b => b.onclick = () => {
+      if (!S || S.ende || zustand(s) !== "aktiv") return;
+      const k = ord[+b.dataset.p], a = reiheVon(s).slice(), i = a.indexOf(k);
+      if (i >= 0) a.splice(i, 1); else a.push(k);
+      S.eingaben[s.id] = a; speichern(); zeichne(); aktionenZeichnen(s);
+    });
+    $(".zuruecksetzen", ein).onclick = () => {
+      if (!S || S.ende || zustand(s) !== "aktiv") return;
+      S.eingaben[s.id] = []; speichern(); zeichne(); aktionenZeichnen(s);
+    };
+    ein._ord = ord; zeichne();
+  }
+  else if (s.typ === "zahl"){
+    const gem = S.eingaben[s.id] || [];
+    ein.innerHTML = s.felder.map((f, i) => `<div class="zahlfeld" data-i="${i}"><label for="${s.id}-f${i}"><span class="feld-label">${esc(f.label)}</span>${fmt(f.frage)}</label>
+        <input id="${s.id}-f${i}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="${f.stellen}" data-i="${i}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next"></div>`).join("");
+    const ins = [...ein.querySelectorAll("input")];
+    ins.forEach(i => {
+      i.value = gem[+i.dataset.i] || "";
+      i.oninput = () => { i.value = i.value.replace(/\D/g, ""); S.eingaben[s.id] = ins.map(x => x.value); speichern(); if (i.value) i.parentNode.classList.remove("leer"); };
+      i.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); const n = ins[+i.dataset.i + 1]; if (n) n.focus(); else pruefen(s); } };
+    });
+  }
+}
+function auswertung(s){
+  const e = S.eingaben[s.id];
+  if (s.typ === "luecken"){
+    const a = e || [], n = s.saetze.length, anz = s.saetze.filter((x, g) => a[g] === x.r).length;
+    return { leer: s.saetze.map((x, g) => a[g] == null), richtig: anz === n, rm: `${anz} von ${n} ${n === 1 ? "Lücke" : "Lücken"} richtig` };
+  }
+  if (s.typ === "zuordnen"){
+    const a = e || {}, n = s.elemente.length, anz = s.elemente.filter((x, k) => a[k] === x.k).length;
+    return { leer: s.elemente.map((x, k) => a[k] == null), richtig: anz === n, rm: `${anz} von ${n} Zuordnungen richtig` };
+  }
+  if (s.typ === "reihenfolge"){
+    const a = reiheVon(s), n = s.elemente.length, anz = a.filter((k, p) => k === p).length;
+    return { leer: s.elemente.map((x, k) => a.indexOf(k) < 0), richtig: a.length === n && anz === n, rm: `${anz} von ${n} an der richtigen Stelle` };
+  }
+  const a = e || []; // Zahlenschloss: nie Rückmeldung je Feld
+  return { leer: s.felder.map((f, i) => !a[i]), richtig: s.felder.every((f, i) => a[i] !== "" && a[i] != null && Number(a[i]) === f.w), rm: null };
+}
+function signatur(s){
+  const a = S.eingaben[s.id];
+  if (s.typ === "zuordnen") return JSON.stringify(s.elemente.map((x, k) => (a && a[k] != null) ? a[k] : null));
+  if (s.typ === "zahl") return JSON.stringify((a || []).map(Number));
+  if (s.typ === "reihenfolge") return JSON.stringify(reiheVon(s));
+  return JSON.stringify(a || []);
+}
+// Meldung des letzten gezählten Fehlversuchs bleibt stehen (auch nach Neuladen), bis eine neue Eingabe geprüft wird.
+// Hinweise wie „fehlt noch“ oder „schon falsch“ kommen als Zusatz darunter.
+function meldungZeigen(s, el = karte(s), zusatz){
+  if (!el) return;
+  const m = $(".meldung", el), k = S.meldK[s.id];
+  const g = S.meld[s.id] ? S.meld[s.id] + (zeitAn() && k ? ` +${strafminuten(k)}.` : "") : ""; // Strafminuten nur bei „Zeit an“
+  m.className = "meldung" + (g || zusatz ? " falsch" : "");
+  m.innerHTML = (g ? esc(g) : "") + (zusatz ? (g ? `<span class="zusatz">${esc(zusatz)}</span>` : esc(zusatz)) : "");
+}
+function notErlaubt(s){ return (S.tipps[s.id] || 0) >= s.tipps.length && (S.fehler[s.id] || 0) >= K.not_ab_fehler; }
+const fehlerKosten = n => K.fehler[Math.min(n, K.fehler.length) - 1];
+function klemmtNoch(s){ const bis = S.sperre[s.id] || 0; return Math.max(0, bis - vergangen()); }
+function pruefen(s){
+  tick(); // Zeit vor jeder Prüfung neu berechnen (z. B. nach dem Aufwachen)
+  if (!S || S.ende || zustand(s) !== "aktiv") return;
+  const el = karte(s); if (!el) return;
+  if (klemmtNoch(s) > 0){ aktionenZeichnen(s); return; }
+  const a = auswertung(s);
+  if (a.leer.some(Boolean)){
+    const kl = { luecken: ".satz", zuordnen: ".element", zahl: ".zahlfeld", reihenfolge: ".rkarte" }[s.typ];
+    const ein = el.querySelector(".eingabe"), boxen = [...ein.querySelectorAll(kl)];
+    let erste = null;
+    boxen.forEach(b => { const i = b.dataset.p != null ? ein._ord[+b.dataset.p] : +(b.dataset.g != null ? b.dataset.g : b.dataset.i); const leer = a.leer[i]; b.classList.toggle("leer", leer); if (leer && !erste) erste = b; });
+    meldungZeigen(s, el, s.typ === "reihenfolge" ? "Es fehlt noch etwas – reiht erst alle Karten ein. Die rot markierten fehlen."
+      : a.leer.filter(Boolean).length > 1 ? "Es fehlt noch etwas – die rot markierten Stellen sind leer." : "Es fehlt noch etwas – die rot markierte Stelle ist leer.");
+    scrollZu(erste, "center");
+    return;
+  }
+  const sig = signatur(s);
+  if (S.letzte[s.id] === sig){ meldungZeigen(s, el, "Genau diese Antwort war schon falsch. Ändert erst etwas."); return; }
+  if (a.richtig){ loesen(s, "ok"); return; }
+  S.letzte[s.id] = sig;
+  const n = (S.fehler[s.id] || 0) + 1; S.fehler[s.id] = n;
+  const kosten = fehlerKosten(n);
+  let text = "Falsch.";
+  if (n === K.rueckmeldung_bei && a.rm){
+    S.rm[s.id] = a.rm;
+    text += ` ${S.rm[s.id]} – diese Rückmeldung gibt es nur einmal.`;
+  }
+  const klemm = n % K.klemm_alle === 0;
+  if (klemm) S.sperre[s.id] = vergangen() + K.klemm_s * 1000;
+  S.meld[s.id] = text; S.meldK[s.id] = kosten; // bleibt stehen, der Klemm-Hinweis nur, solange die Klemme läuft
+  meldungZeigen(s, el, klemm ? `Das Schloss klemmt jetzt ${K.klemm_s} Sekunden.` : undefined); el._klemmHinweis = klemm;
+  abziehen(kosten);
+  aktionenZeichnen(s);
+}
+function bestaetigt(b, frage){ // zweiter Tipp zählt nur 0,8–5 s nach dem ersten
+  const d = Date.now() - (b._t || 0);
+  if (b.dataset.scharf === "1"){
+    if (d < 800) return false;
+    if (d <= 5000){ b.dataset.scharf = ""; clearTimeout(b._timer); b.classList.remove("scharf"); return true; }
+  }
+  if (b.dataset.scharf !== "1") b._alt = b.textContent;
+  b.dataset.scharf = "1"; b._t = Date.now(); b.textContent = frage; b.classList.add("scharf");
+  clearTimeout(b._timer);
+  b._timer = setTimeout(() => { b.dataset.scharf = ""; b.classList.remove("scharf"); const s = ALLE.find(x => karte(x) && karte(x).contains(b)); if (s) aktionenZeichnen(s); else if (b._alt) b.textContent = b._alt; }, 5000);
+  return false;
+}
+function tippNehmen(s, b){
+  tick();
+  if (!S || S.ende || zustand(s) !== "aktiv") return;
+  const n = S.tipps[s.id] || 0; if (n >= s.tipps.length) return;
+  if (!bestaetigt(b, zeitAn() ? `Tipp ${n + 1} kostet ${strafminuten(K.tipp)} – nochmal tippen` : `Tipp ${n + 1} wirklich nehmen? Nochmal tippen`)) return;
+  S.tipps[s.id] = n + 1;
+  abziehen(K.tipp);
+  meldungZeigen(s); tippsZeichnen(s); aktionenZeichnen(s);
+  const boxen = karte(s).querySelectorAll(".tipp-box"); scrollZu(boxen[boxen.length - 1], "center");
+}
+function notNehmen(s, b){
+  tick();
+  if (!S || S.ende || zustand(s) !== "aktiv" || !notErlaubt(s)) return;
+  if (!bestaetigt(b, zeitAn() ? `Notschlüssel kostet ${strafminuten(K.not)} – nochmal tippen` : "Notschlüssel wirklich nehmen? Nochmal tippen")) return;
+  loesen(s, "not");
+}
+function loesen(s, art){
+  S.geloest[s.id] = art; delete S.meld[s.id]; delete S.meldK[s.id];
+  if (art === "not"){ S.abzug += K.not; toast(K.not); }
+  const naechstes = aktivesSchloss(), letzterRaum = S.raum === DATA.raeume.length - 1;
+  if (!naechstes) karteOeffnen(S.raum);                         // Merkkarte: ab jetzt steht die Uhr (höchstens PAUSE)
+  if (!naechstes && letzterRaum) beenden();                      // Ende nach dem letzten Raum: Uhr steht, Mappe vollständig
+  speichern();
+  const alt = karte(s); if (alt) alt.replaceWith(schlossKarte(s));
+  if (naechstes && karte(naechstes)){ const nk = schlossKarte(naechstes); karte(naechstes).replaceWith(nk); scrollZu(nk); fokus($("h3", nk)); }
+  kopfZeichnen();
+  if (!naechstes){ merkkarteZeichnen(); scrollZu($("#merkkarte")); fokus($("#mk-titel")); }
+}
+function tippsZeichnen(s, el = karte(s)){
+  const n = S.tipps[s.id] || 0;
+  $(".tipps", el).innerHTML = s.tipps.slice(0, n).map((t, i) => `<div class="tipp-box"><b>Tipp ${i + 1}</b>${fmt(t)}</div>`).join("");
+}
+function aktionenZeichnen(s, el = karte(s)){
+  if (!el || el.dataset.zustand !== "aktiv") return;
+  const pr = $(".pruef", el), tb = $(".tipp", el), nb = $(".not", el), z = $(".zaehler", el);
+  const f = S.fehler[s.id] || 0, n = S.tipps[s.id] || 0, rest = klemmtNoch(s), klemmt = rest > 0;
+  const fehlt = s.typ === "reihenfolge" ? s.elemente.length - reiheVon(s).length : 0; // Reihenfolge: prüfen erst, wenn alle eingereiht sind
+  pr.disabled = klemmt || fehlt > 0;
+  if (!klemmt && el._klemmHinweis){ el._klemmHinweis = false; meldungZeigen(s, el); }
+  if (tb.dataset.scharf !== "1"){
+    if (n < s.tipps.length){ tb.classList.remove("hidden"); tb.textContent = zeitAn() ? `Tipp ${n + 1} nehmen (+${K.tipp} Min.)` : `Tipp ${n + 1} nehmen`; }
+    else tb.classList.add("hidden");
+  }
+  const not = notErlaubt(s);
+  nb.classList.toggle("hidden", !not);
+  if (not && nb.dataset.scharf !== "1") nb.textContent = zeitAn() ? `Notschlüssel nehmen (+${K.not} Min.)` : "Notschlüssel nehmen";
+  const teile = [];
+  if (fehlt > 0) teile.push(["", fehlt === 1 ? "Prüfen geht, sobald alle Karten eingereiht sind. Es fehlt noch 1 Karte." : `Prüfen geht, sobald alle Karten eingereiht sind. Es fehlen noch ${fehlt} Karten.`]);
+  if (klemmt) teile.push(["", `Das Schloss klemmt noch ${Math.ceil(rest / 1000)} Sekunden.`]);
+  if (f) teile.push(["", zeitAn() ? `Fehlversuche: ${f} · der nächste kostet ${strafminuten(fehlerKosten(f + 1))}` : `Fehlversuche: ${f}`]);
+  if (S.rm[s.id]) teile.push(["rm", `Rückmeldung beim 2. Fehlversuch: ${S.rm[s.id]}`]);
+  if (!not) teile.push(["", `Notschlüssel nach ${s.tipps.length} Tipps und ${K.not_ab_fehler} Fehlversuchen`]);
+  z.innerHTML = teile.map(([k, t]) => `<span${k ? ` class="${k}"` : ""}>${esc(t)}</span>`).join("");
+}
+
+// ---------- Ende ----------
+// Abschlusscode: Teamname – Gesamtzeit – Beginn – Prüfzeichen (bei „Zeit aus“ ohne Gesamtzeit)
+function abschlusscode(){
+  const b = uhrzeit(S.start);
+  if (!zeitAn()) return `${S.team} – ${b} – ${pruefzeichen(S.team, "ohne", b)}`;
+  const g = gesamt();
+  return `${S.team} – ${stoppuhr(g)} – ${b} – ${pruefzeichen(S.team, Math.floor(g / 1000), b)}`;
+}
+function zeigeEnde(){
+  if (!S) return zeigeStart();
+  if (!S.ende){ if (!alleOffen()) return zeigeSpiel(); beenden(); }
+  ansicht = "ende"; schliesseMappe(); kopfZeichnen();
+  const nNot = anzahlNot();
+  const notiz = nNot ? `<p class="ende-notiz">Für ${nNot === 1 ? "das per Notschlüssel geöffnete Schloss" : "die per Notschlüssel geöffneten Schlösser"} steht in der Mappe ein Prüfauftrag: Lest diese Stellen selbst nach.</p>` : "";
+  const wertung = zeitAn() ? `<div class="wertung" id="wertung"><div><span class="kicker">Gespielte Zeit</span><b>${stoppuhr(S.zeitEnde)}</b></div>`
+    + `<div><span class="kicker">Strafminuten</span><b>+${S.abzug}</b></div><div class="gesamt"><span class="kicker">Gesamtzeit</span><b>${stoppuhr(gesamt())}</b></div></div>` : "";
+  app.innerHTML = `<section class="ende">
+    <div class="deckel"><span class="kicker">Alle Räume geschafft</span><h1>${nNot ? "Alle Schlösser sind offen" : "Die Akte ist vollständig"}</h1>
+      <div class="unter">Team ${esc(S.team)} · Beginn ${uhrzeit(S.start)} Uhr · ${anzahlOffen()} von ${ALLE.length} Schlössern geöffnet${nNot ? ` · ${nNot} per Notschlüssel` : ""}</div>${notiz}</div>
+    ${wertung}
+    <div class="auftrag"><span class="kicker">Jetzt</span><p>${fmt(DATA.ende.warteauftrag)}</p></div>
+    ${sichernHtml("sichern")}
+    <h2 id="mappeliste">Eure Mappe</h2>
+    ${mappeHtml()}
+    ${offeneFragenHtml()}
+    ${regelnHtml(false)}
+    <div class="code-box"><span class="kicker">Abschlusscode für die Lehrkraft</span><div class="code" id="code">${esc(abschlusscode())}</div><p class="leise">${zeitAn() ? "Teamname – Gesamtzeit – Beginn – Prüfzeichen" : "Teamname – Beginn – Prüfzeichen"}</p></div>
+    ${lehrkraftLink()}
+  </section>`;
+  $("#sichern").onclick = mappeSichern;
+  $("#lkbtn").onclick = () => zeigeLkLogin();
+  pfeileBald(app);
+  nachOben();
+}
+
+// ---------- Lehrkraft (nur Nachschlagen) ----------
+function zeigeLkLogin(modus){
+  ansicht = "lk"; schliesseMappe(); $("#leiste").classList.add("hidden");
+  const neu = modus === "neu";
+  app.innerHTML = `<section class="lk"><div class="deckel"><span class="kicker">Nur für die Lehrkraft</span><h1>${neu ? "Gerät zurücksetzen" : "Lehrkraft-Ansicht"}</h1></div>
+    ${neu ? `<p>Die Adresse enthält „?neu“. Zum Zurücksetzen dieses Geräts die Lehrkraft-PIN eingeben. Der Spielstand wird dann gelöscht.</p>` : ""}
+    <div class="formular"><label for="pin">PIN</label><input id="pin" class="pin" type="text" inputmode="numeric" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <div class="knoepfe"><button class="btn" id="ok" type="button">${neu ? "Zurücksetzen" : "Öffnen"}</button><button class="btn zweit" id="zur" type="button">Zurück</button></div><div class="meldung falsch" id="pf" role="alert"></div></div></section>`;
+  $("#ok").onclick = () => {
+    if (!pinOk($("#pin").value)){ $("#pf").textContent = "PIN falsch."; return; }
+    if (neu){ entfernen(SPEICHER); entfernen(UHR); S = null; zeigeStart(); } else zeigeLk();
+  };
+  $("#pin").onkeydown = e => { if (e.key === "Enter") $("#ok").click(); };
+  $("#zur").onclick = start;
+  fokus($("#pin"));
+}
+const TYPNAME = { luecken: "Lückentext", zuordnen: "Zuordnung", reihenfolge: "Reihenfolge", zahl: "Zahlenschloss" };
+function lkSchloss(s){
+  let loes = "";
+  if (s.typ === "luecken") loes = `<ol>${s.saetze.map(x => `<li>${fmt(x.v)} […]${fmt(x.n)}<br>${x.o.map((o, i) => i === x.r ? `<span class="richtig-opt">✓ ${fmt(o)}</span>` : `<span class="falsch-opt">✗ ${fmt(o)}</span>`).join("<br>")}</li>`).join("")}</ol>`;
+  else if (s.typ === "zuordnen") loes = `<p>Kategorien: ${s.kategorien.map(fmt).join(" | ")}</p><table class="lk-tabelle"><tr><th>Aussage</th><th>Kategorie</th><th>Beleg</th></tr>${s.elemente.map(e => `<tr><td>${fmt(e.t)}</td><td><b>${fmt(s.kategorien[e.k])}</b></td><td>${fmt(e.b)}</td></tr>`).join("")}</table>`;
+  else if (s.typ === "reihenfolge") loes = `<ol>${s.elemente.map(e => `<li>${fmt(e.t)}<br><span class="leise">${fmt(e.b)}</span></li>`).join("")}</ol>`;
+  else loes = `<ol>${s.felder.map(f => `<li>${fmt(f.frage)} → <b>${f.w}</b></li>`).join("")}</ol>`;
+  return `<details class="lk-schloss"><summary>Schloss ${s.nr} · ${fmt(s.name)} <span class="leise">(${TYPNAME[s.typ]})</span></summary><div class="lk-inhalt">
+    ${s.frage ? `<p><i>${fmt(s.frage)}</i></p>` : ""}
+    <h4>Lösung</h4>${loes}
+    ${s.lk.beleg ? `<h4>Beleg</h4><p>${fmt(s.lk.beleg)}</p>` : ""}
+    <h4>Tipps</h4><p>1. ${fmt(s.tipps[0])}<br>2. ${fmt(s.tipps[1])}</p>
+    <h4>Erklärung (am Schloss nach dem Öffnen)</h4><p>${fmt(s.erklaerung)}</p>
+    ${s.spielhinweis ? `<h4>Spielhinweis (am Schloss nach dem Öffnen)</h4><p>${fmt(s.spielhinweis)}</p>` : ""}
+    ${s.lk.anmerkung ? `<h4>Anmerkung</h4><p>${fmt(s.lk.anmerkung)}</p>` : ""}
+    <h4>Warum knifflig</h4><p>${fmt(s.lk.knifflig)}</p>
+  </div></details>`;
+}
+// Die Lehrkraft-Ansicht zeigt Zeit und Strafminuten immer, unabhängig vom Zeitmodus
+function geraetStatus(){
+  const modus = ` · Zeitmodus: <b>${zeitAn() ? "an" : "aus"}</b>`;
+  if (!S) return "Auf diesem Gerät läuft kein Spiel." + modus;
+  uhrPruefen();
+  const r = DATA.raeume[S.raum];
+  const wo = S.ende ? "fertig" : "Raum " + r.nr + (raumFertig(r) ? " (Mappeneintrag offen)" : "");
+  const uhr = S.ende ? " (angehalten)" : pauseRest() > 0 ? " (steht)" : "";
+  return `Team <b>${esc(S.team)}</b> · Beginn ${uhrzeit(S.start)} Uhr · ${wo} · Zeit ${stoppuhr(gespielt())}${uhr} · Strafminuten: +${S.abzug} · Gesamtzeit ${stoppuhr(gesamt())} · ${anzahlOffen()} von ${ALLE.length} Schlössern offen · Notschlüssel: ${anzahlNot()} · Abschreibpausen: ${mss(pausen())}`
+    + (S.luecken ? ` · Unterbrechungen über ${K.unterbrechung_min} Min. (nicht gezählt): ${S.luecken}` : "") + modus;
+}
+function zeitKnopfText(){ return zeitAn() ? "Zeit ist an – ausschalten" : "Zeit ist aus – einschalten"; }
+function mappeKomplettDrucken(){
+  drucken(`<h1>${esc(DATA.titel)}</h1><p>Mappe komplett · alle ${DATA.raeume.length} Einträge (für die Besprechung)</p>`
+    + DATA.raeume.map(r => `<section class="mappe-raum" data-r="${r.id}">${karteHtml(r)}</section>`).join(""));
+}
+function zeigeLk(){
+  ansicht = "lk"; $("#leiste").classList.add("hidden");
+  app.innerHTML = `<section class="lk">
+    <div class="deckel"><span class="kicker">Nur zum Nachschlagen – das Spiel läuft ohne Eingriff</span><h1>Lehrkraft-Ansicht</h1></div>
+    <div class="knoepfe"><button class="btn" id="zur" type="button">Zurück zum Spiel</button></div>
+    <h2>Dieses Gerät</h2><p id="geraet">${geraetStatus()}</p>
+    <div class="knoepfe"><button class="btn zweit" id="zeitmodus" type="button">${zeitKnopfText()}</button></div>
+    <p class="leise">Wirkt sofort und gilt für dieses Gerät, auch für neue Spiele. „Aus“ blendet Uhr, Strafminuten und Wertung für die Paare aus. Die Regeln gegen Raten bleiben (zwei Tipps, Notschlüssel erst nach 2 Tipps und 2 Fehlversuchen, Klemme). Intern laufen Zeit und Strafen weiter. Für alle Geräte: Link mit <b>?zeit=aus</b> bzw. <b>?zeit=an</b> am Ende öffnen, das Gerät merkt sich die Einstellung.</p>
+    <h2>Abschlusscode prüfen</h2>
+    <div class="formular">
+      <div class="raster3">
+        <label>Teamname<input id="ct" type="text" autocomplete="off"></label>
+        <label>Gesamtzeit (mm:ss)<input id="cr" type="text" inputmode="numeric" autocomplete="off" placeholder="48:12"></label>
+        <label>Beginn (hh:mm)<input id="cb" type="text" inputmode="numeric" autocomplete="off" placeholder="08:15"></label>
+        <label>Prüfzeichen<input id="cz" type="text" maxlength="2" autocapitalize="characters" autocomplete="off"></label>
+      </div>
+      <p class="leise">Bei „Zeit aus“ enthält der Code keine Gesamtzeit, das Feld bleibt dann leer. Der Beginn macht Zeiten prüfbar: Ein zweiter Durchgang in einem neuen Tab hat einen späten Beginn.</p>
+      <div class="knoepfe"><button class="btn" id="cprue" type="button">Code prüfen</button></div>
+      <div class="meldung" id="cm" role="status"></div>
+    </div>
+    <h2>Rahmen</h2>
+    ${DATA.lk.erkenntnisziel ? `<p><b>Erkenntnisziel:</b> ${fmt(DATA.lk.erkenntnisziel)}</p>` : ""}
+    <p><b>Leitfrage:</b> „${fmt(DATA.leitfrage)}“</p>
+    <p class="leise">Stoppuhr ab „Akte öffnen“, kein Zeitlimit · Strafminuten: Fehlversuch 1 und 2 je +${K.fehler[0]}, ab dem 3. je +${K.fehler[2]} · nach jedem 3. Fehlversuch ${K.klemm_s} s Klemme · „x von n“ nur beim 2. Fehlversuch (nicht beim Zahlenschloss) · Tipp je +${K.tipp} · Notschlüssel nach 2 Tipps und ${K.not_ab_fehler} Fehlversuchen, +${K.not}, ohne Erklärung, mit Prüfauftrag · Mappeneintrag nach jedem Raum, die Uhr steht dabei höchstens ${mss(PAUSE)} (einmal je Raum) · Unterbrechungen über ${K.unterbrechung_min} Minuten ohne geöffnete Seite zählen nicht · Wertung: Gesamtzeit = gespielte Zeit + Strafminuten.</p>
+    <h2>Mappeneinträge aller Räume (Mappe komplett)</h2>
+    <div class="knoepfe"><button class="btn zweit" id="druckalle" type="button">Mappe komplett drucken</button></div>
+    <div class="lk-karten">${DATA.raeume.map(r => `<section class="mappe-raum" data-r="${r.id}">${karteHtml(r)}</section>`).join("")}</div>
+    <h2>Räume, Schlösser, Lösungen, Belege</h2>
+    ${DATA.raeume.map(r => `<h3 style="font-family:var(--serif);margin:22px 0 8px">Raum ${r.nr} – ${fmt(r.titel)} <span class="leise">(${esc(r.buchstelle)})</span></h3><p class="leise"><b>Ansage:</b> ${fmt(r.ansage)}</p><p class="leise"><b>Prüfauftrag</b> (bei Notschlüssel): ${fmt(r.pruefauftrag)}</p>${r.schloesser.map(lkSchloss).join("")}`).join("")}
+    <h2>Gerät zurücksetzen</h2>
+    <p class="leise">Löscht den Spielstand nur auf diesem Gerät (z. B. vor dem nächsten Kurs). Alternativ die Adresse mit <b>?neu</b> am Ende öffnen (fragt ebenfalls die PIN ab).</p>
+    <div class="knoepfe"><button class="btn zweit" id="reset" type="button">Spielstand auf diesem Gerät löschen</button></div>
+  </section>`;
+  $("#zur").onclick = start;
+  $("#druckalle").onclick = mappeKomplettDrucken;
+  $("#zeitmodus").onclick = () => {
+    zeitModusSetzen(zeitAn() ? "aus" : "an");
+    $("#zeitmodus").textContent = zeitKnopfText(); $("#geraet").innerHTML = geraetStatus();
+  };
+  $("#cprue").onclick = () => {
+    const team = $("#ct").value, m = $("#cm"), roh = $("#cr").value.trim(), t = roh.match(/^(\d{1,3})\s*[:.]\s*(\d{2})$/), z = $("#cz").value.trim().toUpperCase();
+    const bm = $("#cb").value.trim().match(/^(\d{1,2})\s*[:.]\s*(\d{2})$/);
+    if (roh && !t){ m.className = "meldung falsch"; m.textContent = "Gesamtzeit bitte als mm:ss eingeben, z. B. 48:12 (leer bei „Zeit aus“)."; return; }
+    if (!bm){ m.className = "meldung falsch"; m.textContent = "Beginn bitte als hh:mm eingeben, z. B. 08:15."; return; }
+    const sk = t ? +t[1] * 60 + +t[2] : "ohne", beginn = bm[1].padStart(2, "0") + ":" + bm[2];
+    if (norm(team) && z === pruefzeichen(team, sk, beginn)){
+      const jetzt = new Date(Date.now()), vor = (jetzt.getHours() * 60 + jetzt.getMinutes()) - (+bm[1] * 60 + +bm[2]);
+      m.className = "meldung richtig"; m.textContent = `Code gültig: ${team.trim()} · Beginn ${beginn} Uhr${vor >= 0 ? ` (vor ${vor} Min.)` : ""} · ${t ? `Gesamtzeit ${t[1].padStart(2, "0")}:${t[2]}` : "ohne Zeitwertung"}.`;
+    }
+    else { m.className = "meldung falsch"; m.textContent = "Der Code passt nicht. Teamname, Gesamtzeit, Beginn und Prüfzeichen vergleichen."; }
+  };
+  $("#reset").onclick = () => {
+    const b = $("#reset");
+    if (!bestaetigt(b, "Wirklich löschen? Nochmal tippen")) return;
+    entfernen(SPEICHER); entfernen(UHR); S = null; b.textContent = "Spielstand gelöscht"; b.disabled = true; $("#geraet").innerHTML = geraetStatus();
+  };
+  pfeileBald($(".lk-karten"));
+  nachOben();
+}
+
+// ---------- Start ----------
+function start(){
+  if (!S) return zeigeStart();
+  if (S.ende) return zeigeEnde();
+  zeigeSpiel();
+}
+window.addEventListener("storage", e => {
+  if (e.key !== SPEICHER || ansicht === "lk") return;
+  S = standLaden(); zuletzt = S ? Date.now() : 0; start();
+});
+try {
+  uhrPruefen();
+  const q = location.search, zm = q.match(/[?&]zeit=(an|aus)\b/);
+  if (zm) zeitModusSetzen(zm[1]);                                                // Link für alle Geräte: Zeitmodus merken
+  if (/[?&]neu\b/.test(q)){ adresseBereinigen(); zeigeLkLogin("neu"); }        // Zurücksetzen nur mit PIN
+  else if (/[?&]lehrkraft\b/.test(q)){ adresseBereinigen(); zeigeLkLogin(); } // Zusatz nicht stehen lassen (Neuladen → Spiel)
+  else { if (q) adresseBereinigen(); start(); }                                  // auch ein alter Link mit ?weiter spielt einfach weiter
+}
+catch (e) { S = null; zeigeStart(); } // Spielstand nicht löschen: ein Neustart überschreibt ihn ohnehin
+</script>
+</body>
+</html>
